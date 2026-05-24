@@ -935,16 +935,27 @@ const PhoneCard: React.FC<{ children: React.ReactNode; skew: string; tone: 'lime
 
 const ClosingCTA: React.FC = () => (
   <section className="relative bg-base border-t border-line overflow-hidden">
+    {/* Real stadium-at-night backdrop */}
+    <div className="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1486286701208-1d58e9338013?auto=format&fit=crop&w=2400&q=85"
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover opacity-35"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-base/60 via-base/85 to-base" />
+    </div>
     <div className="floodlight absolute inset-0" aria-hidden="true" />
+    <div className="pitch-grid absolute inset-0 opacity-25" aria-hidden="true" />
+
     <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-24 lg:py-36 text-center">
       <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-5">/ final whistle</div>
       <h2 className="display text-floodlight text-[14vw] lg:text-[10rem] leading-[0.86]">
-        See you on
+        Ground pe
         <br />
-        <span className="text-lime">the pitch.</span>
+        <span className="text-lime">milte hain.</span>
       </h2>
       <p className="mt-8 text-floodlight/80 text-lg max-w-xl mx-auto">
-        Sign up takes under a minute. KYC happens once. After that — just play.
+        Sign-up ek minute. KYC ek baar. Uske baad — bas khel.
       </p>
       <div className="mt-10 inline-flex flex-wrap items-center justify-center gap-3">
         <Link href="/register" className="btn-lime !py-4 !px-7">
@@ -956,6 +967,24 @@ const ClosingCTA: React.FC = () => (
         <Link href="/login" className="btn-ghost !py-4 !px-7">
           I’m already in
         </Link>
+      </div>
+
+      {/* Avatar trust strip */}
+      <div className="mt-14 flex items-center justify-center gap-4 flex-wrap text-floodlight/70 text-sm">
+        <div className="flex -space-x-2">
+          {['Aarav', 'Priya', 'Imran', 'Mehek', 'Rohan', 'Diya'].map((n, i) => (
+            <img
+              key={n}
+              src={`https://api.dicebear.com/9.x/personas/svg?seed=${n}&backgroundColor=1c2238&hair=${i % 2 ? 'long' : 'shortCombover'}&hairColor=000000,362a22`}
+              alt=""
+              loading="lazy"
+              className="w-9 h-9 rounded-full border-2 border-base"
+            />
+          ))}
+        </div>
+        <span className="font-mono text-xs uppercase tracking-[0.18em]">
+          + <span className="text-lime">126 more</span> joined this week
+        </span>
       </div>
     </div>
   </section>
