@@ -1,325 +1,166 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 
-const HowItWorksPage = () => {
+/* =========================================================================
+   /how-it-works — step-by-step walkthrough per role, with a sticky tab bar.
+   ========================================================================= */
+
+type Step = { n: string; title: string; body: string };
+
+const FLOWS: Record<string, { label: string; accent: 'lime' | 'saffron'; tagline: string; steps: Step[] }> = {
+  player: {
+    label: 'Player',
+    accent: 'lime',
+    tagline: 'From sign-up to first booked session — under 8 minutes.',
+    steps: [
+      { n: '01', title: 'Sign up free', body: 'Email or mobile. No KYC unless you’re organising tournaments.' },
+      { n: '02', title: 'Pick your sports', body: 'Tell us what you play and your skill band. We use it for match-making.' },
+      { n: '03', title: 'Find a coach or a pitch', body: 'Filter by sport, distance, rating, price. Calendar shows actual availability.' },
+      { n: '04', title: 'Pay & confirm', body: 'UPI, cards, wallet. Funds held; coach is paid after the session.' },
+      { n: '05', title: 'Show up, log it', body: 'Coach marks attendance. Your performance ledger updates automatically.' },
+    ],
+  },
+  coach: {
+    label: 'Coach',
+    accent: 'lime',
+    tagline: 'KYC once, set your hours, get bookings.',
+    steps: [
+      { n: '01', title: 'Apply with documents', body: 'Aadhaar + face match. Coaching certificates if you have them.' },
+      { n: '02', title: 'Get verified (typically 24h)', body: 'Manual review by our team. We never auto-approve.' },
+      { n: '03', title: 'Set up your calendar', body: 'Working hours, session lengths, group vs 1-on-1, prices.' },
+      { n: '04', title: 'Run sessions', body: 'Mark attendance in two taps. Parents can see weekly notes.' },
+      { n: '05', title: 'Get paid weekly', body: 'Settlement every Monday. Statement breaks down sessions, tips and refunds.' },
+    ],
+  },
+  store: {
+    label: 'Store',
+    accent: 'saffron',
+    tagline: 'List your shop, take orders the same day.',
+    steps: [
+      { n: '01', title: 'Register your shop', body: 'GST + shop license. We verify both before activation.' },
+      { n: '02', title: 'List inventory', body: 'Bulk-upload via CSV or add items by hand. Photos, prices, stock counts.' },
+      { n: '03', title: 'Turn on delivery', body: 'Use your own delivery boys or the PlayIndia network. Set zones and fees.' },
+      { n: '04', title: 'Promote', body: 'Sponsored placements, flash sales, loyalty tiers — set budgets, see returns daily.' },
+      { n: '05', title: 'Settle', body: 'Daily ledger, weekly bank transfer. Refunds and returns auto-reconciled.' },
+    ],
+  },
+  delivery: {
+    label: 'Delivery',
+    accent: 'saffron',
+    tagline: 'Pick orders, ride, get paid weekly.',
+    steps: [
+      { n: '01', title: 'Apply', body: 'Aadhaar + vehicle RC + insurance. We verify each.' },
+      { n: '02', title: 'Set your shifts', body: 'Days and hours you’re available. Network respects them.' },
+      { n: '03', title: 'Accept pickups', body: 'Orders appear in your zone. Accept or pass. Route is optimised end-to-end.' },
+      { n: '04', title: 'Deliver', body: 'Drop confirmation in-app. Tips show in your ledger immediately.' },
+      { n: '05', title: 'Get paid every Monday', body: 'Earnings + tips + bonuses, settled to your bank.' },
+    ],
+  },
+};
+
+const HowItWorksPage: React.FC = () => {
+  const [active, setActive] = useState<keyof typeof FLOWS>('player');
+  const flow = FLOWS[active];
+
   return (
-    <div>
+    <div className="bg-base text-floodlight">
       <Head>
-        <title>How It Works - TeamUp India</title>
-        <meta name="description" content="Learn how TeamUp India connects players, coaches, stores, and delivery partners" />
+        <title>How it works — PlayIndia</title>
+        <meta name="description" content="A walkthrough of every PlayIndia flow, by role." />
       </Head>
 
-      {/* Hero Section */}
-      <section className="py-20 px-6 bg-gradient-to-r from-gray-900 to-gray-800 text-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">How TeamUp India Works</h1>
-          <p className="text-xl text-gray-200 max-w-3xl mx-auto">
-            Connecting the entire sports ecosystem in India - Simple, efficient, and effective
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="floodlight absolute inset-0" aria-hidden="true" />
+        <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
+        <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-14">
+          <div className="chip mb-7">
+            <span className="chip-dot" />
+            How it works
+          </div>
+          <h1 className="display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+            Five steps.
+            <br />
+            One <span className="text-lime">whistle.</span>
+          </h1>
+          <p className="mt-6 text-floodlight/75 text-lg max-w-2xl">
+            Pick the role you’re joining as. Each flow is short by design — anything that takes more than 10 minutes is a bug in our book.
           </p>
         </div>
       </section>
 
-      {/* Tabs for different user types */}
-      <section className="py-12 bg-gray-100">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="border-b border-gray-200">
-            <nav className="flex flex-wrap -mb-px">
-              <button className="py-4 px-6 text-center border-b-2 border-red-500 font-medium text-red-600">For Players</button>
-              <button className="py-4 px-6 text-center border-b-2 border-transparent font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">For Coaches</button>
-              <button className="py-4 px-6 text-center border-b-2 border-transparent font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">For Stores</button>
-              <button className="py-4 px-6 text-center border-b-2 border-transparent font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">For Delivery</button>
-            </nav>
-          </div>
+      {/* Role tabs */}
+      <section className="sticky top-16 z-30 bg-base/90 backdrop-blur-md border-y border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 flex gap-1 overflow-x-auto">
+          {(Object.keys(FLOWS) as Array<keyof typeof FLOWS>).map((k) => {
+            const f = FLOWS[k];
+            const on = k === active;
+            return (
+              <button
+                key={k}
+                onClick={() => setActive(k)}
+                className={`relative px-5 py-4 font-display uppercase tracking-wider text-sm transition-colors whitespace-nowrap ${
+                  on ? (f.accent === 'lime' ? 'text-lime' : 'text-saffron') : 'text-muted hover:text-floodlight'
+                }`}
+              >
+                {f.label}
+                {on && (
+                  <span
+                    className="absolute left-3 right-3 -bottom-px h-0.5"
+                    style={{ background: f.accent === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)' }}
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
       </section>
 
-      {/* For Players */}
-      <section className="py-12">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">How TeamUp India Works for Players</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-red-600">1</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Sign Up</h3>
-              <p className="text-gray-600">
-                Create your free account as a player and set up your profile with your favorite sports and location.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-red-600">2</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Find Coaches</h3>
-              <p className="text-gray-600">
-                Browse verified coaches in your area with the right expertise for your sport and skill level.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-red-600">3</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Book Sessions</h3>
-              <p className="text-gray-600">
-                Book coaching sessions based on your availability and the coach's schedule.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-red-600">4</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Track Progress</h3>
-              <p className="text-gray-600">
-                Monitor your performance, track your progress, and connect with other players.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* For Coaches */}
-      <section className="py-12 bg-gray-100">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">How TeamUp India Works for Coaches</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-green-600">1</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Register</h3>
-              <p className="text-gray-600">
-                Sign up as a coach and verify your credentials to create a trusted profile.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-green-600">2</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Set Availability</h3>
-              <p className="text-gray-600">
-                Configure your calendar to show when you're available for coaching sessions.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-green-600">3</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Receive Bookings</h3>
-              <p className="text-gray-600">
-                Get booking requests from players and manage your schedule efficiently.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-green-600">4</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Earn & Grow</h3>
-              <p className="text-gray-600">
-                Track earnings, get paid, and grow your coaching business with verified reviews.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* For Stores */}
-      <section className="py-12">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">How TeamUp India Works for Stores</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-blue-600">1</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Register Store</h3>
-              <p className="text-gray-600">
-                Register your sports store and verify your business credentials.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-blue-600">2</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">List Products</h3>
-              <p className="text-gray-600">
-                Add your sports equipment inventory with descriptions, prices, and images.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-blue-600">3</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Receive Orders</h3>
-              <p className="text-gray-600">
-                Get orders from customers and manage your inventory efficiently.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-blue-600">4</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Manage Delivery</h3>
-              <p className="text-gray-600">
-                Assign orders to delivery partners and track the delivery process.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* For Delivery Partners */}
-      <section className="py-12 bg-gray-100">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">How TeamUp India Works for Delivery Partners</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-purple-600">1</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Sign Up</h3>
-              <p className="text-gray-600">
-                Register as a delivery partner and verify your identity and vehicle details.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-purple-600">2</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Set Availability</h3>
-              <p className="text-gray-600">
-                Indicate when you're available for deliveries in your preferred areas.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-purple-600">3</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Receive Assignments</h3>
-              <p className="text-gray-600">
-                Get delivery assignments based on your location and availability.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-purple-600">4</span>
-              </div>
-              <div className="mx-auto mb-3">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">Earn Money</h3>
-              <p className="text-gray-600">
-                Complete deliveries and track your earnings with transparent payment system.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Visual Representation */}
-      <section className="py-16 bg-gray-100">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Visual Overview of Our Ecosystem</h2>
-          <div className="bg-white rounded-lg shadow-lg p-8">
-            <div className="flex flex-col items-center">
-              <div className="flex flex-col md:flex-row justify-between items-center w-full max-w-4xl mb-10">
-                <div className="text-center mb-6 md:mb-0">
-                  <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2">
-                    <div className="text-3xl text-red-500">⚽</div>
-                  </div>
-                  <p className="font-bold text-lg">Players</p>
-                </div>
-                <div className="text-4xl text-gray-400 mb-6 md:mb-0">⟷</div>
-                <div className="text-center mb-6 md:mb-0">
-                  <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2">
-                    <div className="text-3xl text-green-500">🎓</div>
-                  </div>
-                  <p className="font-bold text-lg">Coaches</p>
-                </div>
-                <div className="text-4xl text-gray-400 mb-6 md:mb-0">⟷</div>
-                <div className="text-center mb-6 md:mb-0">
-                  <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2">
-                    <div className="text-3xl text-blue-500">🏪</div>
-                  </div>
-                  <p className="font-bold text-lg">Stores</p>
-                </div>
-                <div className="text-4xl text-gray-400 mb-6 md:mb-0">⟷</div>
-                <div className="text-center">
-                  <div className="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2">
-                    <div className="text-3xl text-purple-500">🚚</div>
-                  </div>
-                  <p className="font-bold text-lg">Delivery</p>
-                </div>
-              </div>
-              <p className="text-center text-gray-700 max-w-2xl">
-                TeamUp India creates a seamless connection between all stakeholders in the sports ecosystem. 
-                Players find coaches, coaches get students, stores reach customers, and delivery partners 
-                facilitate the exchange of goods - all in one integrated platform.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="py-16 bg-gray-100">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Ready to Join Our Ecosystem?</h2>
-          <p className="text-lg text-gray-700 mb-8">
-            Whether you're a player, coach, store, or delivery partner, become part of India's premier sports ecosystem.
+      {/* Steps */}
+      <section className="relative bg-base">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
+          <p className={`font-mono text-[11px] uppercase tracking-[0.22em] mb-3 ${flow.accent === 'lime' ? 'text-lime' : 'text-saffron'}`}>
+            /flow · {flow.label.toLowerCase()}
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/register" className="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
-              Register Now
+          <h2 className="display text-floodlight text-4xl lg:text-6xl max-w-3xl">{flow.tagline}</h2>
+
+          <ol className="mt-14 space-y-px bg-line border border-line rounded-2xl overflow-hidden">
+            {flow.steps.map((s) => (
+              <li key={s.n} className="bg-base grid md:grid-cols-12 gap-6 p-7 lg:p-9 group hover:bg-surface/30 transition-colors">
+                <div className="md:col-span-2">
+                  <div
+                    className="font-display text-6xl lg:text-7xl leading-none tnum"
+                    style={{ color: flow.accent === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)' }}
+                  >
+                    {s.n}
+                  </div>
+                </div>
+                <div className="md:col-span-10">
+                  <h3 className="font-display text-floodlight text-2xl lg:text-3xl leading-tight">{s.title}</h3>
+                  <p className="mt-3 text-floodlight/75 text-base leading-relaxed max-w-3xl">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative bg-base border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 text-center">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-5">/ ready</div>
+          <h2 className="display text-floodlight text-[12vw] lg:text-[7rem] leading-[0.86]">
+            Step on
+            <br />
+            <span className="text-lime">the pitch.</span>
+          </h2>
+          <div className="mt-10 inline-flex flex-wrap items-center justify-center gap-3">
+            <Link href="/register" className="btn-lime !py-4 !px-7">
+              Pick your role
             </Link>
-            <Link href="/contact" className="bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
-              Contact Us
+            <Link href="/features" className="btn-ghost !py-4 !px-7">
+              See features
             </Link>
           </div>
         </div>

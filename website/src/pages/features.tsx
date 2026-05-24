@@ -2,331 +2,166 @@ import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 
-const FeaturesPage = () => {
-  return (
-    <div>
-      <Head>
-        <title>Platform Features - TeamUp India</title>
-        <meta name="description" content="Explore the comprehensive features of TeamUp India sports platform" />
-      </Head>
+/* =========================================================================
+   /features — feature inventory by role. Tabular, scoreboard-like grid.
+   ========================================================================= */
 
-      {/* Hero Section */}
-      <section className="py-20 px-6 bg-gradient-to-r from-gray-900 to-gray-800 text-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Platform Features</h1>
-          <p className="text-xl text-gray-200 max-w-3xl mx-auto">
-            Comprehensive features designed for players, coaches, stores, and delivery partners
-          </p>
-        </div>
-      </section>
+type Feature = { code: string; title: string; body: string };
 
-      {/* Player Features */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Features for Players</h2>
-            <p className="text-lg text-gray-600">Everything you need to enhance your sports journey</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Find Players</h3>
-              <p className="text-gray-700">
-                Connect with other players in your area who share your passion for sports. 
-                Find teammates, opponents, and training partners based on location, skill level, and interests.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Book Coaches</h3>
-              <p className="text-gray-700">
-                Discover verified coaches in your area with the right expertise for your sport. 
-                Book sessions, check availability, and read reviews from other players.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Join Tournaments</h3>
-              <p className="text-gray-700">
-                Participate in local and regional tournaments organized by verified coaches and sports organizations. 
-                Compete, learn, and showcase your skills.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Buy Equipment</h3>
-              <p className="text-gray-700">
-                Purchase quality sports equipment from verified stores. Compare prices, check availability, 
-                and enjoy reliable delivery to your doorstep.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Track Fitness</h3>
-              <p className="text-gray-700">
-                Monitor your performance, track your progress, and set goals with our comprehensive analytics tools. 
-                See your improvement over time.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Community Connect</h3>
-              <p className="text-gray-700">
-                Join our vibrant sports community. Share experiences, get advice, and stay updated with 
-                the latest sports news and events in your area.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+const PLAYER: Feature[] = [
+  { code: 'PL-01', title: 'Find players', body: 'Match-make by skill, sport and distance. Form squads in under a minute.' },
+  { code: 'PL-02', title: 'Find coaches', body: 'Verified profiles, real availability calendars, transparent rates.' },
+  { code: 'PL-03', title: 'Book pitches', body: 'PlayPoints network — turfs, courts, halls. Pay by wallet, hold by hour.' },
+  { code: 'PL-04', title: 'Tournaments', body: 'Enter as individual or team. Brackets and live scores in the app.' },
+  { code: 'PL-05', title: 'Equipment', body: 'Local sellers, same-day delivery, returns that actually work.' },
+  { code: 'PL-06', title: 'Health Connect', body: 'Steps, distance, lap times — your story in numbers, week by week.' },
+];
 
-      {/* Coach Features */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Features for Coaches</h2>
-            <p className="text-lg text-gray-600">Tools to grow your coaching business</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Verified Profiles</h3>
-              <p className="text-gray-700">
-                Create a professional profile that showcases your expertise, experience, and achievements. 
-                Gain credibility with verified badges and certifications.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Booking Calendar</h3>
-              <p className="text-gray-700">
-                Manage your schedule with our intuitive calendar. Set availability, block time slots, 
-                and track upcoming sessions with ease.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Tournament Hosting</h3>
-              <p className="text-gray-700">
-                Organize and host tournaments on our platform. Manage registrations, schedules, 
-                and results while reaching a wider audience.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Earnings Dashboard</h3>
-              <p className="text-gray-700">
-                Track your earnings, view payment history, and manage payouts. Get insights into 
-                your business performance and growth.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Performance Analytics</h3>
-              <p className="text-gray-700">
-                Access detailed analytics about your students' progress, session attendance, 
-                and overall impact on their development.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Rating System</h3>
-              <p className="text-gray-700">
-                Build your reputation through genuine reviews and ratings from your students. 
-                Higher ratings lead to increased visibility and bookings.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+const COACH: Feature[] = [
+  { code: 'CO-01', title: 'Verified profile', body: 'KYC + face match once. Trust badge for life.' },
+  { code: 'CO-02', title: 'Academy mode', body: 'Batches, attendance, parent dashboard, monthly reports.' },
+  { code: 'CO-03', title: 'Auto-scheduling', body: 'Players pick free slots from your calendar. No DM ping-pong.' },
+  { code: 'CO-04', title: 'Direct payouts', body: 'Weekly settlement to your bank. No follow-up calls.' },
+  { code: 'CO-05', title: 'Performance ledger', body: 'Track each student’s arc — reps, attendance, attendance%, growth.' },
+  { code: 'CO-06', title: 'Video analysis', body: 'Annotate clips, share with parents, build a coaching record.' },
+];
 
-      {/* Store Features */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Features for Stores</h2>
-            <p className="text-lg text-gray-600">Expand your business and reach more customers</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Product Listings</h3>
-              <p className="text-gray-700">
-                List your sports equipment with detailed descriptions, images, and pricing. 
-                Reach customers actively looking for sports gear in your area.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Order Management</h3>
-              <p className="text-gray-700">
-                Efficiently manage incoming orders, track fulfillment status, and communicate 
-                with customers throughout the delivery process.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Delivery Assignment</h3>
-              <p className="text-gray-700">
-                Assign orders to reliable delivery partners for prompt and efficient delivery. 
-                Track delivery status in real-time.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Sales Analytics</h3>
-              <p className="text-gray-700">
-                Access detailed analytics about your sales, popular products, customer demographics, 
-                and seasonal trends to optimize your inventory.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Customer Management</h3>
-              <p className="text-gray-700">
-                Build relationships with your customers, track purchase history, and offer 
-                personalized recommendations and promotions.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Mobile Optimization</h3>
-              <p className="text-gray-700">
-                Manage your store on-the-go with our mobile-optimized dashboard. 
-                Update inventory, process orders, and track sales from anywhere.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+const STORE: Feature[] = [
+  { code: 'ST-01', title: 'Multi-vendor catalog', body: 'List items in minutes. Inventory syncs across the network.' },
+  { code: 'ST-02', title: 'Sponsored placements', body: 'Boost a product on home, search, or tournament pages — set the budget.' },
+  { code: 'ST-03', title: 'Flash sales', body: 'Schedule, target by city or tournament, track in real time.' },
+  { code: 'ST-04', title: 'Same-day delivery', body: 'Route to your delivery partners, or use the PlayIndia network.' },
+  { code: 'ST-05', title: 'Loyalty tiers', body: 'Reward repeat buyers. Auto-tier with no admin work.' },
+  { code: 'ST-06', title: 'Daily ledger', body: 'Revenue, returns, payouts — exportable, audit-ready.' },
+];
 
-      {/* Delivery Features */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Features for Delivery Partners</h2>
-            <p className="text-lg text-gray-600">Earn while contributing to the sports ecosystem</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Smart Delivery</h3>
-              <p className="text-gray-700">
-                Receive delivery assignments based on your location and availability. 
-                Optimize your route with our smart navigation system.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Earnings Tracking</h3>
-              <p className="text-gray-700">
-                Track your daily, weekly, and monthly earnings. View payment history and 
-                estimate future earnings based on your performance.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Location Services</h3>
-              <p className="text-gray-700">
-                Enable location services to receive nearby delivery assignments. 
-                Get directions to pickup and delivery locations seamlessly.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Rating System</h3>
-              <p className="text-gray-700">
-                Build your reputation with ratings from stores and customers. 
-                Higher ratings lead to more delivery opportunities.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Communication</h3>
-              <p className="text-gray-700">
-                Communicate with stores and customers during the delivery process. 
-                Provide updates and resolve issues efficiently.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="mx-auto mb-4">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16 mx-auto" />
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-red-600">Delivery History</h3>
-              <p className="text-gray-700">
-                Maintain a record of all completed deliveries. Access proof of delivery 
-                and customer feedback for quality assurance.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+const DELIVERY: Feature[] = [
+  { code: 'DL-01', title: 'Self-scheduling', body: 'You set your shifts. Algorithm respects them.' },
+  { code: 'DL-02', title: 'Live route', body: 'Pickup → drop optimised. Heatmaps for the next active zone.' },
+  { code: 'DL-03', title: 'Weekly payouts', body: 'Settle every Monday. Tips & bonuses on the same statement.' },
+  { code: 'DL-04', title: 'Insurance covered', body: 'On-duty cover by default. No paperwork drama.' },
+];
 
-      {/* Call to Action */}
-      <section className="py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Ready to Experience Our Features?</h2>
-          <p className="text-lg text-gray-700 mb-8">
-            Join thousands of players, coaches, stores, and delivery partners already using TeamUp India.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/register" className="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
-              Register Now
-            </Link>
-            <Link href="/contact" className="bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
-              Learn More
-            </Link>
-          </div>
+const FeaturesPage: React.FC = () => (
+  <div className="bg-base text-floodlight">
+    <Head>
+      <title>Features — PlayIndia</title>
+      <meta name="description" content="Every feature on the PlayIndia network, by role." />
+    </Head>
+
+    {/* Hero */}
+    <section className="relative overflow-hidden">
+      <div className="floodlight absolute inset-0" aria-hidden="true" />
+      <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
+      <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-14">
+        <div className="chip mb-7">
+          <span className="chip-dot" />
+          The kit · v2.4
         </div>
-      </section>
+        <h1 className="display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+          Every feature,
+          <br />
+          by <span className="text-lime">role</span>.
+        </h1>
+        <p className="mt-6 text-floodlight/75 text-lg max-w-2xl">
+          A working inventory of what the platform actually does today. Anything marked <span className="text-lime">live</span> is shipped; anything else is in the next sprint.
+        </p>
+      </div>
+    </section>
+
+    <FeatureSection
+      slug="players"
+      title="For players"
+      accent="lime"
+      total={PLAYER.length}
+      blurb="Find a coach, book a pitch, join a tournament, buy gear, track your week."
+      features={PLAYER}
+    />
+    <FeatureSection
+      slug="coaches"
+      title="For coaches"
+      accent="lime"
+      total={COACH.length}
+      blurb="Run your sessions and academy without the spreadsheet drag."
+      features={COACH}
+    />
+    <FeatureSection
+      slug="stores"
+      title="For stores"
+      accent="saffron"
+      total={STORE.length}
+      blurb="Be the kit-room for your city. Sell, ship, settle."
+      features={STORE}
+    />
+    <FeatureSection
+      slug="delivery"
+      title="For delivery partners"
+      accent="saffron"
+      total={DELIVERY.length}
+      blurb="Pick orders nearby, set your hours, get paid on time."
+      features={DELIVERY}
+    />
+
+    {/* Closing CTA */}
+    <section className="relative bg-base border-t border-line">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 text-center">
+        <h2 className="display text-floodlight text-[12vw] lg:text-[7rem] leading-[0.86]">
+          Pick a role.
+          <br />
+          <span className="text-lime">Pick it up.</span>
+        </h2>
+        <div className="mt-10 inline-flex flex-wrap items-center justify-center gap-3">
+          <Link href="/register" className="btn-lime !py-4 !px-7">
+            Join the league
+            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </Link>
+          <Link href="/how-it-works" className="btn-ghost !py-4 !px-7">
+            How it works
+          </Link>
+        </div>
+      </div>
+    </section>
+  </div>
+);
+
+const FeatureSection: React.FC<{
+  slug: string;
+  title: string;
+  accent: 'lime' | 'saffron';
+  total: number;
+  blurb: string;
+  features: Feature[];
+}> = ({ slug, title, accent, total, blurb, features }) => (
+  <section id={slug} className="relative bg-base border-t border-line">
+    <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
+      <div className="grid lg:grid-cols-12 gap-10 items-end mb-10">
+        <div className="lg:col-span-7">
+          <div className={`font-mono text-[11px] uppercase tracking-[0.22em] mb-3 ${accent === 'lime' ? 'text-lime' : 'text-saffron'}`}>
+            /{slug} · {total} features
+          </div>
+          <h2 className="display text-floodlight text-4xl lg:text-6xl">{title}</h2>
+        </div>
+        <p className="lg:col-span-5 text-floodlight/75 text-base leading-relaxed">{blurb}</p>
+      </div>
+
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line rounded-2xl overflow-hidden">
+        {features.map((f) => (
+          <div key={f.code} className="bg-base p-6 lg:p-7 hover:bg-surface/40 transition-colors group">
+            <div className="flex items-center justify-between">
+              <span className={`font-mono text-[11px] uppercase tracking-[0.22em] ${accent === 'lime' ? 'text-lime' : 'text-saffron'}`}>
+                {f.code}
+              </span>
+              <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-muted px-2 py-0.5 border border-line rounded-full">live</span>
+            </div>
+            <h3 className="mt-4 font-display text-floodlight text-xl leading-tight">{f.title}</h3>
+            <p className="mt-2 text-floodlight/70 text-[14px] leading-relaxed">{f.body}</p>
+          </div>
+        ))}
+      </div>
     </div>
-  );
-};
+  </section>
+);
 
 export default FeaturesPage;
