@@ -2,6 +2,49 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '@/components/Layout';
 
+const DELIVERIES = [
+  {
+    title: 'Cricket Kit Delivery',
+    customer: 'Rahul Sharma, 42 MG Road, Mumbai',
+    order: 'ORD-789456',
+    placed: 'Jan 10, 2026',
+    status: 'On the way',
+    amount: '₹1,200',
+    primaryAction: 'Start navigation',
+    secondaryAction: 'Contact customer',
+    final: 'Mark delivered',
+  },
+  {
+    title: 'Tennis Racket Delivery',
+    customer: 'Priya Patel, 15 Park Street, Kolkata',
+    order: 'ORD-123789',
+    placed: 'Jan 10, 2026',
+    status: 'Pending pickup',
+    amount: '₹850',
+    primaryAction: 'Go to pickup',
+    secondaryAction: 'Contact store',
+    final: null,
+  },
+  {
+    title: 'Yoga Mat Delivery',
+    customer: 'Amit Kumar, 23 Connaught Place, Delhi',
+    order: 'ORD-456123',
+    placed: 'Jan 10, 2026',
+    status: 'On the way',
+    amount: '₹600',
+    primaryAction: 'Start navigation',
+    secondaryAction: 'Contact customer',
+    final: 'Mark delivered',
+  },
+];
+
+const statusClass = (s: string) => {
+  if (s === 'On the way') return 'border-saffron/40 text-saffron bg-saffron/10';
+  if (s === 'Pending pickup') return 'border-saffron/40 text-saffron bg-saffron/10';
+  if (s === 'Delivered') return 'border-lime/40 text-lime bg-lime/10';
+  return 'border-line text-floodlight bg-surface-2/40';
+};
+
 export default function DeliveryActive() {
   return (
     <Layout title="Active Deliveries - TeamUp India" description="Manage your active deliveries and track progress">
@@ -10,22 +53,23 @@ export default function DeliveryActive() {
         <meta name="description" content="Manage your active deliveries and track progress" />
       </Head>
 
-      {/* Active Deliveries Hero */}
-      <section className="py-20 px-6 bg-gradient-to-r from-gray-900 to-gray-800 text-white">
-        <div className="max-w-7xl mx-auto">
-          <h1 className="text-4xl font-bold mb-6">Active Deliveries</h1>
-          <p className="text-xl text-gray-300">Manage your current deliveries and track progress</p>
-        </div>
-      </section>
+      <div className="min-h-screen bg-base text-floodlight">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
+          {/* Header */}
+          <div className="mb-10">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ delivery · active</div>
+            <h1 className="display text-floodlight text-5xl lg:text-6xl">Active drops.</h1>
+            <p className="mt-3 text-floodlight/70 max-w-xl">
+              Pick up, navigate, and clear every package on your route.
+            </p>
+          </div>
 
-      {/* Active Deliveries List */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex justify-between items-center mb-8">
-            <h2 className="text-3xl font-bold text-gray-800">Current Deliveries</h2>
-            <div className="flex items-center">
-              <span className="mr-4 text-gray-600">Status:</span>
-              <select className="border border-gray-300 rounded-lg px-4 py-2">
+          {/* Status filter row */}
+          <div className="mb-6 flex items-center justify-between gap-4 flex-wrap">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ current deliveries</div>
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">Status</span>
+              <select className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-saffron transition-colors">
                 <option>All</option>
                 <option>On the way</option>
                 <option>Pending pickup</option>
@@ -34,144 +78,100 @@ export default function DeliveryActive() {
             </div>
           </div>
 
-          <div className="space-y-6">
-            <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-800">Cricket Kit Delivery</h3>
-                  <p className="text-gray-600 mt-1">To: Rahul Sharma, 42 MG Road, Mumbai</p>
-                  <p className="text-gray-600">Order #ORD-789456, Placed: Jan 10, 2026</p>
+          {/* Delivery cards */}
+          <div className="space-y-4 mb-10">
+            {DELIVERIES.map((d) => (
+              <div key={d.order} className="card p-6 lg:p-7">
+                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                  <div className="flex-1 min-w-0">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">/ {d.order}</div>
+                    <h3 className="mt-2 font-display text-floodlight text-xl">{d.title}</h3>
+                    <p className="mt-2 text-sm text-floodlight/75">To · {d.customer}</p>
+                    <p className="mt-1 text-xs font-mono text-muted">Placed {d.placed}</p>
+                  </div>
+                  <div className="md:text-right flex flex-row md:flex-col md:items-end items-center gap-3">
+                    <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border ${statusClass(d.status)}`}>
+                      <span className="w-1 h-1 rounded-full bg-current" />
+                      {d.status}
+                    </span>
+                    <span className="font-display tnum text-saffron text-xl">{d.amount}</span>
+                  </div>
                 </div>
-                <div className="text-right">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
-                    On the way
-                  </span>
-                  <p className="mt-2 font-semibold text-gray-800">₹1,200</p>
+                <div className="mt-5 flex flex-wrap justify-between gap-3 pt-4 border-t border-line">
+                  <div className="flex flex-wrap gap-2">
+                    <button className="px-3.5 py-2 rounded-full text-[10px] font-mono uppercase tracking-[0.18em] border border-lime/40 text-lime hover:bg-lime/10 transition-colors">
+                      {d.primaryAction}
+                    </button>
+                    <button className="px-3.5 py-2 rounded-full text-[10px] font-mono uppercase tracking-[0.18em] border border-line text-floodlight hover:border-saffron hover:text-saffron transition-colors">
+                      {d.secondaryAction}
+                    </button>
+                  </div>
+                  {d.final ? (
+                    <button className="px-3.5 py-2 rounded-full text-[10px] font-mono uppercase tracking-[0.18em] border border-saffron text-base bg-saffron hover:opacity-90 transition-opacity">
+                      {d.final}
+                    </button>
+                  ) : (
+                    <button className="px-3.5 py-2 rounded-full text-[10px] font-mono uppercase tracking-[0.18em] border border-line text-muted opacity-60 cursor-not-allowed">
+                      Mark delivered
+                    </button>
+                  )}
                 </div>
               </div>
-              <div className="mt-4 flex justify-between">
-                <div className="flex space-x-4">
-                  <button className="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg transition duration-300">
-                    Start Navigation
-                  </button>
-                  <button className="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg transition duration-300">
-                    Contact Customer
-                  </button>
+            ))}
+          </div>
+
+          {/* Performance scoreboard */}
+          <div className="mb-6">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-4">/ delivery performance</div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden">
+              {[
+                { idx: 'P01', label: 'Deliveries today', value: '24', tone: 'floodlight' },
+                { idx: 'P02', label: 'Earnings today', value: '₹6,500', tone: 'saffron' },
+                { idx: 'P03', label: 'On-time rate', value: '98%', tone: 'floodlight' },
+                { idx: 'P04', label: 'Avg rating', value: '4.9', tone: 'saffron' },
+              ].map((s) => (
+                <div key={s.idx} className="bg-base p-6">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{s.idx}</div>
+                  <div className={`mt-3 font-display tnum text-3xl lg:text-4xl leading-none ${s.tone === 'saffron' ? 'text-saffron' : 'text-floodlight'}`}>
+                    {s.value}
+                  </div>
+                  <div className="mt-3 text-floodlight/75 text-sm">{s.label}</div>
                 </div>
-                <button className="bg-purple-500 hover:bg-purple-600 text-white py-2 px-4 rounded-lg transition duration-300">
-                  Mark as Delivered
-                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Route map placeholder */}
+          <div className="card p-6 lg:p-8 mb-10">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ route</div>
+            <h3 className="mt-1 font-display text-floodlight text-2xl mb-5">Today's route</h3>
+            <div className="h-64 rounded-xl pitch-grid border border-line flex items-center justify-center">
+              <div className="text-center">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">Map</div>
+                <p className="mt-2 text-sm text-floodlight/60">Live route with delivery pins</p>
               </div>
             </div>
+          </div>
 
-            <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-800">Tennis Racket Delivery</h3>
-                  <p className="text-gray-600 mt-1">To: Priya Patel, 15 Park Street, Kolkata</p>
-                  <p className="text-gray-600">Order #ORD-123789, Placed: Jan 10, 2026</p>
-                </div>
-                <div className="text-right">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">
-                    Pending pickup
-                  </span>
-                  <p className="mt-2 font-semibold text-gray-800">₹850</p>
-                </div>
+          {/* CTA */}
+          <div className="card p-8 lg:p-10 relative overflow-hidden">
+            <div className="floodlight absolute inset-0 pointer-events-none opacity-50" />
+            <div className="relative flex flex-col md:flex-row md:items-center gap-6">
+              <div className="flex-1">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron">/ more drops</div>
+                <h2 className="mt-2 display text-floodlight text-3xl">Ready for more deliveries?</h2>
+                <p className="mt-2 text-floodlight/70 max-w-xl">
+                  Go online to start receiving new assignments straight to your queue.
+                </p>
               </div>
-              <div className="mt-4 flex justify-between">
-                <div className="flex space-x-4">
-                  <button className="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg transition duration-300">
-                    Go to Pickup
-                  </button>
-                  <button className="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg transition duration-300">
-                    Contact Store
-                  </button>
-                </div>
-                <button className="bg-gray-300 text-gray-500 py-2 px-4 rounded-lg transition duration-300 cursor-not-allowed">
-                  Mark as Delivered
-                </button>
-              </div>
-            </div>
-
-            <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
-              <div className="flex justify-between items-start">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-800">Yoga Mat Delivery</h3>
-                  <p className="text-gray-600 mt-1">To: Amit Kumar, 23 Connaught Place, Delhi</p>
-                  <p className="text-gray-600">Order #ORD-456123, Placed: Jan 10, 2026</p>
-                </div>
-                <div className="text-right">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
-                    On the way
-                  </span>
-                  <p className="mt-2 font-semibold text-gray-800">₹600</p>
-                </div>
-              </div>
-              <div className="mt-4 flex justify-between">
-                <div className="flex space-x-4">
-                  <button className="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg transition duration-300">
-                    Start Navigation
-                  </button>
-                  <button className="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg transition duration-300">
-                    Contact Customer
-                  </button>
-                </div>
-                <button className="bg-purple-500 hover:bg-purple-600 text-white py-2 px-4 rounded-lg transition duration-300">
-                  Mark as Delivered
-                </button>
+              <div className="flex gap-3">
+                <button className="btn-lime" style={{ background: 'var(--color-saffron)' }}>Go online</button>
+                <Link href="/delivery/history" className="btn-ghost">View history</Link>
               </div>
             </div>
           </div>
         </div>
-      </section>
-
-      {/* Delivery Stats */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">Delivery Performance</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-            <div className="bg-white p-6 rounded-xl border border-gray-200 text-center">
-              <h3 className="text-2xl font-bold text-blue-700">24</h3>
-              <p className="text-gray-600">Deliveries Today</p>
-            </div>
-            <div className="bg-white p-6 rounded-xl border border-gray-200 text-center">
-              <h3 className="text-2xl font-bold text-green-700">₹6,500</h3>
-              <p className="text-gray-600">Earnings Today</p>
-            </div>
-            <div className="bg-white p-6 rounded-xl border border-gray-200 text-center">
-              <h3 className="text-2xl font-bold text-orange-700">98%</h3>
-              <p className="text-gray-600">On-time Rate</p>
-            </div>
-            <div className="bg-white p-6 rounded-xl border border-gray-200 text-center">
-              <h3 className="text-2xl font-bold text-purple-700">4.9</h3>
-              <p className="text-gray-600">Avg. Rating</p>
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded-xl border border-gray-200">
-            <h3 className="text-xl font-semibold mb-4 text-gray-800">Today's Route</h3>
-            <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64 flex items-center justify-center">
-              <span className="text-gray-500">Map showing delivery locations</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-16 px-6 bg-gradient-to-r from-green-500 to-blue-500 text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6">Ready for More Deliveries?</h2>
-          <p className="text-xl mb-8">Accept more deliveries to increase your earnings.</p>
-          <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-            <button className="bg-white text-green-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold transition duration-300">
-              Go Online
-            </button>
-            <Link href="/delivery/history" className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-lg font-semibold transition duration-300">
-              View History
-            </Link>
-          </div>
-        </div>
-      </section>
+      </div>
     </Layout>
   );
 }
