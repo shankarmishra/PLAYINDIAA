@@ -337,19 +337,8 @@ const Login = () => {
             </div>
           </div>
 
-          {/* Quick-route chips below the card */}
-          <div className="mt-6 flex flex-wrap gap-2 max-w-md lg:ml-auto justify-end">
-            {[
-              { href: '/register/player', label: 'Player' },
-              { href: '/register/coach', label: 'Coach' },
-              { href: '/register/store', label: 'Store' },
-              { href: '/register/delivery', label: 'Delivery' },
-            ].map((r) => (
-              <Link key={r.href} href={r.href} className="chip hover:border-lime transition-colors">
-                Join as {r.label}
-              </Link>
-            ))}
-          </div>
+          {/* Demo accounts card — click to autofill */}
+          <DemoAccountsCard onPick={(e, p) => { setEmail(e); setPassword(p); }} />
         </div>
       </div>
     </div>
@@ -380,6 +369,53 @@ const Field: React.FC<{
       placeholder={placeholder}
       className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
     />
+  </div>
+);
+
+// Demo credentials shown on the login card so anyone can try every role
+// without needing to register. Seed script must keep these accounts active.
+const DEMO_ACCOUNTS = [
+  { role: 'Player',   email: 'aarav@playindia.com',   password: 'Player@2026',   panel: '/player/profile' },
+  { role: 'Coach',    email: 'ravi@playindia.com',    password: 'Coach@2026',    panel: '/coach' },
+  { role: 'Store',    email: 'bandra@playindia.com',  password: 'Store@2026',    panel: '/store' },
+  { role: 'Delivery', email: 'kabir@playindia.com',   password: 'Delivery@2026', panel: '/delivery' },
+];
+
+const DemoAccountsCard: React.FC<{ onPick: (email: string, password: string) => void }> = ({ onPick }) => (
+  <div className="mt-6 card p-5 max-w-md lg:ml-auto">
+    <div className="flex items-center justify-between mb-4">
+      <div>
+        <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron">/ demo accounts</div>
+        <h3 className="mt-1 font-display text-floodlight text-sm uppercase tracking-wide">Try every panel</h3>
+      </div>
+      <span className="font-mono text-[10px] text-muted uppercase tracking-wider px-2 py-0.5 border border-line rounded-full">
+        click to fill
+      </span>
+    </div>
+    <div className="space-y-1.5">
+      {DEMO_ACCOUNTS.map((a) => (
+        <button
+          key={a.role}
+          type="button"
+          onClick={() => onPick(a.email, a.password)}
+          className="w-full grid grid-cols-[60px_1fr_auto] items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-base transition-colors text-left group"
+        >
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-saffron">
+            {a.role}
+          </span>
+          <span className="font-mono text-xs text-floodlight truncate">
+            {a.email}
+            <span className="text-muted"> · {a.password}</span>
+          </span>
+          <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-muted group-hover:text-saffron transition-colors" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </button>
+      ))}
+    </div>
+    <div className="mt-3 pt-3 border-t border-line text-[10px] font-mono uppercase tracking-[0.18em] text-muted">
+      Admin? Use <span className="text-floodlight">admin@playindia.com / Admin@2026</span> on the <Link href="/admin/login" className="text-saffron hover:underline">admin console →</Link>
+    </div>
   </div>
 );
 
