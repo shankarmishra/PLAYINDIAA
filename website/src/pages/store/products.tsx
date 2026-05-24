@@ -271,206 +271,201 @@ const StoreProducts = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mb-4"></div>
-          <p className="text-gray-600">Loading products...</p>
+      <StoreLayout title="Store Products - TeamUp India" description="Manage your sports equipment products and inventory">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
+          <div className="border border-line rounded-2xl py-20 text-center">
+            <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
+            <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Loading products…</p>
+          </div>
         </div>
-      </div>
+      </StoreLayout>
     );
   }
 
   return (
     <StoreLayout title="Store Products - TeamUp India" description="Manage your sports equipment products and inventory">
-
-      {/* Header */}
-      <section className="py-12 px-6 bg-gradient-to-r from-gray-900 to-gray-800 text-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex justify-between items-center">
-            <div>
-              <h1 className="text-4xl font-bold mb-2">Manage Products</h1>
-              <p className="text-xl text-gray-300">Add, edit, and manage your sports equipment inventory</p>
-            </div>
-            <Link
-              href="/store/products/add"
-              className="bg-green-500 hover:bg-green-600 text-white py-3 px-6 rounded-lg font-semibold transition duration-300"
-            >
-              Add New Product
-            </Link>
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
+        {/* Header */}
+        <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ store · products</div>
+            <h1 className="display text-floodlight text-5xl lg:text-6xl">Catalog.</h1>
+            <p className="mt-3 text-floodlight/70 max-w-xl">
+              Build, edit, and toggle every product you ship from the shelf.
+            </p>
           </div>
+          <Link href="/store/products/add" className="btn-lime" style={{ background: 'var(--color-saffron)' }}>
+            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            Add product
+          </Link>
         </div>
-      </section>
 
-      {error && (
-        <div className="max-w-7xl mx-auto px-6 pt-6">
-          <StoreErrorDisplay 
-            error={error}
-            onRetry={() => {
-              setError(null);
-              hasFetchedRef.current = false;
-              loadStoreAndProducts();
-            }}
-          />
-        </div>
-      )}
+        {error && (
+          <div className="mb-8">
+            <StoreErrorDisplay
+              error={error}
+              onRetry={() => {
+                setError(null);
+                hasFetchedRef.current = false;
+                loadStoreAndProducts();
+              }}
+            />
+          </div>
+        )}
 
-      {/* Search and Filters */}
-      <section className="py-6 px-6 bg-white border-b">
-        <div className="max-w-7xl mx-auto">
+        {/* Search + filters */}
+        <div className="card p-5 lg:p-6 mb-6">
           <div className="flex flex-col md:flex-row gap-4">
-            <div className="flex-1">
+            <div className="flex-1 relative">
+              <svg viewBox="0 0 24 24" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </svg>
               <input
                 type="text"
-                placeholder="Search products..."
+                placeholder="Search products…"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted text-sm focus:outline-none focus:border-saffron transition-colors"
               />
             </div>
-            <div className="flex gap-2 overflow-x-auto">
+            <div className="flex gap-2 overflow-x-auto -mx-1 px-1">
               {categories.map((cat) => (
                 <button
                   key={cat.value}
                   onClick={() => setSelectedCategory(cat.value)}
-                  className={`px-4 py-2 rounded-lg font-semibold whitespace-nowrap transition duration-300 ${
+                  className={`flex-shrink-0 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] transition-colors border ${
                     selectedCategory === cat.value
-                      ? 'bg-red-600 text-white'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                      ? 'bg-saffron text-base border-saffron'
+                      : 'bg-base text-floodlight/80 border-line hover:border-saffron/60'
                   }`}
                 >
-                  <span className="mr-2">{cat.icon}</span>
                   {cat.label}
                 </button>
               ))}
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Low Stock Alert */}
-      {lowStockProducts.length > 0 && (
-        <section className="py-4 px-6 bg-yellow-50 border-b border-yellow-200">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center">
-                <span className="text-2xl mr-2">⚠️</span>
-                <span className="font-semibold text-yellow-800">
-                  {lowStockProducts.length} product{lowStockProducts.length > 1 ? 's' : ''} running low on stock
-                </span>
-              </div>
-              <Link href="/store/inventory" className="text-yellow-800 hover:underline font-medium">
-                View Inventory
-              </Link>
-            </div>
+        {/* Low stock alert */}
+        {lowStockProducts.length > 0 && (
+          <div role="alert" className="mb-6 flex items-center gap-3 rounded-lg border border-saffron/40 bg-saffron/10 px-5 py-3 text-sm text-floodlight">
+            <svg viewBox="0 0 20 20" className="w-5 h-5 flex-shrink-0 text-saffron" fill="currentColor">
+              <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+            </svg>
+            <span className="flex-1">
+              <span className="font-display uppercase text-saffron tracking-wider text-xs mr-2">Low stock</span>
+              {lowStockProducts.length} product{lowStockProducts.length > 1 ? 's' : ''} running low.
+            </span>
+            <Link href="/store/inventory" className="link-athletic text-saffron flex-shrink-0">
+              View inventory →
+            </Link>
           </div>
-        </section>
-      )}
+        )}
 
-      {/* Products Grid */}
-      <section className="py-8 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex justify-between items-center mb-6">
-            <h2 className="text-2xl font-bold text-gray-800">
-              Your Products ({filteredProducts.length})
+        {/* Section header */}
+        <div className="flex items-end justify-between mb-4">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ catalog</div>
+            <h2 className="mt-1 font-display text-floodlight text-2xl">
+              Your products <span className="text-muted">({filteredProducts.length})</span>
             </h2>
           </div>
+        </div>
 
-          {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredProducts.map((product) => (
-                <div key={product._id} className="bg-white p-6 rounded-xl border border-gray-200 hover:shadow-lg transition duration-300">
-                  <div className="mb-4">
-                    {product.images && product.images.length > 0 ? (
-                      <img
-                        src={product.images[0]}
-                        alt={product.name}
-                        className="w-full h-48 object-cover rounded-lg"
-                      />
-                    ) : (
-                      <div className="w-full h-48 bg-gray-200 border-2 border-dashed rounded-lg flex items-center justify-center">
-                        <span className="text-gray-400">No Image</span>
-                      </div>
-                    )}
-                  </div>
-                  
-                  <h3 className="text-xl font-semibold mb-2 text-gray-800">{product.name}</h3>
-                  <p className="text-gray-600 mb-3 text-sm line-clamp-2">
+        {filteredProducts.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredProducts.map((product) => (
+              <div key={product._id} className="card overflow-hidden flex flex-col">
+                <div className="relative aspect-[4/3] bg-base border-b border-line overflow-hidden">
+                  {product.images && product.images.length > 0 ? (
+                    <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center pitch-grid">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">No image</span>
+                    </div>
+                  )}
+                  <span className={`absolute top-3 right-3 inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border backdrop-blur-md ${
+                    product.availability.isActive
+                      ? 'border-lime/40 text-lime bg-lime/15'
+                      : 'border-line text-muted bg-base/60'
+                  }`}>
+                    <span className="w-1 h-1 rounded-full bg-current" />
+                    {product.availability.isActive ? 'Active' : 'Inactive'}
+                  </span>
+                </div>
+
+                <div className="p-5 flex-1 flex flex-col">
+                  <h3 className="font-display text-floodlight text-lg leading-tight">{product.name}</h3>
+                  <p className="mt-2 text-sm text-floodlight/70 line-clamp-2 min-h-[2.5rem]">
                     {product.description || 'No description'}
                   </p>
-                  
-                  <div className="flex justify-between items-center mb-3">
-                    <div>
-                      <span className="text-lg font-bold text-green-600">
-                        ₹{product.price.selling.toLocaleString()}
-                      </span>
-                      {product.price.original > product.price.selling && (
-                        <span className="text-sm text-gray-500 line-through ml-2">
-                          ₹{product.price.original.toLocaleString()}
-                        </span>
-                      )}
-                    </div>
-                    <span className={`px-2 py-1 rounded text-xs font-semibold ${
-                      product.availability.isActive
-                        ? 'bg-green-100 text-green-800'
-                        : 'bg-gray-100 text-gray-800'
-                    }`}>
-                      {product.availability.isActive ? 'Active' : 'Inactive'}
-                    </span>
-                  </div>
 
-                  <div className="flex justify-between items-center mb-4 text-sm text-gray-600">
-                    <span>Stock: {product.inventory.quantity}</span>
-                    {product.ratings && (
-                      <span>⭐ {product.ratings.average.toFixed(1)} ({product.ratings.count})</span>
+                  <div className="mt-4 flex items-baseline gap-2">
+                    <span className="font-display tnum text-saffron text-2xl">
+                      ₹{product.price.selling.toLocaleString()}
+                    </span>
+                    {product.price.original > product.price.selling && (
+                      <span className="font-mono text-xs text-muted line-through">
+                        ₹{product.price.original.toLocaleString()}
+                      </span>
                     )}
                   </div>
 
-                  <div className="flex gap-2">
+                  <div className="mt-3 flex items-center justify-between text-xs font-mono uppercase tracking-[0.18em] text-muted">
+                    <span>Stock · {product.inventory.quantity}</span>
+                    {product.ratings && (
+                      <span className="text-floodlight/80">★ {product.ratings.average.toFixed(1)} · {product.ratings.count}</span>
+                    )}
+                  </div>
+
+                  <div className="mt-5 grid grid-cols-3 gap-2">
                     <button
                       onClick={() => router.push(`/store/products/edit/${product._id}`)}
-                      className="flex-1 bg-blue-500 hover:bg-blue-600 text-white px-3 py-2 rounded text-sm font-semibold transition duration-300"
+                      className="px-3 py-2 rounded-full text-[10px] font-mono uppercase tracking-[0.18em] border border-line text-floodlight hover:border-saffron hover:text-saffron transition-colors"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleToggleStatus(product)}
-                      className={`flex-1 px-3 py-2 rounded text-sm font-semibold transition duration-300 ${
+                      className={`px-3 py-2 rounded-full text-[10px] font-mono uppercase tracking-[0.18em] border transition-colors ${
                         product.availability.isActive
-                          ? 'bg-yellow-500 hover:bg-yellow-600 text-white'
-                          : 'bg-green-500 hover:bg-green-600 text-white'
+                          ? 'border-line text-floodlight hover:border-saffron hover:text-saffron'
+                          : 'border-lime/50 text-lime hover:bg-lime/10'
                       }`}
                     >
-                      {product.availability.isActive ? 'Deactivate' : 'Activate'}
+                      {product.availability.isActive ? 'Pause' : 'Go live'}
                     </button>
                     <button
                       onClick={() => handleDelete(product._id)}
-                      className="bg-red-500 hover:bg-red-600 text-white px-3 py-2 rounded text-sm font-semibold transition duration-300"
+                      className="px-3 py-2 rounded-full text-[10px] font-mono uppercase tracking-[0.18em] border border-saffron/40 text-saffron hover:bg-saffron/10 transition-colors"
                     >
                       Delete
                     </button>
                   </div>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="bg-white p-12 rounded-xl border border-gray-200 text-center">
-              <div className="text-6xl mb-4">📦</div>
-              <h3 className="text-2xl font-bold text-gray-800 mb-2">No products found</h3>
-              <p className="text-gray-600 mb-6">
-                {searchQuery || selectedCategory !== 'all'
-                  ? 'Try adjusting your search or filters'
-                  : 'Start by adding your first product to your store'}
-              </p>
-              <Link
-                href="/store/products/add"
-                className="inline-block bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition duration-300"
-              >
-                Add Your First Product
-              </Link>
-            </div>
-          )}
-        </div>
-      </section>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="card p-12 text-center">
+            <div className="text-muted font-mono text-xs uppercase tracking-[0.22em]">No products found</div>
+            <p className="mt-2 text-floodlight/70 text-sm max-w-md mx-auto">
+              {searchQuery || selectedCategory !== 'all'
+                ? 'Try adjusting your search or filters.'
+                : 'Start by adding your first product to your store.'}
+            </p>
+            <Link href="/store/products/add" className="mt-6 inline-flex btn-lime" style={{ background: 'var(--color-saffron)' }}>
+              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Add product
+            </Link>
+          </div>
+        )}
+      </div>
     </StoreLayout>
   );
 };

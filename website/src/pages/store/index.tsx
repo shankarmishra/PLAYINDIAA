@@ -461,12 +461,14 @@ const StoreDashboard = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mb-4"></div>
-          <p className="text-gray-600">Loading dashboard...</p>
+      <StoreLayout title="Store Dashboard - TeamUp India" description="Manage your sports store on TeamUp India">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
+          <div className="border border-line rounded-2xl py-20 text-center">
+            <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
+            <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Spinning up your shop…</p>
+          </div>
         </div>
-      </div>
+      </StoreLayout>
     );
   }
 
@@ -509,180 +511,197 @@ const StoreDashboard = () => {
 
   return (
     <StoreLayout title="Store Dashboard - TeamUp India" description="Manage your sports store on TeamUp India">
-      <div className="max-w-7xl mx-auto py-8 px-6">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
         {/* Warning banner if profile not found */}
         {profileNotFound && (
-          <div className="mb-6 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
-            <div className="flex items-center justify-between">
-              <div className="flex">
-                <div className="flex-shrink-0">
-                  <svg className="h-5 w-5 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-                  </svg>
-                </div>
-                <div className="ml-3">
-                  <p className="text-sm text-yellow-700">
-                    <strong>Store profile not found.</strong> Please complete your store registration to access all features.
-                  </p>
-                </div>
-              </div>
-              <Link 
-                href="/store/register" 
-                className="ml-4 bg-yellow-400 hover:bg-yellow-500 text-yellow-900 px-4 py-2 rounded-md text-sm font-medium transition duration-300"
-              >
-                Complete Registration
-              </Link>
+          <div role="alert" className="mb-8 flex gap-3 rounded-lg border border-saffron/40 bg-saffron/10 px-5 py-4 text-sm text-floodlight">
+            <svg viewBox="0 0 20 20" className="w-5 h-5 mt-0.5 flex-shrink-0 text-saffron" fill="currentColor">
+              <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+            </svg>
+            <div className="flex-1">
+              <p className="font-display uppercase text-xs tracking-wider text-saffron mb-1">Store profile missing</p>
+              <p className="text-floodlight/85">Complete your store registration to unlock the full dashboard.</p>
             </div>
+            <Link href="/store/register" className="link-athletic text-saffron flex-shrink-0">
+              Complete →
+            </Link>
           </div>
         )}
 
-        {/* Show other errors as banner (not blocking) */}
+        {/* Other errors as inline banner */}
         {error && !profileNotFound && (
-          <div className="mb-6 bg-red-50 border-l-4 border-red-400 p-4 rounded">
-            <div className="flex">
-              <div className="flex-shrink-0">
-                <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-                </svg>
-              </div>
-              <div className="ml-3">
-                <p className="text-sm text-red-700">{error}</p>
-              </div>
+          <div role="alert" className="mb-8 flex gap-3 rounded-lg border border-saffron/40 bg-saffron/10 px-5 py-4 text-sm text-floodlight">
+            <svg viewBox="0 0 20 20" className="w-5 h-5 mt-0.5 flex-shrink-0 text-saffron" fill="currentColor">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM10 6v5M10 14v.01" clipRule="evenodd" />
+            </svg>
+            <div className="flex-1">
+              <p className="font-display uppercase text-xs tracking-wider text-saffron mb-1">Network notice</p>
+              <p className="text-floodlight/85">{error}</p>
             </div>
           </div>
         )}
 
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">
-            Hi {user?.name || 'Store Owner'}, Welcome Back!
+        {/* Header */}
+        <div className="mb-10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">
+            / store · dashboard
+          </div>
+          <h1 className="display text-floodlight text-5xl lg:text-6xl">
+            Welcome back, {user?.name?.split(' ')[0] || 'Owner'}.
           </h1>
-          <p className="text-gray-600">Manage your sports store and track your sales</p>
+          <p className="mt-3 text-floodlight/70 max-w-2xl">
+            A live look at your shop — orders, inventory, and the cash moving through the gates.
+          </p>
           {storeInfo.storeName && (
-            <p className="text-gray-700 font-medium mt-2">Store: {storeInfo.storeName}</p>
+            <div className="mt-4 inline-flex items-center gap-2 chip" style={{ borderColor: 'rgba(255,107,53,0.4)', background: 'rgba(255,107,53,0.08)' }}>
+              <span className="chip-dot" style={{ background: 'var(--color-saffron)', boxShadow: '0 0 10px var(--color-saffron)' }} />
+              {storeInfo.storeName}
+            </div>
           )}
         </div>
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-700 mb-2">Total Products</h3>
-            <p className="text-3xl font-bold text-red-600">{stats.totalProducts}</p>
-            <p className="text-sm text-gray-500 mt-1">Listed products</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-700 mb-2">Today's Orders</h3>
-            <p className="text-3xl font-bold text-green-600">{stats.todayOrders}</p>
-            <p className="text-sm text-gray-500 mt-1">New orders today</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-700 mb-2">Monthly Revenue</h3>
-            <p className="text-3xl font-bold text-blue-600">₹{stats.monthlyRevenue.toLocaleString()}</p>
-            <p className="text-sm text-gray-500 mt-1">This month</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-700 mb-2">Pending Orders</h3>
-            <p className="text-3xl font-bold text-yellow-600">{stats.pendingOrders}</p>
-            <p className="text-sm text-gray-500 mt-1">Awaiting processing</p>
+        {/* Scoreboard */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden mb-10">
+          {[
+            { idx: 'S01', label: 'Listed products', sub: 'Catalog', value: stats.totalProducts.toString(), tone: 'floodlight' },
+            { idx: 'S02', label: "Today's orders", sub: 'New', value: stats.todayOrders.toString(), tone: 'saffron' },
+            { idx: 'S03', label: 'Monthly revenue', sub: 'This month', value: `₹${stats.monthlyRevenue.toLocaleString()}`, tone: 'floodlight' },
+            { idx: 'S04', label: 'Pending orders', sub: 'Awaiting', value: stats.pendingOrders.toString(), tone: stats.pendingOrders > 0 ? 'saffron' : 'floodlight' },
+          ].map((s) => (
+            <div key={s.idx} className="relative bg-base p-6 lg:p-7 group hover:bg-surface/30 transition-colors">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+                {s.idx} · {s.sub}
+              </div>
+              <div className={`mt-4 font-display tnum text-4xl lg:text-5xl leading-none ${s.tone === 'saffron' ? 'text-saffron' : 'text-floodlight'}`}>
+                {s.value}
+              </div>
+              <div className="mt-3 text-floodlight/75 text-sm">{s.label}</div>
+              <div className={`mt-5 h-px bg-line transition-colors ${s.tone === 'saffron' ? 'group-hover:bg-saffron' : 'group-hover:bg-lime'}`} />
+            </div>
+          ))}
+        </div>
+
+        {/* Quick actions */}
+        <div className="mb-10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-4">/ quick actions</div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+            {[
+              { href: '/store/products/add', label: 'Add product', icon: 'M12 5v14M5 12h14' },
+              { href: '/store/orders', label: 'Orders', icon: 'M3 7h18l-2 13H5L3 7ZM8 7V5a4 4 0 0 1 8 0v2' },
+              { href: '/store/inventory', label: 'Inventory', icon: 'M3 7l9-4 9 4-9 4-9-4ZM3 12l9 4 9-4M3 17l9 4 9-4' },
+              { href: '/store/analytics', label: 'Analytics', icon: 'M3 20V4M3 20h18M7 16l4-6 4 4 6-8' },
+              { href: '/store/profile', label: 'Profile', icon: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z' },
+            ].map((a) => (
+              <Link key={a.href} href={a.href} className="card p-5 group">
+                <svg viewBox="0 0 24 24" className="w-6 h-6 text-saffron group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <path d={a.icon} />
+                </svg>
+                <div className="mt-3 font-display text-floodlight text-base">{a.label}</div>
+                <div className="mt-1 font-mono text-[10px] text-muted uppercase tracking-[0.18em]">Open →</div>
+              </Link>
+            ))}
           </div>
         </div>
 
-        {/* Quick Actions */}
-        <div className="mb-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Link href="/store/products/add" className="bg-white hover:bg-gray-50 p-4 rounded-lg shadow-md border border-gray-200 text-center transition duration-300">
-              <div className="text-2xl mb-2">➕</div>
-              <h3 className="font-semibold text-gray-900">Add Product</h3>
-            </Link>
-            <Link href="/store/orders" className="bg-white hover:bg-gray-50 p-4 rounded-lg shadow-md border border-gray-200 text-center transition duration-300">
-              <div className="text-2xl mb-2">📦</div>
-              <h3 className="font-semibold text-gray-900">View Orders</h3>
-            </Link>
-            <Link href="/store/inventory" className="bg-white hover:bg-gray-50 p-4 rounded-lg shadow-md border border-gray-200 text-center transition duration-300">
-              <div className="text-2xl mb-2">📊</div>
-              <h3 className="font-semibold text-gray-900">Manage Inventory</h3>
-            </Link>
+        {/* Recent orders */}
+        <div className="mb-10">
+          <div className="flex items-end justify-between mb-4">
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ live orders</div>
+              <h2 className="mt-1 font-display text-floodlight text-2xl">Recent orders</h2>
+            </div>
+            <Link href="/store/orders" className="link-athletic text-saffron">View all →</Link>
           </div>
-        </div>
 
-        {/* Recent Orders */}
-        <div className="mb-8">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-bold text-gray-900">Recent Orders</h2>
-            <Link href="/store/orders" className="text-red-600 hover:underline font-medium">View All</Link>
-          </div>
-          <div className="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200">
+          <div className="card overflow-hidden">
             {recentOrders.length > 0 ? (
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order ID</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customer</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  {recentOrders.slice(0, 5).map((order: any) => (
-                    <tr key={order._id}>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#{order.orderId || order._id}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{order.userId?.name || 'Unknown Customer'}</td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                        {order.createdAt ? new Date(order.createdAt).toLocaleDateString() : 'N/A'}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">₹{order.totalAmount?.toLocaleString() || '0'}</td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                          order.status === 'delivered' ? 'bg-green-100 text-green-800' :
-                          order.status === 'processing' ? 'bg-yellow-100 text-yellow-800' :
-                          order.status === 'shipped' ? 'bg-blue-100 text-blue-800' :
-                          'bg-gray-100 text-gray-800'
-                        }`}>
-                          {order.status || 'Pending'}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                        <Link href="/store/orders" className="text-red-600 hover:underline">View Orders</Link>
-                      </td>
+              <div className="overflow-x-auto">
+                <table className="min-w-full">
+                  <thead>
+                    <tr className="border-b border-line">
+                      {['Order', 'Customer', 'Date', 'Amount', 'Status', ''].map((h) => (
+                        <th key={h} className="px-5 py-3 text-left text-[10px] font-mono uppercase tracking-[0.22em] text-muted">
+                          {h}
+                        </th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {recentOrders.slice(0, 5).map((order: any) => (
+                      <tr key={order._id} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
+                        <td className="px-5 py-3.5 text-sm font-mono text-floodlight">#{order.orderId || order._id?.slice(-6)}</td>
+                        <td className="px-5 py-3.5 text-sm text-floodlight">{order.userId?.name || 'Unknown customer'}</td>
+                        <td className="px-5 py-3.5 text-xs font-mono text-muted">
+                          {order.createdAt ? new Date(order.createdAt).toLocaleDateString() : 'N/A'}
+                        </td>
+                        <td className="px-5 py-3.5 text-sm font-display tnum text-floodlight">₹{order.totalAmount?.toLocaleString() || '0'}</td>
+                        <td className="px-5 py-3.5">
+                          <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
+                            order.status === 'delivered' ? 'border-lime/40 text-lime bg-lime/10' :
+                            order.status === 'processing' ? 'border-saffron/40 text-saffron bg-saffron/10' :
+                            order.status === 'shipped' ? 'border-lime/40 text-lime bg-lime/10' :
+                            'border-line text-floodlight bg-surface-2/40'
+                          }`}>
+                            <span className="w-1 h-1 rounded-full bg-current" />
+                            {order.status || 'Pending'}
+                          </span>
+                        </td>
+                        <td className="px-5 py-3.5 text-right">
+                          <Link href="/store/orders" className="link-athletic text-saffron">Open →</Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             ) : (
-              <div className="p-8 text-center text-gray-500">
-                <p>No orders yet. Start by adding products to your store!</p>
-                <Link href="/store/products/add" className="text-red-600 hover:underline mt-2 inline-block">Add Products</Link>
+              <div className="px-5 py-14 text-center">
+                <div className="text-muted font-mono text-xs uppercase tracking-[0.22em]">No orders yet</div>
+                <div className="mt-2 text-floodlight/60 text-sm">List products and the orders will roll in.</div>
+                <Link href="/store/products/add" className="mt-5 inline-flex link-athletic text-saffron">
+                  Add product →
+                </Link>
               </div>
             )}
           </div>
         </div>
 
-        {/* Top Selling Products */}
+        {/* Top selling products */}
         <div>
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-bold text-gray-900">Top Selling Products</h2>
-            <Link href="/store/products" className="text-red-600 hover:underline font-medium">View All</Link>
+          <div className="flex items-end justify-between mb-4">
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ top sellers</div>
+              <h2 className="mt-1 font-display text-floodlight text-2xl">Top selling products</h2>
+            </div>
+            <Link href="/store/products" className="link-athletic text-saffron">View all →</Link>
           </div>
+
           {topProducts.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {topProducts.slice(0, 3).map((product: any) => (
-                <div key={product._id} className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-                  <h3 className="font-bold text-lg mb-2 text-gray-900">{product.name || 'Product Name'}</h3>
-                  <p className="text-gray-600 mb-2">Brand: {product.brand || 'N/A'}</p>
-                  <p className="text-gray-600 mb-4">Price: ₹{product.price?.toLocaleString() || '0'}</p>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm text-gray-500">Sold: {product.soldCount || 0} units</span>
-                    <Link href={`/store/products/edit/${product._id}`} className="text-red-600 hover:underline text-sm">Edit</Link>
+                <div key={product._id} className="card p-6">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">/ best seller</div>
+                  <h3 className="mt-2 font-display text-floodlight text-xl">{product.name || 'Product'}</h3>
+                  <p className="mt-1 text-sm text-floodlight/70">{product.brand || 'No brand'}</p>
+                  <div className="mt-5 flex items-baseline justify-between">
+                    <span className="font-display tnum text-saffron text-2xl">₹{product.price?.toLocaleString() || '0'}</span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                      {product.soldCount || 0} sold
+                    </span>
                   </div>
+                  <Link href={`/store/products/edit/${product._id}`} className="mt-5 inline-flex link-athletic text-saffron">
+                    Edit →
+                  </Link>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="bg-white p-8 rounded-lg shadow-md border border-gray-200 text-center text-gray-500">
-              <p>No products yet. Add your first product to get started!</p>
-              <Link href="/store/products/add" className="text-red-600 hover:underline mt-2 inline-block">Add Product</Link>
+            <div className="card p-10 text-center">
+              <div className="text-muted font-mono text-xs uppercase tracking-[0.22em]">No products yet</div>
+              <p className="mt-2 text-floodlight/60 text-sm">Add your first product to start selling.</p>
+              <Link href="/store/products/add" className="mt-5 inline-flex link-athletic text-saffron">
+                Add product →
+              </Link>
             </div>
           )}
         </div>

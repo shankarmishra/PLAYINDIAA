@@ -69,27 +69,38 @@ const StoreProfilePage = () => {
   if (loading) {
     return (
       <StoreLayout title="Store Profile - TeamUp India" description="View your store profile">
-        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-          <div className="text-center">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mb-4"></div>
-            <p className="text-gray-600">Loading profile...</p>
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
+          <div className="border border-line rounded-2xl py-20 text-center">
+            <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
+            <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Loading profile…</p>
           </div>
         </div>
       </StoreLayout>
     );
   }
 
+  const statusChipClass = (status?: string) => {
+    const s = status?.toLowerCase();
+    if (s === 'active') return 'border-lime/40 text-lime bg-lime/10';
+    if (s === 'pending') return 'border-saffron/40 text-saffron bg-saffron/10';
+    return 'border-saffron/40 text-saffron bg-saffron/10';
+  };
+
   return (
     <StoreLayout title="Store Profile - TeamUp India" description="View your store profile">
-      <div className="max-w-4xl mx-auto py-8 px-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Store Profile</h1>
-          <p className="text-gray-600">View your store information and statistics</p>
+      <div className="max-w-5xl mx-auto px-5 lg:px-8 py-10">
+        {/* Header */}
+        <div className="mb-10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ store · profile</div>
+          <h1 className="display text-floodlight text-5xl lg:text-6xl">Your shop.</h1>
+          <p className="mt-3 text-floodlight/70 max-w-xl">
+            Profile, performance, and the contact details we hand to customers.
+          </p>
         </div>
 
         {error && (
           <div className="mb-6">
-            <StoreErrorDisplay 
+            <StoreErrorDisplay
               error={error}
               onRetry={() => {
                 setError(null);
@@ -102,110 +113,87 @@ const StoreProfilePage = () => {
 
         {storeProfile && (
           <div className="space-y-6">
-            {/* Status Card */}
-            <div className="bg-white rounded-lg shadow-md p-6">
-              <div className="flex justify-between items-center">
+            {/* Identity card */}
+            <div className="card p-6 lg:p-8 relative overflow-hidden">
+              <div className="floodlight absolute inset-0 opacity-40 pointer-events-none" />
+              <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                    {storeProfile.storeName || 'Store Name'}
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ storefront</div>
+                  <h2 className="mt-2 display text-floodlight text-3xl lg:text-4xl">
+                    {storeProfile.storeName || 'Store name'}
                   </h2>
-                  <p className="text-gray-600">{storeProfile.ownerName || 'Owner Name'}</p>
+                  <p className="mt-2 text-floodlight/70">{storeProfile.ownerName || 'Owner'}</p>
                 </div>
-                <div className="flex gap-2">
-                  <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                    storeProfile.status === 'active'
-                      ? 'bg-green-100 text-green-800'
-                      : storeProfile.status === 'pending'
-                      ? 'bg-yellow-100 text-yellow-800'
-                      : 'bg-red-100 text-red-800'
-                  }`}>
-                    {storeProfile.status?.toUpperCase() || 'PENDING'}
+                <div className="flex flex-wrap gap-2">
+                  <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-1.5 rounded-full border ${statusChipClass(storeProfile.status)}`}>
+                    <span className="w-1 h-1 rounded-full bg-current" />
+                    {storeProfile.status || 'pending'}
                   </span>
                   {storeProfile.verified && (
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
-                      Verified ✓
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-1.5 rounded-full border border-lime/40 text-lime bg-lime/10">
+                      ✓ Verified
                     </span>
                   )}
                 </div>
               </div>
             </div>
 
-            {/* Statistics */}
+            {/* Stats */}
             {storeProfile.stats && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-white rounded-lg shadow-md p-6">
-                  <h3 className="text-lg font-semibold text-gray-700 mb-2">Total Orders</h3>
-                  <p className="text-3xl font-bold text-blue-600">
-                    {storeProfile.stats.totalOrders || 0}
-                  </p>
-                </div>
-                <div className="bg-white rounded-lg shadow-md p-6">
-                  <h3 className="text-lg font-semibold text-gray-700 mb-2">Total Revenue</h3>
-                  <p className="text-3xl font-bold text-green-600">
-                    ₹{storeProfile.stats.totalRevenue?.toLocaleString() || '0'}
-                  </p>
-                </div>
-                <div className="bg-white rounded-lg shadow-md p-6">
-                  <h3 className="text-lg font-semibold text-gray-700 mb-2">Average Rating</h3>
-                  <p className="text-3xl font-bold text-yellow-600">
-                    {storeProfile.stats.averageRating?.toFixed(1) || '0.0'}
-                  </p>
-                </div>
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line rounded-2xl overflow-hidden">
+                {[
+                  { idx: 'S01', label: 'Total orders', sub: 'All time', value: (storeProfile.stats.totalOrders || 0).toString(), tone: 'floodlight' },
+                  { idx: 'S02', label: 'Total revenue', sub: 'All time', value: `₹${storeProfile.stats.totalRevenue?.toLocaleString() || '0'}`, tone: 'saffron' },
+                  { idx: 'S03', label: 'Average rating', sub: 'Stars', value: storeProfile.stats.averageRating?.toFixed(1) || '0.0', tone: 'floodlight' },
+                ].map((s) => (
+                  <div key={s.idx} className="bg-base p-6 lg:p-7">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+                      {s.idx} · {s.sub}
+                    </div>
+                    <div className={`mt-4 font-display tnum text-4xl lg:text-5xl leading-none ${s.tone === 'saffron' ? 'text-saffron' : 'text-floodlight'}`}>
+                      {s.value}
+                    </div>
+                    <div className="mt-3 text-floodlight/75 text-sm">{s.label}</div>
+                  </div>
+                ))}
               </div>
             )}
 
-            {/* Store Information */}
-            <div className="bg-white rounded-lg shadow-md p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Store Information</h2>
-              <div className="space-y-3">
-                <div className="flex justify-between py-2 border-b">
-                  <span className="text-gray-600">Store Name:</span>
-                  <span className="font-medium">{storeProfile.storeName || 'N/A'}</span>
-                </div>
-                <div className="flex justify-between py-2 border-b">
-                  <span className="text-gray-600">Owner Name:</span>
-                  <span className="font-medium">{storeProfile.ownerName || 'N/A'}</span>
-                </div>
-                <div className="flex justify-between py-2 border-b">
-                  <span className="text-gray-600">GST Number:</span>
-                  <span className="font-medium">{storeProfile.gst?.number || 'Not provided'}</span>
-                </div>
-                <div className="flex justify-between py-2 border-b">
-                  <span className="text-gray-600">Category:</span>
-                  <span className="font-medium">{storeProfile.category || 'N/A'}</span>
-                </div>
-                <div className="flex justify-between py-2 border-b">
-                  <span className="text-gray-600">Email:</span>
-                  <span className="font-medium">{storeProfile.userId?.email || 'N/A'}</span>
-                </div>
-                <div className="flex justify-between py-2 border-b">
-                  <span className="text-gray-600">Phone:</span>
-                  <span className="font-medium">
-                    {storeProfile.contact?.phone || storeProfile.userId?.mobile || 'N/A'}
-                  </span>
-                </div>
-                <div className="flex justify-between py-2">
-                  <span className="text-gray-600">Address:</span>
-                  <span className="font-medium text-right">
-                    {storeProfile.address?.street
-                      ? `${storeProfile.address.street}, ${storeProfile.address.city || ''}, ${storeProfile.address.state || ''} - ${storeProfile.address.pincode || ''}`
-                      : 'Not provided'}
-                  </span>
-                </div>
-              </div>
+            {/* Store information */}
+            <div className="card p-6 lg:p-8">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-1">/ details</div>
+              <h2 className="display text-floodlight text-2xl mb-5">Store information</h2>
+              <dl className="text-sm">
+                {[
+                  ['Store name', storeProfile.storeName || 'N/A'],
+                  ['Owner name', storeProfile.ownerName || 'N/A'],
+                  ['GST number', storeProfile.gst?.number || 'Not provided'],
+                  ['Category', storeProfile.category || 'N/A'],
+                  ['Email', storeProfile.userId?.email || 'N/A'],
+                  ['Phone', storeProfile.contact?.phone || storeProfile.userId?.mobile || 'N/A'],
+                  ['Address', storeProfile.address?.street
+                    ? `${storeProfile.address.street}, ${storeProfile.address.city || ''}, ${storeProfile.address.state || ''} - ${storeProfile.address.pincode || ''}`
+                    : 'Not provided'],
+                ].map(([label, value]) => (
+                  <div key={label} className="flex justify-between gap-4 py-3 border-b border-line last:border-0">
+                    <dt className="text-floodlight/60">{label}</dt>
+                    <dd className="text-floodlight text-right max-w-[60%]">{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
-            {/* Top Products */}
+            {/* Top products */}
             {storeProfile.products && storeProfile.products.length > 0 && (
-              <div className="bg-white rounded-lg shadow-md p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Top Products</h2>
-                <div className="space-y-2">
+              <div className="card p-6 lg:p-8">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-1">/ catalog</div>
+                <h2 className="display text-floodlight text-2xl mb-5">Top products</h2>
+                <div className="space-y-1">
                   {storeProfile.products.slice(0, 5).map((product: any, index: number) => (
-                    <div key={product._id || index} className="flex justify-between py-2 border-b">
-                      <span className="text-gray-700">{product.name}</span>
-                      <span className="text-gray-600">
-                        Stock: {product.inventory?.quantity || 0} | 
-                        Price: ₹{product.price?.selling?.toLocaleString() || '0'}
+                    <div key={product._id || index} className="flex justify-between gap-4 py-3 border-b border-line last:border-0 text-sm">
+                      <span className="text-floodlight">{product.name}</span>
+                      <span className="font-mono text-muted">
+                        Stock {product.inventory?.quantity || 0} · ₹{product.price?.selling?.toLocaleString() || '0'}
                       </span>
                     </div>
                   ))}
@@ -214,18 +202,13 @@ const StoreProfilePage = () => {
             )}
 
             {/* Actions */}
-            <div className="flex gap-4">
-              <Link
-                href="/store/settings"
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white py-3 px-6 rounded-lg font-semibold text-center transition duration-300"
-              >
-                Edit Profile
+            <div className="flex flex-wrap gap-3">
+              <Link href="/store/settings" className="btn-lime" style={{ background: 'var(--color-saffron)' }}>
+                Edit profile
+                <span aria-hidden>→</span>
               </Link>
-              <Link
-                href="/store/products"
-                className="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 px-6 rounded-lg font-semibold text-center transition duration-300"
-              >
-                Manage Products
+              <Link href="/store/products" className="btn-ghost">
+                Manage products
               </Link>
             </div>
           </div>
