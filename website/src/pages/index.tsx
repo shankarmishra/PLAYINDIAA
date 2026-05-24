@@ -205,7 +205,7 @@ const Hero: React.FC = () => {
           alt=""
           className="absolute inset-0 w-full h-full object-cover opacity-30 scale-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-base/85 via-base/95 to-base" />
+        <div className="absolute inset-0 bg-gradient-to-br from-base/40 via-base/65 to-base/95" />
       </div>
       <div className="floodlight absolute inset-0" aria-hidden="true" />
       <div className="pitch-grid absolute inset-0 opacity-30" aria-hidden="true" />
@@ -228,10 +228,10 @@ const Hero: React.FC = () => {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-10 items-start">
           {/* Left — copy + sport picker */}
           <div className="lg:col-span-6">
-            <h1 className="display-tight text-floodlight text-[14vw] sm:text-[11vw] lg:text-[7.5rem] rise-in">
+            <h1 className="display-tight text-floodlight text-5xl sm:text-6xl lg:text-7xl rise-in">
               Aaj khelne
               <br />
-              <span className="text-lime">aaja</span>.
+              <span className="text-saffron">aaja</span>.
               <br />
               Pitch ke paas.
             </h1>
@@ -260,7 +260,7 @@ const Hero: React.FC = () => {
               </div>
               <div className="flex items-center gap-3 pt-4 border-t border-line">
                 <div className="flex-1 flex items-center gap-2 text-sm text-muted">
-                  <svg viewBox="0 0 24 24" className="w-4 h-4 text-lime" fill="none" stroke="currentColor" strokeWidth="2">
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 text-saffron" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M12 22s8-8.5 8-14a8 8 0 1 0-16 0c0 5.5 8 14 8 14Z M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
                   </svg>
                   Within <span className="font-mono text-floodlight">5 km</span> of you · <span className="font-mono text-floodlight">today</span>
@@ -278,7 +278,7 @@ const Hero: React.FC = () => {
               <Link href="/register" className="btn-ghost">
                 Create free account
               </Link>
-              <Link href="/how-it-works" className="text-muted text-sm hover:text-lime transition-colors">
+              <Link href="/how-it-works" className="text-muted text-sm hover:text-saffron transition-colors">
                 See the 30-second flow →
               </Link>
             </div>
@@ -304,7 +304,7 @@ const DiscoveryRadar: React.FC<{ players: typeof NEARBY; sport: string }> = ({ p
     <div className="relative card p-5 lg:p-6 overflow-hidden">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime flex items-center gap-2">
+          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
             live · scanning · 5 km
           </div>
@@ -375,7 +375,7 @@ const DiscoveryRadar: React.FC<{ players: typeof NEARBY; sport: string }> = ({ p
         ))}
 
         {/* You label */}
-        <div className="absolute left-1/2 top-1/2 translate-x-3 translate-y-1 text-[10px] font-mono uppercase tracking-[0.18em] text-lime">
+        <div className="absolute left-1/2 top-1/2 translate-x-3 translate-y-1 text-[10px] font-mono uppercase tracking-[0.18em] text-saffron">
           you
         </div>
       </div>
@@ -390,10 +390,10 @@ const DiscoveryRadar: React.FC<{ players: typeof NEARBY; sport: string }> = ({ p
               <div className="text-[10px] font-mono uppercase tracking-wider text-muted">{p.sport} · {p.skill}</div>
             </div>
             <div className="text-right">
-              <div className="font-mono text-xs text-lime tnum">{p.km}</div>
+              <div className="font-mono text-xs text-saffron tnum">{p.km}</div>
               <div className="text-[9px] uppercase tracking-wider text-muted">free now</div>
             </div>
-            <svg viewBox="0 0 24 24" className="w-4 h-4 text-muted group-hover:text-lime transition-colors" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg viewBox="0 0 24 24" className="w-4 h-4 text-muted group-hover:text-saffron transition-colors" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M5 12h14m-6-6 6 6-6 6" />
             </svg>
           </div>
@@ -451,13 +451,13 @@ const MatchStory: React.FC = () => (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
       <div className="grid lg:grid-cols-12 gap-10 items-end mb-14">
         <div className="lg:col-span-7">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ a real match, last tuesday</div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ a real match, last tuesday</div>
           <h2 className="display text-floodlight text-5xl lg:text-7xl">
             How a match
             <br />
             comes together
             <br />
-            in <span className="text-lime">76 seconds</span>.
+            in <span className="text-saffron">76 seconds</span>.
           </h2>
         </div>
         <p className="lg:col-span-5 text-floodlight/75 text-lg leading-relaxed self-end">
@@ -470,7 +470,7 @@ const MatchStory: React.FC = () => (
           <li key={i} className="bg-base p-6 lg:p-8 grid md:grid-cols-12 gap-5 group hover:bg-surface/30 transition-colors">
             <div className="md:col-span-2 flex md:flex-col items-center md:items-start gap-3">
               <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{b.t}</div>
-              <div className={`font-display text-3xl lg:text-4xl tnum leading-none ${b.tone === 'lime' ? 'text-lime' : 'text-saffron'}`}>
+              <div className={`font-display text-3xl lg:text-4xl tnum leading-none ${b.tone === 'lime' ? 'text-saffron' : 'text-saffron'}`}>
                 0{i + 1}
               </div>
             </div>
@@ -518,7 +518,7 @@ const SportsTicker: React.FC = () => (
       {[...SPORTS, ...SPORTS, ...SPORTS].map((s, i) => (
         <span key={i} className="inline-flex items-center gap-6 px-6 display text-[3.6rem] text-floodlight/90">
           {s}
-          <span className="text-lime">●</span>
+          <span className="text-saffron">●</span>
         </span>
       ))}
     </div>
@@ -571,11 +571,11 @@ const SportGallery: React.FC = () => (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
       <div className="grid lg:grid-cols-12 gap-10 items-end mb-12">
         <div className="lg:col-span-7">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ played this month · across mumbai</div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ played this month · across mumbai</div>
           <h2 className="display text-floodlight text-5xl lg:text-7xl">
             Where the
             <br />
-            <span className="text-lime">city plays</span>.
+            <span className="text-saffron">city plays</span>.
           </h2>
         </div>
         <p className="lg:col-span-5 text-floodlight/75 text-base leading-relaxed">
@@ -590,7 +590,7 @@ const SportGallery: React.FC = () => (
             <div className="absolute inset-0 bg-gradient-to-t from-base via-base/40 to-transparent" />
             {/* Top label */}
             <div className="absolute top-5 left-5 right-5 flex items-center justify-between">
-              <span className={`font-mono text-[10px] uppercase tracking-[0.22em] ${s.tone === 'lime' ? 'text-lime' : 'text-saffron'}`}>
+              <span className={`font-mono text-[10px] uppercase tracking-[0.22em] ${s.tone === 'lime' ? 'text-saffron' : 'text-saffron'}`}>
                 / {s.sport.toLowerCase()}
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-floodlight/70 px-2 py-1 bg-base/60 backdrop-blur border border-line rounded-full">
@@ -605,7 +605,7 @@ const SportGallery: React.FC = () => (
                   <p className="mt-3 text-floodlight/80 text-sm">{s.venue}</p>
                 </div>
                 <div className="text-right">
-                  <div className={`font-display tnum text-4xl lg:text-5xl leading-none ${s.tone === 'lime' ? 'text-lime' : 'text-saffron'}`}>
+                  <div className={`font-display tnum text-4xl lg:text-5xl leading-none ${s.tone === 'lime' ? 'text-saffron' : 'text-saffron'}`}>
                     {s.count}
                   </div>
                   <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-floodlight/60">
@@ -672,13 +672,13 @@ const Scoreboard: React.FC = () => {
       <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
         <div className="flex items-end justify-between mb-10 gap-6">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3 flex items-center gap-2">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3 flex items-center gap-2">
               / scoreboard {live && <span className="inline-flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />live</span>}
             </div>
             <h2 className="display text-floodlight text-5xl lg:text-7xl max-w-3xl">
               Honest numbers.
               <br />
-              <span className="text-lime">No vanity stats.</span>
+              <span className="text-saffron">No vanity stats.</span>
             </h2>
             <p className="mt-4 text-floodlight/70 text-base max-w-lg">
               We don’t inflate. Hyper-local, real-time. What you see is what’s actually on the network right now.
@@ -721,7 +721,7 @@ const Roles: React.FC = () => (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-32">
       <div className="grid lg:grid-cols-12 gap-10 mb-14">
         <div className="lg:col-span-5">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ built for</div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ built for</div>
           <h2 className="display text-floodlight text-5xl lg:text-7xl">
             Four roles.
             <br />
@@ -792,7 +792,7 @@ const Features: React.FC = () => (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-32">
       <div className="grid lg:grid-cols-12 gap-10 mb-14 items-end">
         <div className="lg:col-span-7">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ the kit</div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ the kit</div>
           <h2 className="display text-floodlight text-5xl lg:text-7xl">
             Tools that
             <br />
@@ -809,7 +809,7 @@ const Features: React.FC = () => (
           <div key={f.kicker} className="bg-surface p-7 lg:p-8 hover:bg-surface-2 transition-colors group">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{f.kicker}</span>
-              <span className="text-lime opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform">
+              <span className="text-saffron opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform">
                 {f.icon}
               </span>
             </div>
@@ -828,11 +828,11 @@ const AppShowcase: React.FC = () => (
   <section className="relative bg-base border-t border-line overflow-hidden">
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-32 grid lg:grid-cols-12 gap-12 items-center">
       <div className="lg:col-span-5">
-        <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ in your pocket</div>
+        <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ in your pocket</div>
         <h2 className="display text-floodlight text-5xl lg:text-6xl leading-none">
           The whole network,
           <br />
-          <span className="text-lime">pocket-sized.</span>
+          <span className="text-saffron">pocket-sized.</span>
         </h2>
         <p className="mt-6 text-floodlight/75 text-lg leading-relaxed max-w-md">
           A Lite mobile app — book pitches in two taps, settle wallet, scan the tournament bracket, message your coach. iOS &amp; Android.
@@ -886,12 +886,12 @@ const AppShowcase: React.FC = () => (
               {['Aarav · 6:00', 'Diya · 7:00', 'U-14 batch · 8:00', 'Vikrant · 17:30', 'Mehek · 18:30', 'Imran · 19:30'].map((t) => (
                 <div key={t} className="flex items-center justify-between text-[11px] text-floodlight">
                   <span className="truncate">{t}</span>
-                  <span className="text-lime font-mono">●</span>
+                  <span className="text-saffron font-mono">●</span>
                 </div>
               ))}
             </div>
             <div className="mt-4 rounded-md bg-lime/10 border border-lime/30 p-2.5">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-lime">Today’s payout</div>
+              <div className="text-[10px] font-mono uppercase tracking-widest text-saffron">Today’s payout</div>
               <div className="display text-floodlight text-2xl tnum">₹ 4,830</div>
             </div>
           </PhoneCard>
@@ -942,17 +942,17 @@ const ClosingCTA: React.FC = () => (
         alt=""
         className="absolute inset-0 w-full h-full object-cover opacity-35"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-base/60 via-base/85 to-base" />
+      <div className="absolute inset-0 bg-gradient-to-b from-base/30 via-base/65 to-base/95" />
     </div>
     <div className="floodlight absolute inset-0" aria-hidden="true" />
     <div className="pitch-grid absolute inset-0 opacity-25" aria-hidden="true" />
 
     <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-24 lg:py-36 text-center">
-      <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-5">/ final whistle</div>
-      <h2 className="display text-floodlight text-[14vw] lg:text-[10rem] leading-[0.86]">
+      <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-5">/ final whistle</div>
+      <h2 className="display text-floodlight text-5xl lg:text-7xl leading-[0.9]">
         Ground pe
         <br />
-        <span className="text-lime">milte hain.</span>
+        <span className="text-saffron">milte hain.</span>
       </h2>
       <p className="mt-8 text-floodlight/80 text-lg max-w-xl mx-auto">
         Sign-up ek minute. KYC ek baar. Uske baad — bas khel.
@@ -983,7 +983,7 @@ const ClosingCTA: React.FC = () => (
           ))}
         </div>
         <span className="font-mono text-xs uppercase tracking-[0.18em]">
-          + <span className="text-lime">126 more</span> joined this week
+          + <span className="text-saffron">126 more</span> joined this week
         </span>
       </div>
     </div>

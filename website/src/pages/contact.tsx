@@ -54,12 +54,12 @@ const ContactPage: React.FC = () => {
             <span className="chip-dot" />
             We answer fast
           </div>
-          <h1 className="display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+          <h1 className="display-tight text-floodlight text-5xl sm:text-6xl lg:text-7xl leading-[0.9]">
             Talk
             <br />
             to the
             <br />
-            <span className="text-lime">team.</span>
+            <span className="text-saffron">team.</span>
           </h1>
         </div>
       </section>
@@ -68,7 +68,7 @@ const ContactPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-20 grid lg:grid-cols-12 gap-10">
           {/* Channels */}
           <div className="lg:col-span-5">
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ channels</div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ channels</div>
             <h2 className="display text-floodlight text-3xl lg:text-4xl mb-8">Three doors. Pick the right one.</h2>
 
             <div className="space-y-3">
@@ -76,12 +76,12 @@ const ContactPage: React.FC = () => {
                 <a key={c.code} href={`mailto:${c.contact}`} className="block card p-5 group">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{c.code} · channel</span>
-                    <svg viewBox="0 0 24 24" className="w-4 h-4 text-lime opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 text-saffron opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="M5 12h14m-6-6 6 6-6 6" />
                     </svg>
                   </div>
                   <h3 className="mt-2 font-display text-floodlight text-xl">{c.label}</h3>
-                  <div className="mt-1.5 font-mono text-sm text-lime">{c.contact}</div>
+                  <div className="mt-1.5 font-mono text-sm text-saffron">{c.contact}</div>
                   <p className="mt-2 text-floodlight/70 text-sm">{c.note}</p>
                 </a>
               ))}
@@ -106,22 +106,22 @@ const ContactPage: React.FC = () => {
               {sent ? (
                 <div className="text-center py-8">
                   <div className="w-14 h-14 rounded-full bg-lime/15 border border-lime/40 flex items-center justify-center mx-auto mb-5">
-                    <svg viewBox="0 0 24 24" className="w-7 h-7 text-lime" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <svg viewBox="0 0 24 24" className="w-7 h-7 text-saffron" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
                     </svg>
                   </div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime mb-2">/ sent</div>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron mb-2">/ sent</div>
                   <h2 className="font-display text-floodlight text-2xl mb-3">Message away.</h2>
                   <p className="text-floodlight/70 text-sm max-w-md mx-auto">
                     Someone will reply within one business day. Watch <span className="text-floodlight font-mono">{form.email || 'your inbox'}</span>.
                   </p>
-                  <button onClick={() => { setSent(false); setForm({ name: '', email: '', subject: '', message: '' }); }} className="mt-6 link-athletic text-lime">
+                  <button onClick={() => { setSent(false); setForm({ name: '', email: '', subject: '', message: '' }); }} className="mt-6 link-athletic text-saffron">
                     Send another →
                   </button>
                 </div>
               ) : (
                 <>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-1">/ message</div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-1">/ message</div>
                   <h2 className="font-display text-floodlight text-3xl mb-6">Send a note</h2>
                   <form onSubmit={onSubmit} className="space-y-5">
                     <div className="grid sm:grid-cols-2 gap-5">
@@ -152,7 +152,7 @@ const ContactPage: React.FC = () => {
                   </form>
                   <div className="mt-7 pt-5 border-t border-line text-sm text-muted">
                     Looking for the help centre instead?{' '}
-                    <Link href="/help" className="text-lime hover:underline">Try our docs →</Link>
+                    <Link href="/help" className="text-saffron hover:underline">Try our docs →</Link>
                   </div>
                 </>
               )}

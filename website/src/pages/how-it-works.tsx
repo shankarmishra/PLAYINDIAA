@@ -88,10 +88,10 @@ const HowItWorksPage: React.FC = () => {
             <span className="chip-dot" />
             How it works
           </div>
-          <h1 className="display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+          <h1 className="display-tight text-floodlight text-5xl sm:text-6xl lg:text-7xl leading-[0.9]">
             Five steps.
             <br />
-            One <span className="text-lime">whistle.</span>
+            One <span className="text-saffron">whistle.</span>
           </h1>
           <p className="mt-6 text-floodlight/75 text-lg max-w-2xl">
             Pick the role you’re joining as. Each flow is short by design — anything that takes more than 10 minutes is a bug in our book.
@@ -110,7 +110,7 @@ const HowItWorksPage: React.FC = () => {
                 key={k}
                 onClick={() => setActive(k)}
                 className={`relative px-5 py-4 font-display uppercase tracking-wider text-sm transition-colors whitespace-nowrap ${
-                  on ? (f.accent === 'lime' ? 'text-lime' : 'text-saffron') : 'text-muted hover:text-floodlight'
+                  on ? (f.accent === 'lime' ? 'text-saffron' : 'text-saffron') : 'text-muted hover:text-floodlight'
                 }`}
               >
                 {f.label}
@@ -129,7 +129,7 @@ const HowItWorksPage: React.FC = () => {
       {/* Steps */}
       <section className="relative bg-base">
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
-          <p className={`font-mono text-[11px] uppercase tracking-[0.22em] mb-3 ${flow.accent === 'lime' ? 'text-lime' : 'text-saffron'}`}>
+          <p className={`font-mono text-[11px] uppercase tracking-[0.22em] mb-3 ${flow.accent === 'lime' ? 'text-saffron' : 'text-saffron'}`}>
             /flow · {flow.label.toLowerCase()}
           </p>
           <h2 className="display text-floodlight text-4xl lg:text-6xl max-w-3xl">{flow.tagline}</h2>
@@ -158,11 +158,11 @@ const HowItWorksPage: React.FC = () => {
       {/* CTA */}
       <section className="relative bg-base border-t border-line">
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 text-center">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-5">/ ready</div>
-          <h2 className="display text-floodlight text-[12vw] lg:text-[7rem] leading-[0.86]">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-5">/ ready</div>
+          <h2 className="display text-floodlight text-5xl lg:text-6xl leading-[0.9]">
             Step on
             <br />
-            <span className="text-lime">the pitch.</span>
+            <span className="text-saffron">the pitch.</span>
           </h2>
           <div className="mt-10 inline-flex flex-wrap items-center justify-center gap-3">
             <Link href="/register" className="btn-lime !py-4 !px-7">

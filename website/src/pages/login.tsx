@@ -191,12 +191,12 @@ const Login = () => {
             <span className="chip-dot" />
             Back on the network
           </div>
-          <h1 className="display-tight text-floodlight text-6xl lg:text-8xl leading-[0.86]">
+          <h1 className="display-tight text-floodlight text-5xl lg:text-6xl leading-[0.9]">
             Welcome
             <br />
             back to the
             <br />
-            <span className="text-lime">floodlights.</span>
+            <span className="text-saffron">floodlights.</span>
           </h1>
           <p className="mt-6 text-floodlight/70 text-lg leading-relaxed max-w-md">
             Sign in to your PlayIndia account. The same email gets you onto the player, coach, store or delivery rail — we route you to the right place.
@@ -222,7 +222,7 @@ const Login = () => {
           <div className="relative card p-7 lg:p-10 max-w-md lg:ml-auto">
             <div className="flex items-center justify-between mb-7">
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">/ sign-in</div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron">/ sign-in</div>
                 <h2 className="mt-2 font-display text-floodlight text-3xl">Step onto the pitch</h2>
               </div>
             </div>
@@ -253,7 +253,7 @@ const Login = () => {
               <div>
                 <label htmlFor="password" className="flex items-center justify-between mb-2">
                   <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-muted">Password</span>
-                  <Link href="/forgot-password" className="text-[11px] font-mono uppercase tracking-[0.18em] text-lime hover:underline">
+                  <Link href="/forgot-password" className="text-[11px] font-mono uppercase tracking-[0.18em] text-saffron hover:underline">
                     Forgot?
                   </Link>
                 </label>
@@ -273,7 +273,7 @@ const Login = () => {
                     type="button"
                     onClick={() => setPasswordVisible(!passwordVisible)}
                     aria-label={passwordVisible ? 'Hide password' : 'Show password'}
-                    className="absolute inset-y-0 right-3 flex items-center text-muted hover:text-lime transition-colors"
+                    className="absolute inset-y-0 right-3 flex items-center text-muted hover:text-saffron transition-colors"
                   >
                     {passwordVisible ? (
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -324,7 +324,7 @@ const Login = () => {
             <div className="mt-8 pt-6 border-t border-line">
               <p className="text-sm text-muted">
                 New here?{' '}
-                <Link href="/register" className="text-lime hover:underline">
+                <Link href="/register" className="text-saffron hover:underline">
                   Pick your role and join →
                 </Link>
               </p>

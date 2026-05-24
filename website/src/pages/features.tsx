@@ -67,13 +67,13 @@ const FeaturesPage: React.FC = () => (
           <span className="chip-dot" />
           The kit · v2.4
         </div>
-        <h1 className="display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+        <h1 className="display-tight text-floodlight text-5xl sm:text-6xl lg:text-7xl leading-[0.9]">
           Every feature,
           <br />
-          by <span className="text-lime">role</span>.
+          by <span className="text-saffron">role</span>.
         </h1>
         <p className="mt-6 text-floodlight/75 text-lg max-w-2xl">
-          A working inventory of what the platform actually does today. Anything marked <span className="text-lime">live</span> is shipped; anything else is in the next sprint.
+          A working inventory of what the platform actually does today. Anything marked <span className="text-saffron">live</span> is shipped; anything else is in the next sprint.
         </p>
       </div>
     </section>
@@ -114,10 +114,10 @@ const FeaturesPage: React.FC = () => (
     {/* Closing CTA */}
     <section className="relative bg-base border-t border-line">
       <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 text-center">
-        <h2 className="display text-floodlight text-[12vw] lg:text-[7rem] leading-[0.86]">
+        <h2 className="display text-floodlight text-5xl lg:text-6xl leading-[0.9]">
           Pick a role.
           <br />
-          <span className="text-lime">Pick it up.</span>
+          <span className="text-saffron">Pick it up.</span>
         </h2>
         <div className="mt-10 inline-flex flex-wrap items-center justify-center gap-3">
           <Link href="/register" className="btn-lime !py-4 !px-7">
@@ -147,7 +147,7 @@ const FeatureSection: React.FC<{
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
       <div className="grid lg:grid-cols-12 gap-10 items-end mb-10">
         <div className="lg:col-span-7">
-          <div className={`font-mono text-[11px] uppercase tracking-[0.22em] mb-3 ${accent === 'lime' ? 'text-lime' : 'text-saffron'}`}>
+          <div className={`font-mono text-[11px] uppercase tracking-[0.22em] mb-3 ${accent === 'lime' ? 'text-saffron' : 'text-saffron'}`}>
             /{slug} · {total} features
           </div>
           <h2 className="display text-floodlight text-4xl lg:text-6xl">{title}</h2>
@@ -159,7 +159,7 @@ const FeatureSection: React.FC<{
         {features.map((f) => (
           <div key={f.code} className="bg-base p-6 lg:p-7 hover:bg-surface/40 transition-colors group">
             <div className="flex items-center justify-between">
-              <span className={`font-mono text-[11px] uppercase tracking-[0.22em] ${accent === 'lime' ? 'text-lime' : 'text-saffron'}`}>
+              <span className={`font-mono text-[11px] uppercase tracking-[0.22em] ${accent === 'lime' ? 'text-saffron' : 'text-saffron'}`}>
                 {f.code}
               </span>
               <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-muted px-2 py-0.5 border border-line rounded-full">live</span>

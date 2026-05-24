@@ -29,10 +29,10 @@ const AboutPage = () => {
             About PlayIndia
           </div>
           <div className="grid lg:grid-cols-12 gap-10 items-end">
-            <h1 className="lg:col-span-8 display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+            <h1 className="lg:col-span-8 display-tight text-floodlight text-5xl sm:text-6xl lg:text-7xl leading-[0.9]">
               Built for the
               <br />
-              <span className="text-lime">small clubs</span>
+              <span className="text-saffron">small clubs</span>
               <br />
               of India.
             </h1>
@@ -52,7 +52,7 @@ const AboutPage = () => {
       <section className="relative bg-surface border-y border-line">
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-20 grid lg:grid-cols-2 gap-12">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ vision</div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ vision</div>
             <h2 className="display text-floodlight text-4xl lg:text-5xl mb-5">
               Every kid with a ball.
               <br />
@@ -103,7 +103,7 @@ const AboutPage = () => {
               },
             ].map((p) => (
               <div key={p.k} className="bg-base p-7 lg:p-9">
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime">{p.k}</div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron">{p.k}</div>
                 <h3 className="mt-3 font-display text-floodlight text-2xl leading-tight">{p.t}</h3>
                 <p className="mt-3 text-floodlight/70 text-[15px] leading-relaxed">{p.b}</p>
               </div>
@@ -115,7 +115,7 @@ const AboutPage = () => {
       {/* ── Differentiators ───────────────────────────────────────────── */}
       <section className="relative bg-surface border-b border-line">
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ the difference</div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ the difference</div>
           <h2 className="display text-floodlight text-4xl lg:text-6xl max-w-3xl mb-12">
             What you won’t find elsewhere.
           </h2>
@@ -153,9 +153,9 @@ const AboutPage = () => {
       <section className="relative bg-base border-b border-line">
         <div className="floodlight absolute inset-0" aria-hidden="true" />
         <div className="relative max-w-5xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-6">/ from the founders</div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-6">/ from the founders</div>
           <blockquote className="display-tight text-floodlight text-3xl lg:text-5xl leading-tight">
-            “We started PlayIndia after a kids’ U-14 final got called off because the only verified ref in the city was busy. There’s no reason that should be a thing in 2026. Half this product is just <span className="text-lime">making the boring stuff actually work</span>.”
+            “We started PlayIndia after a kids’ U-14 final got called off because the only verified ref in the city was busy. There’s no reason that should be a thing in 2026. Half this product is just <span className="text-saffron">making the boring stuff actually work</span>.”
           </blockquote>
           <div className="mt-8 flex items-center gap-3">
             <span className="w-10 h-10 rounded-full bg-saffron font-display text-base flex items-center justify-center">P</span>
@@ -170,10 +170,10 @@ const AboutPage = () => {
       {/* ── CTA ──────────────────────────────────────────────────────── */}
       <section className="relative bg-base">
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 text-center">
-          <h2 className="display text-floodlight text-[12vw] lg:text-[7rem] leading-[0.86]">
+          <h2 className="display text-floodlight text-5xl lg:text-6xl leading-[0.9]">
             Join the
             <br />
-            <span className="text-lime">league.</span>
+            <span className="text-saffron">league.</span>
           </h2>
           <p className="mt-6 text-floodlight/75 text-lg max-w-xl mx-auto">
             One profile gets you onto every rail — player, coach, store or delivery. Pick where you stand; you can switch later.

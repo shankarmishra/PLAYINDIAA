@@ -71,10 +71,10 @@ export default function Register() {
             New player check-in
           </div>
           <div className="grid lg:grid-cols-12 gap-10 items-end">
-            <h1 className="lg:col-span-8 display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+            <h1 className="lg:col-span-8 display-tight text-floodlight text-5xl sm:text-6xl lg:text-7xl leading-[0.9]">
               Pick your
               <br />
-              <span className="text-lime">role</span>. Pick
+              <span className="text-saffron">role</span>. Pick
               <br />
               your team.
             </h1>
@@ -165,11 +165,11 @@ export default function Register() {
       {/* Why join */}
       <section className="relative bg-surface border-t border-line">
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ why we exist</div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ why we exist</div>
           <h2 className="display text-floodlight text-4xl lg:text-6xl max-w-3xl">
             Built so the
             <br />
-            <span className="text-lime">small</span> guys win.
+            <span className="text-saffron">small</span> guys win.
           </h2>
 
           <div className="mt-12 grid md:grid-cols-3 gap-6">

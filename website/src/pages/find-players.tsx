@@ -72,10 +72,10 @@ const FindPlayersPage: React.FC = () => {
           </div>
 
           <div className="grid lg:grid-cols-12 gap-10 items-end">
-            <h1 className="lg:col-span-9 display-tight text-floodlight text-6xl lg:text-[11rem] leading-[0.82]">
+            <h1 className="lg:col-span-9 display-tight text-floodlight text-5xl sm:text-6xl lg:text-7xl leading-[0.9]">
               Tera next match
               <br />
-              <span className="text-lime">2 km</span> mein
+              <span className="text-saffron">2 km</span> mein
               <br />
               hai.
             </h1>
@@ -103,7 +103,7 @@ const FindPlayersPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
           <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ aaj khel rahe hain · within 5 km of bandra w</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ aaj khel rahe hain · within 5 km of bandra w</div>
               <h2 className="display text-floodlight text-5xl lg:text-6xl">
                 {SPORTS.find((s) => s.id === activeSport)?.count} {sportLabel.toLowerCase()} players
                 <br />
@@ -144,7 +144,7 @@ const FindPlayersPage: React.FC = () => {
           </div>
 
           <div className="mt-8 text-center">
-            <Link href="/register" className="text-muted hover:text-lime font-mono text-sm uppercase tracking-[0.16em]">
+            <Link href="/register" className="text-muted hover:text-saffron font-mono text-sm uppercase tracking-[0.16em]">
               Sign up to see the full radar →
             </Link>
           </div>
@@ -190,7 +190,7 @@ const FindPlayersPage: React.FC = () => {
       {/* ── Why people stay — short pull quotes ───────────────────────── */}
       <section className="relative bg-base border-b border-line">
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ from the field</div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ from the field</div>
           <h2 className="display text-floodlight text-5xl lg:text-6xl mb-12">
             People who keep coming back.
           </h2>
@@ -217,7 +217,7 @@ const FindPlayersPage: React.FC = () => {
               },
             ].map((q) => (
               <article key={q.who} className="card p-6 lg:p-7 relative">
-                <svg viewBox="0 0 24 24" className="w-8 h-8 text-lime/40 mb-4" fill="currentColor">
+                <svg viewBox="0 0 24 24" className="w-8 h-8 text-saffron/40 mb-4" fill="currentColor">
                   <path d="M3 21c0-6 4-10 9-12v3c-3 1-5 4-5 6h5v9H3v-6Zm12 0c0-6 4-10 9-12v3c-3 1-5 4-5 6h5v9h-9v-6Z" />
                 </svg>
                 <p className="text-floodlight/90 text-[15px] leading-relaxed">{q.quote}</p>
@@ -238,7 +238,7 @@ const FindPlayersPage: React.FC = () => {
       <section className="relative bg-base border-b border-line overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5">
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ network · live</div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ network · live</div>
             <h2 className="display text-floodlight text-4xl lg:text-5xl mb-5">
               What’s happening
               <br />
@@ -259,11 +259,11 @@ const FindPlayersPage: React.FC = () => {
       <section className="relative bg-base">
         <div className="floodlight absolute inset-0" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-24 lg:py-36 text-center">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-5">/ ready</div>
-          <h2 className="display text-floodlight text-[14vw] lg:text-[10rem] leading-[0.86]">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-5">/ ready</div>
+          <h2 className="display text-floodlight text-5xl lg:text-7xl leading-[0.9]">
             See who’s
             <br />
-            <span className="text-lime">around.</span>
+            <span className="text-saffron">around.</span>
           </h2>
           <div className="mt-10 inline-flex flex-wrap items-center justify-center gap-3">
             <Link href="/register" className="btn-lime !py-4 !px-7">
@@ -294,10 +294,10 @@ const PlayerCard: React.FC<{ player: typeof PLAYERS[number] }> = ({ player }) =>
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline justify-between gap-2">
           <h3 className="font-display text-floodlight text-lg truncate">{player.name}</h3>
-          <span className="font-mono text-xs text-lime tnum flex-shrink-0">{player.km}km</span>
+          <span className="font-mono text-xs text-saffron tnum flex-shrink-0">{player.km}km</span>
         </div>
         <div className="font-mono text-[10px] uppercase tracking-wider text-muted">{player.handle}</div>
-        <div className="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-lime/10 border border-lime/30 text-[10px] font-mono uppercase tracking-wider text-lime">
+        <div className="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-lime/10 border border-lime/30 text-[10px] font-mono uppercase tracking-wider text-saffron">
           {player.sport} · {player.skill}
         </div>
       </div>
@@ -308,7 +308,7 @@ const PlayerCard: React.FC<{ player: typeof PLAYERS[number] }> = ({ player }) =>
     <div className="mt-5 pt-4 border-t border-line flex items-center justify-between">
       <div className="flex items-center gap-3 text-xs">
         <span className="inline-flex items-center gap-1 text-floodlight/80">
-          <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-lime" fill="currentColor">
+          <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-saffron" fill="currentColor">
             <path d="m12 2 3 7 7 .5-5.5 4.5L18 22l-6-4-6 4 1.5-8L2 9.5 9 9z" />
           </svg>
           <span className="tnum">{player.rating}</span>
@@ -316,7 +316,7 @@ const PlayerCard: React.FC<{ player: typeof PLAYERS[number] }> = ({ player }) =>
         <span className="text-muted">·</span>
         <span className="text-muted font-mono tnum">{player.matches} matches</span>
       </div>
-      <button className="link-athletic text-lime">
+      <button className="link-athletic text-saffron">
         Message →
       </button>
     </div>

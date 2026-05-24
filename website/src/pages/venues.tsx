@@ -177,7 +177,7 @@ const VenuesPage: React.FC = () => {
             <h1 className="lg:col-span-9 display-tight text-floodlight text-6xl lg:text-[10.5rem] leading-[0.82] rise-in">
               Pitch book kar.
               <br />
-              <span className="text-lime">Walking</span>
+              <span className="text-saffron">Walking</span>
               <br />
               distance se.
             </h1>
@@ -234,14 +234,14 @@ const VenuesPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-24">
           <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3 flex items-center gap-2">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3 flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
                 / open in {city}
               </div>
               <h2 className="display text-floodlight text-5xl lg:text-7xl">
                 Pitches near
                 <br />
-                <span className="text-lime">you, tonight.</span>
+                <span className="text-saffron">you, tonight.</span>
               </h2>
             </div>
             <p className="text-floodlight/75 text-base max-w-md">
@@ -272,11 +272,11 @@ const VenuesPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
           <div className="grid lg:grid-cols-12 gap-10 mb-14 items-end">
             <div className="lg:col-span-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ four steps</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ four steps</div>
               <h2 className="display text-floodlight text-5xl lg:text-7xl">
                 Sport ke liye,
                 <br />
-                <span className="text-lime">four taps.</span>
+                <span className="text-saffron">four taps.</span>
               </h2>
             </div>
             <p className="lg:col-span-5 text-floodlight/75 text-base leading-relaxed">
@@ -293,7 +293,7 @@ const VenuesPage: React.FC = () => {
               >
                 <div className="md:col-span-2 flex md:flex-col items-baseline md:items-start gap-3">
                   <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">step</div>
-                  <div className="font-display text-lime tnum text-5xl lg:text-6xl leading-none">{s.n}</div>
+                  <div className="font-display text-saffron tnum text-5xl lg:text-6xl leading-none">{s.n}</div>
                 </div>
                 <div className="md:col-span-10">
                   <h3 className="font-display text-floodlight text-2xl lg:text-3xl leading-tight">{s.title}</h3>
@@ -349,9 +349,9 @@ const VenuesPage: React.FC = () => {
               </div>
               <div className="mt-5 space-y-2.5">
                 {[
-                  { t: 'Mon · prime evening', v: '6/6 slots', tone: 'text-lime' },
+                  { t: 'Mon · prime evening', v: '6/6 slots', tone: 'text-saffron' },
                   { t: 'Wed · day league',    v: '5/8 slots', tone: 'text-floodlight' },
-                  { t: 'Sun · morning maidan', v: '7/7 slots', tone: 'text-lime' },
+                  { t: 'Sun · morning maidan', v: '7/7 slots', tone: 'text-saffron' },
                 ].map((r) => (
                   <div key={r.t} className="flex items-center justify-between text-sm">
                     <span className="text-floodlight/85">{r.t}</span>
@@ -411,11 +411,11 @@ const VenuesPage: React.FC = () => {
       <section className="relative bg-base border-t border-line overflow-hidden">
         <div className="floodlight absolute inset-0" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-24 lg:py-36 text-center">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-5">/ tip-off</div>
-          <h2 className="display text-floodlight text-[14vw] lg:text-[9.5rem] leading-[0.86]">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-5">/ tip-off</div>
+          <h2 className="display text-floodlight text-5xl lg:text-7xl leading-[0.9]">
             Slot ready.
             <br />
-            <span className="text-lime">Lights are on.</span>
+            <span className="text-saffron">Lights are on.</span>
           </h2>
           <p className="mt-8 text-floodlight/80 text-lg max-w-xl mx-auto">
             Within 5 km. Within 5 minutes. Pay split kar, QR scan kar, khel.
@@ -441,7 +441,7 @@ const VenuesPage: React.FC = () => {
 
 const STATUS_TONE: Record<VenueStatus, { bg: string; text: string; dot: string }> = {
   'Available now':     { bg: 'bg-pitch/15',   text: 'text-pitch',   dot: 'bg-pitch' },
-  'Open evenings':     { bg: 'bg-lime/15',    text: 'text-lime',    dot: 'bg-lime' },
+  'Open evenings':     { bg: 'bg-lime/15',    text: 'text-saffron',    dot: 'bg-lime' },
   'Few slots left':    { bg: 'bg-saffron/15', text: 'text-saffron', dot: 'bg-saffron' },
   'Booked till 7 PM':  { bg: 'bg-muted/15',   text: 'text-muted',   dot: 'bg-muted' },
   'Booked till 9 PM':  { bg: 'bg-muted/15',   text: 'text-muted',   dot: 'bg-muted' },
@@ -470,7 +470,7 @@ const VenueCard: React.FC<{ v: Venue; idx: number }> = ({ v, idx }) => {
           </span>
         </div>
         <div className="absolute top-3 right-3 chip !py-1 !px-2.5 !text-[10px]">
-          <svg viewBox="0 0 24 24" className="w-3 h-3 text-lime" fill="currentColor">
+          <svg viewBox="0 0 24 24" className="w-3 h-3 text-saffron" fill="currentColor">
             <path d="M12 2 14.9 8.6 22 9.3l-5.4 4.7 1.7 7L12 17.3 5.7 21l1.7-7L2 9.3l7.1-.7L12 2Z" />
           </svg>
           {v.rating.toFixed(1)}

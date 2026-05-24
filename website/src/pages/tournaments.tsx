@@ -222,7 +222,7 @@ const TournamentsPage: React.FC = () => {
               <br />
               organise kar.
               <br />
-              <span className="text-lime">Brackets bhulja.</span>
+              <span className="text-saffron">Brackets bhulja.</span>
             </h1>
             <p className="lg:col-span-3 text-floodlight/85 text-lg leading-relaxed self-end rise-in" style={{ animationDelay: '.15s' }}>
               T20 leagues, 5-a-side cups, badminton singles, gully kabaddi —
@@ -268,14 +268,14 @@ const TournamentsPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
           <div className="grid lg:grid-cols-12 gap-10 items-end mb-10">
             <div className="lg:col-span-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3 flex items-center gap-2">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3 flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
                 / open brackets
               </div>
               <h2 className="display text-floodlight text-5xl lg:text-7xl">
                 Pick a bracket.
                 <br />
-                <span className="text-lime">Pay entry.</span> Play.
+                <span className="text-saffron">Pay entry.</span> Play.
               </h2>
             </div>
             <p className="lg:col-span-5 text-floodlight/75 text-base leading-relaxed">
@@ -327,7 +327,7 @@ const TournamentsPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-32">
           <div className="grid lg:grid-cols-12 gap-10 mb-14 items-end">
             <div className="lg:col-span-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ the kit</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ the kit</div>
               <h2 className="display text-floodlight text-5xl lg:text-7xl">
                 What you get
                 <br />
@@ -345,7 +345,7 @@ const TournamentsPage: React.FC = () => {
               <div key={f.kicker} className="bg-surface p-7 lg:p-8 hover:bg-surface-2 transition-colors group">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{f.kicker}</span>
-                  <span className="text-lime opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform">
+                  <span className="text-saffron opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-transform">
                     <svg viewBox="0 0 32 32" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.8">
                       <path d="M9 5h14v6a7 7 0 0 1-14 0V5Z M9 8H4v2a4 4 0 0 0 5 4 M23 8h5v2a4 4 0 0 1-5 4 M14 19h4v4h-4z M11 26h10" />
                     </svg>
@@ -447,11 +447,11 @@ const TournamentsPage: React.FC = () => {
       <section className="relative bg-base border-t border-line overflow-hidden">
         <div className="floodlight absolute inset-0" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-24 lg:py-36 text-center">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-5">/ toss is in</div>
-          <h2 className="display text-floodlight text-[14vw] lg:text-[9.5rem] leading-[0.86]">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-5">/ toss is in</div>
+          <h2 className="display text-floodlight text-5xl lg:text-7xl leading-[0.9]">
             Bracket draw
             <br />
-            <span className="text-lime">karta hai PlayIndia.</span>
+            <span className="text-saffron">karta hai PlayIndia.</span>
           </h2>
           <p className="mt-8 text-floodlight/80 text-lg max-w-xl mx-auto">
             Enter as a team or host the whole damn season. Either way, the spreadsheet stays closed.
@@ -477,7 +477,7 @@ const TournamentsPage: React.FC = () => {
 
 const STATUS_TONE: Record<Status, { bg: string; text: string; dot: string }> = {
   'Open':         { bg: 'bg-pitch/15',   text: 'text-pitch',     dot: 'bg-pitch' },
-  'Filling fast': { bg: 'bg-lime/15',    text: 'text-lime',      dot: 'bg-lime' },
+  'Filling fast': { bg: 'bg-lime/15',    text: 'text-saffron',      dot: 'bg-lime' },
   'Closing soon': { bg: 'bg-saffron/15', text: 'text-saffron',   dot: 'bg-saffron' },
   'Almost full':  { bg: 'bg-saffron/20', text: 'text-saffron',   dot: 'bg-saffron' },
 };
@@ -534,7 +534,7 @@ const TournamentCard: React.FC<{ t: Tournament; idx: number }> = ({ t, idx }) =>
           </div>
           <div>
             <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Prize pool</div>
-            <div className="font-display tnum text-lime text-xl">{t.prizePool}</div>
+            <div className="font-display tnum text-saffron text-xl">{t.prizePool}</div>
           </div>
         </div>
 
