@@ -47,34 +47,39 @@ const AdminReports = () => {
     alert(`Exporting report as ${format.toUpperCase()}...`);
   };
 
+  const inputCls = "w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30";
+  const labelCls = "block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2";
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-base text-floodlight">
       <Head>
-        <title>Reports - TeamUp India Admin</title>
+        <title>Reports — PlayIndia Admin</title>
         <meta name="description" content="Generate and export platform reports" />
       </Head>
 
       <AdminNav adminInfo={adminInfo} />
 
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Reports</h1>
-          <p className="text-gray-600">Generate and export platform reports</p>
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
+        <div className="mb-10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ reports · operator view</div>
+          <h1 className="display text-floodlight text-5xl lg:text-6xl">Data printouts.</h1>
+          <p className="mt-3 text-floodlight/70 text-base">Generate, preview and export operator reports by date range.</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Report Configuration */}
           <div className="lg:col-span-1">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Generate Report</h2>
-              
+            <div className="card p-6">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ configure</div>
+              <h2 className="mt-1 font-display text-floodlight text-2xl mb-5">Generate report</h2>
+
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Report Type</label>
+                  <label className={labelCls}>Report Type</label>
                   <select
                     value={reportType}
                     onChange={(e) => setReportType(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                    className={inputCls}
                   >
                     <option value="users">User Report</option>
                     <option value="bookings">Bookings Report</option>
@@ -88,53 +93,53 @@ const AdminReports = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Start Date</label>
+                  <label className={labelCls}>Start Date</label>
                   <input
                     type="date"
                     value={dateRange.start}
                     onChange={(e) => setDateRange({ ...dateRange, start: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                    className={inputCls}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">End Date</label>
+                  <label className={labelCls}>End Date</label>
                   <input
                     type="date"
                     value={dateRange.end}
                     onChange={(e) => setDateRange({ ...dateRange, end: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                    className={inputCls}
                   />
                 </div>
 
                 <button
                   onClick={generateReport}
                   disabled={loading}
-                  className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="btn-lime w-full justify-center disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {loading ? 'Generating...' : 'Generate Report'}
+                  {loading ? 'Generating…' : 'Generate report'}
                 </button>
               </div>
 
               {reportData && (
-                <div className="mt-6 pt-6 border-t border-gray-200">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Export Options</h3>
+                <div className="mt-6 pt-6 border-t border-line">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-3">/ export</div>
                   <div className="space-y-2">
                     <button
                       onClick={() => exportReport('csv')}
-                      className="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg transition duration-300"
+                      className="w-full bg-base hover:bg-surface-2/60 border border-line hover:border-lime/40 text-floodlight font-display text-xs uppercase tracking-wider py-2.5 px-4 rounded-lg transition-colors"
                     >
                       Export as CSV
                     </button>
                     <button
                       onClick={() => exportReport('pdf')}
-                      className="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg transition duration-300"
+                      className="w-full bg-base hover:bg-surface-2/60 border border-line hover:border-lime/40 text-floodlight font-display text-xs uppercase tracking-wider py-2.5 px-4 rounded-lg transition-colors"
                     >
                       Export as PDF
                     </button>
                     <button
                       onClick={() => exportReport('excel')}
-                      className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition duration-300"
+                      className="w-full bg-base hover:bg-surface-2/60 border border-line hover:border-lime/40 text-floodlight font-display text-xs uppercase tracking-wider py-2.5 px-4 rounded-lg transition-colors"
                     >
                       Export as Excel
                     </button>
@@ -146,31 +151,34 @@ const AdminReports = () => {
 
           {/* Report Preview */}
           <div className="lg:col-span-2">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Report Preview</h2>
-              
+            <div className="card p-6 min-h-[400px]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ preview</div>
+              <h2 className="mt-1 font-display text-floodlight text-2xl mb-5">Report preview</h2>
+
               {loading ? (
                 <div className="text-center py-12">
-                  <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
-                  <p className="mt-4 text-gray-600">Generating report...</p>
+                  <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+                  <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Generating report…</p>
                 </div>
               ) : reportData ? (
                 <div className="space-y-4">
-                  <div className="bg-gray-50 p-4 rounded-lg">
-                    <h3 className="font-semibold text-gray-900 mb-2">Report Details</h3>
-                    <p className="text-sm text-gray-600">
-                      <strong>Type:</strong> {reportData.type}<br />
-                      <strong>Date Range:</strong> {reportData.dateRange.start} to {reportData.dateRange.end}<br />
-                      <strong>Generated:</strong> {new Date(reportData.generatedAt).toLocaleString()}
-                    </p>
+                  <div className="bg-base border border-line p-5 rounded-xl">
+                    <h3 className="font-display text-floodlight text-base mb-3 uppercase tracking-wide">Details</h3>
+                    <div className="space-y-1.5 text-sm">
+                      <p><span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">Type</span> <span className="text-floodlight ml-2">{reportData.type}</span></p>
+                      <p><span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">Range</span> <span className="text-floodlight ml-2 font-mono">{reportData.dateRange.start || '—'} → {reportData.dateRange.end || '—'}</span></p>
+                      <p><span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">Generated</span> <span className="text-floodlight ml-2 font-mono text-xs">{new Date(reportData.generatedAt).toLocaleString()}</span></p>
+                    </div>
                   </div>
-                  <div className="bg-gray-50 p-4 rounded-lg">
-                    <p className="text-gray-600">{reportData.data}</p>
+                  <div className="bg-base border border-line p-5 rounded-xl">
+                    <p className="text-floodlight/70 font-mono text-sm">{reportData.data}</p>
                   </div>
                 </div>
               ) : (
-                <div className="text-center py-12 text-gray-500">
-                  <p>Configure and generate a report to see preview</p>
+                <div className="text-center py-16 text-muted">
+                  <div className="font-display text-lime text-4xl mb-3">—</div>
+                  <p className="font-mono text-xs uppercase tracking-[0.22em]">No report yet</p>
+                  <p className="mt-2 text-floodlight/60 text-sm">Configure and generate a report to see preview</p>
                 </div>
               )}
             </div>

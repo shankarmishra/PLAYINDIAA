@@ -47,41 +47,46 @@ const AdminSettings = () => {
     }, 1000);
   };
 
+  const inputCls = "w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30";
+  const labelCls = "block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2";
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-base text-floodlight">
       <Head>
-        <title>Admin Settings - TeamUp India</title>
+        <title>Settings — PlayIndia Admin</title>
         <meta name="description" content="Admin panel for platform settings and configuration" />
       </Head>
 
       <AdminNav adminInfo={adminInfo} />
 
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Platform Settings</h1>
-          <p className="text-gray-600">Configure platform settings and manage system configuration</p>
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
+        <div className="mb-10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ settings · operator view</div>
+          <h1 className="display text-floodlight text-5xl lg:text-6xl">Control deck.</h1>
+          <p className="mt-3 text-floodlight/70 text-base">Platform identity, commission baselines and feature toggles.</p>
         </div>
 
         <form onSubmit={handleSaveSettings}>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-            <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-              <h3 className="text-xl font-semibold mb-4 text-gray-800">General Settings</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+            <div className="card p-6 lg:p-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ general</div>
+              <h3 className="mt-1 font-display text-floodlight text-2xl mb-5">General settings</h3>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-gray-700 font-medium mb-2">Platform Name</label>
+                  <label className={labelCls}>Platform Name</label>
                   <input
                     type="text"
                     value={settings.platformName}
                     onChange={(e) => setSettings({ ...settings, platformName: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className={inputCls}
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-700 font-medium mb-2">Default Currency</label>
+                  <label className={labelCls}>Default Currency</label>
                   <select
                     value={settings.defaultCurrency}
                     onChange={(e) => setSettings({ ...settings, defaultCurrency: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className={inputCls}
                   >
                     <option value="INR">INR (₹)</option>
                     <option value="USD">USD ($)</option>
@@ -89,11 +94,11 @@ const AdminSettings = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-gray-700 font-medium mb-2">Default Timezone</label>
+                  <label className={labelCls}>Default Timezone</label>
                   <select
                     value={settings.defaultTimezone}
                     onChange={(e) => setSettings({ ...settings, defaultTimezone: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className={inputCls}
                   >
                     <option value="Asia/Kolkata">(GMT+05:30) India Standard Time</option>
                     <option value="UTC">(GMT+00:00) GMT</option>
@@ -103,108 +108,91 @@ const AdminSettings = () => {
               </div>
             </div>
 
-            <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
-              <h3 className="text-xl font-semibold mb-4 text-gray-800">Commission Settings</h3>
+            <div className="card p-6 lg:p-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ commissions</div>
+              <h3 className="mt-1 font-display text-floodlight text-2xl mb-5">Commission baselines</h3>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-gray-700 font-medium mb-2">Coach Commission (%)</label>
+                  <label className={labelCls}>Coach Commission (%)</label>
                   <input
                     type="number"
                     value={settings.coachCommission}
                     onChange={(e) => setSettings({ ...settings, coachCommission: parseInt(e.target.value) || 0 })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className={`${inputCls} font-display tnum text-xl`}
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-700 font-medium mb-2">Store Commission (%)</label>
+                  <label className={labelCls}>Store Commission (%)</label>
                   <input
                     type="number"
                     value={settings.storeCommission}
                     onChange={(e) => setSettings({ ...settings, storeCommission: parseInt(e.target.value) || 0 })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className={`${inputCls} font-display tnum text-xl`}
                   />
                 </div>
                 <div>
-                  <label className="block text-gray-700 font-medium mb-2">Delivery Commission (%)</label>
+                  <label className={labelCls}>Delivery Commission (%)</label>
                   <input
                     type="number"
                     value={settings.deliveryCommission}
                     onChange={(e) => setSettings({ ...settings, deliveryCommission: parseInt(e.target.value) || 0 })}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className={`${inputCls} font-display tnum text-xl`}
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mb-8">
-            <h3 className="text-xl font-semibold mb-4 text-gray-800">Feature Management</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="flex items-center">
-                <input
-                  type="checkbox"
-                  id="coachRegistration"
-                  checked={settings.coachRegistration}
-                  onChange={(e) => setSettings({ ...settings, coachRegistration: e.target.checked })}
-                  className="h-4 w-4 text-red-500 focus:ring-red-500 border-gray-300 rounded"
-                />
-                <label htmlFor="coachRegistration" className="ml-2 block text-gray-700">
-                  Coach Registration
-                </label>
-              </div>
-              <div className="flex items-center">
-                <input
-                  type="checkbox"
-                  id="storeRegistration"
-                  checked={settings.storeRegistration}
-                  onChange={(e) => setSettings({ ...settings, storeRegistration: e.target.checked })}
-                  className="h-4 w-4 text-red-500 focus:ring-red-500 border-gray-300 rounded"
-                />
-                <label htmlFor="storeRegistration" className="ml-2 block text-gray-700">
-                  Store Registration
-                </label>
-              </div>
-              <div className="flex items-center">
-                <input
-                  type="checkbox"
-                  id="deliveryRegistration"
-                  checked={settings.deliveryRegistration}
-                  onChange={(e) => setSettings({ ...settings, deliveryRegistration: e.target.checked })}
-                  className="h-4 w-4 text-red-500 focus:ring-red-500 border-gray-300 rounded"
-                />
-                <label htmlFor="deliveryRegistration" className="ml-2 block text-gray-700">
-                  Delivery Registration
-                </label>
-              </div>
-              <div className="flex items-center">
-                <input
-                  type="checkbox"
-                  id="tournamentFeature"
-                  checked={settings.tournamentFeature}
-                  onChange={(e) => setSettings({ ...settings, tournamentFeature: e.target.checked })}
-                  className="h-4 w-4 text-red-500 focus:ring-red-500 border-gray-300 rounded"
-                />
-                <label htmlFor="tournamentFeature" className="ml-2 block text-gray-700">
-                  Tournament Feature
-                </label>
-              </div>
+          <div className="card p-6 lg:p-7 mb-8">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ features</div>
+            <h3 className="mt-1 font-display text-floodlight text-2xl mb-5">Feature management</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {([
+                { id: 'coachRegistration', label: 'Coach Registration' },
+                { id: 'storeRegistration', label: 'Store Registration' },
+                { id: 'deliveryRegistration', label: 'Delivery Registration' },
+                { id: 'tournamentFeature', label: 'Tournament Feature' },
+              ] as const).map((feat) => {
+                const on = settings[feat.id];
+                return (
+                  <label
+                    key={feat.id}
+                    htmlFor={feat.id}
+                    className={`flex items-center justify-between p-4 bg-base rounded-xl border cursor-pointer transition-colors ${
+                      on ? 'border-lime/40' : 'border-line hover:border-lime/30'
+                    }`}
+                  >
+                    <span className="font-display text-floodlight text-sm uppercase tracking-wide">{feat.label}</span>
+                    <span className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${on ? 'bg-lime' : 'bg-line'}`}>
+                      <input
+                        type="checkbox"
+                        id={feat.id}
+                        checked={on}
+                        onChange={(e) => setSettings({ ...settings, [feat.id]: e.target.checked })}
+                        className="sr-only"
+                      />
+                      <span className={`inline-block h-5 w-5 rounded-full bg-base transition-transform ${on ? 'translate-x-5' : 'translate-x-0.5'}`} />
+                    </span>
+                  </label>
+                );
+              })}
             </div>
           </div>
 
-          <div className="flex justify-center space-x-4">
+          <div className="flex justify-center gap-3 flex-wrap">
             <button
               type="submit"
               disabled={loading}
-              className="bg-red-500 hover:bg-red-600 text-white py-3 px-8 rounded-lg font-semibold transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn-lime !py-3 !px-8 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading ? 'Saving...' : 'Save Changes'}
+              {loading ? 'Saving…' : 'Save Changes'}
             </button>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="bg-gray-200 hover:bg-gray-300 text-gray-700 py-3 px-8 rounded-lg font-semibold transition duration-300"
+              className="btn-ghost !py-3 !px-8"
             >
-              Reset to Default
+              Reset to default
             </button>
           </div>
         </form>

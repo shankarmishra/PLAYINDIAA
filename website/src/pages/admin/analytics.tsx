@@ -176,34 +176,37 @@ const AdminAnalytics = () => {
     return num.toString();
   };
 
+  const grandTotal = analytics.totalUsers + analytics.totalCoaches + analytics.totalStores + analytics.totalDelivery;
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-base text-floodlight">
       <Head>
-        <title>Admin Analytics - TeamUp India</title>
+        <title>Analytics — PlayIndia Admin</title>
         <meta name="description" content="Admin panel for platform analytics and reporting" />
       </Head>
 
       <AdminNav adminInfo={adminInfo} />
 
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="mb-8 flex justify-between items-center">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
+        <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Platform Analytics</h1>
-            <p className="text-gray-600">Comprehensive analytics and reporting for platform performance</p>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ analytics · {timeRange}d</div>
+            <h1 className="display text-floodlight text-5xl lg:text-6xl">Stadium pulse.</h1>
+            <p className="mt-3 text-floodlight/70 text-base">Network composition, role mix and roster trends.</p>
           </div>
-          <div className="flex space-x-4">
+          <div className="flex gap-3 flex-wrap">
             <select
               value={timeRange}
               onChange={(e) => setTimeRange(e.target.value)}
-              className="border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-red-500 focus:border-red-500"
+              className="bg-base border border-line text-floodlight px-4 py-2.5 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 text-sm"
             >
-              <option value="7">Last 7 Days</option>
-              <option value="30">Last 30 Days</option>
-              <option value="90">Last 90 Days</option>
+              <option value="7">Last 7 days</option>
+              <option value="30">Last 30 days</option>
+              <option value="90">Last 90 days</option>
             </select>
             <button
               onClick={fetchAnalytics}
-              className="bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg transition duration-300"
+              className="btn-ghost !py-2.5 !px-4 text-xs"
             >
               Refresh
             </button>
@@ -211,147 +214,108 @@ const AdminAnalytics = () => {
         </div>
 
         {error && (
-          <div className="bg-red-100 border-2 border-red-400 text-red-800 px-6 py-4 rounded-lg relative mb-4 shadow-md" role="alert">
-            <div className="flex items-start">
-              <svg className="w-6 h-6 text-red-600 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <div className="flex-1">
-                <p className="font-semibold mb-1">Error</p>
-                <p className="text-sm">{error}</p>
-                {error.includes('permission') && (
-                  <p className="text-xs mt-2 text-red-700">
-                    Please make sure you are logged in as an administrator with proper permissions.
-                  </p>
-                )}
-              </div>
-              <button 
-                onClick={fetchAnalytics} 
-                className="ml-4 text-red-800 hover:text-red-900 font-semibold underline text-sm"
-              >
-                Retry
-              </button>
+          <div role="alert" className="mb-8 flex gap-3 rounded-lg border border-saffron/40 bg-saffron/10 px-5 py-4 text-sm text-floodlight">
+            <svg viewBox="0 0 20 20" className="w-5 h-5 mt-0.5 flex-shrink-0 text-saffron" fill="currentColor">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM10 6v5M10 14v.01" clipRule="evenodd" />
+            </svg>
+            <div className="flex-1">
+              <p className="font-display uppercase text-xs tracking-wider text-saffron mb-1">Network error</p>
+              <p>{error}</p>
+              {error.includes('permission') && (
+                <p className="mt-2 text-xs text-muted">Ensure you’re signed in with an admin operator account.</p>
+              )}
             </div>
+            <button onClick={fetchAnalytics} className="link-athletic text-saffron flex-shrink-0">Retry →</button>
           </div>
         )}
 
         {loading ? (
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
-            <p className="mt-4 text-gray-600">Loading analytics...</p>
+          <div className="border border-line rounded-2xl py-20 text-center">
+            <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+            <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Polling the network…</p>
           </div>
         ) : (
           <>
             {/* Metrics Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-              <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl border-2 border-blue-300 shadow-md hover:shadow-lg transition-shadow">
-                <h3 className="text-3xl font-bold text-blue-800 mb-2">{formatNumber(analytics.totalUsers)}</h3>
-                <p className="text-gray-700 font-semibold">Total Users</p>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden mb-10">
+              <div className="relative bg-base p-6 lg:p-7">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S01 · players</div>
+                <div className="mt-4 font-display tnum text-4xl lg:text-5xl leading-none text-floodlight">{formatNumber(analytics.totalUsers)}</div>
+                <div className="mt-3 text-floodlight/75 text-sm">Total players</div>
               </div>
-              <div className="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl border-2 border-green-300 shadow-md hover:shadow-lg transition-shadow">
-                <h3 className="text-3xl font-bold text-green-800 mb-2">{formatNumber(analytics.totalCoaches)}</h3>
-                <p className="text-gray-700 font-semibold">Total Coaches</p>
+              <div className="relative bg-base p-6 lg:p-7">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S02 · coaches</div>
+                <div className="mt-4 font-display tnum text-4xl lg:text-5xl leading-none text-floodlight">{formatNumber(analytics.totalCoaches)}</div>
+                <div className="mt-3 text-floodlight/75 text-sm">Total coaches</div>
               </div>
-              <div className="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-xl border-2 border-orange-300 shadow-md hover:shadow-lg transition-shadow">
-                <h3 className="text-3xl font-bold text-orange-800 mb-2">{formatNumber(analytics.totalStores)}</h3>
-                <p className="text-gray-700 font-semibold">Total Stores</p>
+              <div className="relative bg-base p-6 lg:p-7">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S03 · stores</div>
+                <div className="mt-4 font-display tnum text-4xl lg:text-5xl leading-none text-floodlight">{formatNumber(analytics.totalStores)}</div>
+                <div className="mt-3 text-floodlight/75 text-sm">Total stores</div>
               </div>
-              <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl border-2 border-purple-300 shadow-md hover:shadow-lg transition-shadow">
-                <h3 className="text-3xl font-bold text-purple-800 mb-2">{formatNumber(analytics.totalDelivery)}</h3>
-                <p className="text-gray-700 font-semibold">Delivery Partners</p>
+              <div className="relative bg-base p-6 lg:p-7">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S04 · delivery</div>
+                <div className="mt-4 font-display tnum text-4xl lg:text-5xl leading-none text-floodlight">{formatNumber(analytics.totalDelivery)}</div>
+                <div className="mt-3 text-floodlight/75 text-sm">Delivery partners</div>
               </div>
             </div>
 
             {/* User Distribution */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-              <div className="bg-white p-6 rounded-xl border-2 border-gray-200 shadow-md">
-                <h3 className="text-xl font-bold mb-4 text-gray-900">User Distribution</h3>
-                <div className="space-y-4">
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-gray-700 font-semibold">Players</span>
-                      <span className="font-bold text-gray-900">{analytics.userDistribution.players}%</span>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+              <div className="card p-6 lg:p-7">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ distribution</div>
+                <h3 className="mt-1 font-display text-floodlight text-2xl mb-5">Role mix</h3>
+                <div className="space-y-5">
+                  {[
+                    { label: 'Players', value: analytics.userDistribution.players, tone: 'lime' },
+                    { label: 'Coaches', value: analytics.userDistribution.coaches, tone: 'lime' },
+                    { label: 'Stores', value: analytics.userDistribution.stores, tone: 'saffron' },
+                    { label: 'Delivery', value: analytics.userDistribution.delivery, tone: 'saffron' },
+                  ].map((row) => (
+                    <div key={row.label}>
+                      <div className="flex items-baseline justify-between mb-2">
+                        <span className="text-sm text-floodlight">{row.label}</span>
+                        <span className="font-display tnum text-lg text-floodlight">{row.value}<span className="text-muted text-sm">%</span></span>
+                      </div>
+                      <div className="h-1.5 bg-line rounded-full overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all duration-500"
+                          style={{
+                            width: `${row.value}%`,
+                            background: row.tone === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)',
+                          }}
+                        />
+                      </div>
                     </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2.5">
-                      <div
-                        className="bg-blue-600 h-2.5 rounded-full transition-all duration-300"
-                        style={{ width: `${analytics.userDistribution.players}%` }}
-                      ></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-gray-700 font-semibold">Coaches</span>
-                      <span className="font-bold text-gray-900">{analytics.userDistribution.coaches}%</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2.5">
-                      <div
-                        className="bg-green-600 h-2.5 rounded-full transition-all duration-300"
-                        style={{ width: `${analytics.userDistribution.coaches}%` }}
-                      ></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-gray-700 font-semibold">Stores</span>
-                      <span className="font-bold text-gray-900">{analytics.userDistribution.stores}%</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2.5">
-                      <div
-                        className="bg-orange-600 h-2.5 rounded-full transition-all duration-300"
-                        style={{ width: `${analytics.userDistribution.stores}%` }}
-                      ></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-gray-700 font-semibold">Delivery</span>
-                      <span className="font-bold text-gray-900">{analytics.userDistribution.delivery}%</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2.5">
-                      <div
-                        className="bg-purple-600 h-2.5 rounded-full transition-all duration-300"
-                        style={{ width: `${analytics.userDistribution.delivery}%` }}
-                      ></div>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
 
-              <div className="bg-white p-6 rounded-xl border-2 border-gray-200 shadow-md">
-                <h3 className="text-xl font-bold mb-4 text-gray-900">Role Statistics</h3>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center py-2 border-b border-gray-200">
-                    <span className="text-gray-700 font-semibold">Total Users</span>
-                    <span className="font-bold text-lg text-gray-900">{analytics.totalUsers + analytics.totalCoaches + analytics.totalStores + analytics.totalDelivery}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-gray-200">
-                    <span className="text-gray-700 font-semibold">Active Coaches</span>
-                    <span className="font-bold text-gray-900">{analytics.totalCoaches}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-gray-200">
-                    <span className="text-gray-700 font-semibold">Active Stores</span>
-                    <span className="font-bold text-gray-900">{analytics.totalStores}</span>
-                  </div>
-                  <div className="flex justify-between items-center py-2">
-                    <span className="text-gray-700 font-semibold">Delivery Partners</span>
-                    <span className="font-bold text-gray-900">{analytics.totalDelivery}</span>
-                  </div>
+              <div className="card p-6 lg:p-7">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ roster</div>
+                <h3 className="mt-1 font-display text-floodlight text-2xl mb-5">Role headcount</h3>
+                <div className="space-y-1">
+                  {[
+                    { label: 'Total users', value: grandTotal, accent: true },
+                    { label: 'Active coaches', value: analytics.totalCoaches },
+                    { label: 'Active stores', value: analytics.totalStores },
+                    { label: 'Delivery partners', value: analytics.totalDelivery },
+                  ].map((row) => (
+                    <div key={row.label} className="flex justify-between items-center py-3 border-b border-line last:border-0">
+                      <span className="text-floodlight text-sm">{row.label}</span>
+                      <span className={`font-display tnum text-xl ${row.accent ? 'text-lime' : 'text-floodlight'}`}>{row.value}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              <div className="bg-white p-6 rounded-xl border-2 border-gray-200 shadow-md">
-                <h3 className="text-xl font-bold mb-4 text-gray-900">Quick Actions</h3>
+              <div className="card p-6 lg:p-7">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ actions</div>
+                <h3 className="mt-1 font-display text-floodlight text-2xl mb-5">Operator tools</h3>
                 <div className="space-y-3">
-                  <button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-lg transition duration-300 shadow-md hover:shadow-lg">
-                    Export Report
-                  </button>
-                  <button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2.5 px-4 rounded-lg transition duration-300 shadow-md hover:shadow-lg">
-                    Generate Analytics
-                  </button>
-                  <button className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2.5 px-4 rounded-lg transition duration-300 shadow-md hover:shadow-lg">
-                    View Details
-                  </button>
+                  <button className="btn-ghost w-full justify-center text-xs">Export report</button>
+                  <button className="btn-ghost w-full justify-center text-xs">Generate analytics</button>
+                  <button className="btn-lime w-full justify-center text-xs">View details</button>
                 </div>
               </div>
             </div>
