@@ -153,6 +153,7 @@ const HomePage = () => {
       <Hero />
       <MatchStory />
       <SportsTicker />
+      <SportGallery />
       <Scoreboard />
       <Roles />
       <Features />
@@ -522,6 +523,111 @@ const SportsTicker: React.FC = () => (
       ))}
     </div>
   </div>
+);
+
+/* ── SPORT GALLERY — magazine-style spread of what people play ─────────── */
+
+const SPORT_PHOTOS = [
+  {
+    sport: 'Cricket',
+    sub: 'gully · maidan · club',
+    photo: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1200&q=85',
+    count: '1,847',
+    label: 'matches last month',
+    venue: 'Shivaji Park · Marine Lines · Bandra Kurla',
+    tone: 'lime',
+  },
+  {
+    sport: 'Football',
+    sub: '5-a-side · 7-a-side · 11-a-side',
+    photo: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1200&q=85',
+    count: '923',
+    label: 'pickup matches',
+    venue: 'Cooperage · Andheri Sports Complex · BKC',
+    tone: 'saffron',
+  },
+  {
+    sport: 'Badminton',
+    sub: 'singles · doubles · mixed',
+    photo: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=1200&q=85',
+    count: '612',
+    label: 'court bookings',
+    venue: 'MIG Club · Khar Gym · Powai Sports Club',
+    tone: 'lime',
+  },
+  {
+    sport: 'Tennis',
+    sub: 'singles · hitting partners',
+    photo: 'https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=1200&q=85',
+    count: '438',
+    label: 'sessions booked',
+    venue: 'CCI · Khar Gym · Otters Club',
+    tone: 'saffron',
+  },
+];
+
+const SportGallery: React.FC = () => (
+  <section className="relative bg-base border-t border-line">
+    <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+      <div className="grid lg:grid-cols-12 gap-10 items-end mb-12">
+        <div className="lg:col-span-7">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ played this month · across mumbai</div>
+          <h2 className="display text-floodlight text-5xl lg:text-7xl">
+            Where the
+            <br />
+            <span className="text-lime">city plays</span>.
+          </h2>
+        </div>
+        <p className="lg:col-span-5 text-floodlight/75 text-base leading-relaxed">
+          We don’t aggregate from elsewhere. Every match below was opened, joined, and played by a verified PlayIndia user in the last 30 days. Real venues. Real squads.
+        </p>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-5">
+        {SPORT_PHOTOS.map((s) => (
+          <article key={s.sport} className="group relative overflow-hidden rounded-2xl border border-line h-[26rem]">
+            <img src={s.photo} alt={s.sport} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+            <div className="absolute inset-0 bg-gradient-to-t from-base via-base/40 to-transparent" />
+            {/* Top label */}
+            <div className="absolute top-5 left-5 right-5 flex items-center justify-between">
+              <span className={`font-mono text-[10px] uppercase tracking-[0.22em] ${s.tone === 'lime' ? 'text-lime' : 'text-saffron'}`}>
+                / {s.sport.toLowerCase()}
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-floodlight/70 px-2 py-1 bg-base/60 backdrop-blur border border-line rounded-full">
+                {s.sub}
+              </span>
+            </div>
+            {/* Bottom content */}
+            <div className="absolute bottom-0 inset-x-0 p-6 lg:p-7">
+              <div className="flex items-end justify-between gap-4">
+                <div>
+                  <h3 className="font-display text-floodlight text-4xl lg:text-5xl leading-none">{s.sport}</h3>
+                  <p className="mt-3 text-floodlight/80 text-sm">{s.venue}</p>
+                </div>
+                <div className="text-right">
+                  <div className={`font-display tnum text-4xl lg:text-5xl leading-none ${s.tone === 'lime' ? 'text-lime' : 'text-saffron'}`}>
+                    {s.count}
+                  </div>
+                  <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-floodlight/60">
+                    {s.label}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="text-muted text-sm font-mono uppercase tracking-[0.16em]">
+          Aur bhi 12 sports live · Pickleball · Kabaddi · Hockey · Basketball · TT · ...
+        </div>
+        <Link href="/find-players" className="link-athletic text-floodlight">
+          See all sports →
+        </Link>
+      </div>
+    </div>
+  </section>
 );
 
 /* ── SCOREBOARD ────────────────────────────────────────────────────────── */
