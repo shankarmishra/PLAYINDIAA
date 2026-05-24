@@ -20,8 +20,6 @@ const ProfileScreen = () => {
   const { fitnessData, loading: fitnessLoading } = useFitness();
   const [activeTab, setActiveTab] = useState('Profile');
   const [loading, setLoading] = useState(true);
-  const [editingAge, setEditingAge] = useState(false);
-  const [tempAge, setTempAge] = useState<string>(((user?.preferences as any)?.age?.toString()) || '');
 
   useEffect(() => {
     const loadProfile = async () => {
@@ -38,50 +36,19 @@ const ProfileScreen = () => {
     loadProfile();
   }, []);
 
-  // Update user age
-  const updateAge = async () => {
-    try {
-      const ageValue = parseInt(tempAge);
-      if (isNaN(ageValue) || ageValue < 13 || ageValue > 100) {
-        Alert.alert('Invalid Age', 'Please enter a valid age between 13 and 100');
-        return;
-      }
-
-      const profileData = {
-        preferences: {
-          ...(user?.preferences || {}),
-          age: ageValue
-        }
-      };
-
-      const response = await ApiService.users.updateProfile(profileData);
-
-      if (response.data.success) {
-        Alert.alert('Success', 'Age updated successfully');
-        setEditingAge(false);
-        await refreshUser();
-      } else {
-        Alert.alert('Error', response.data.message || 'Failed to update age');
-      }
-    } catch (error: any) {
-      console.error('Update age error:', error);
-      Alert.alert('Error', error.message || 'Failed to update age');
-    }
-  };
-
   // Get user data with fallbacks
   const userName = user?.name || 'Player';
   const userEmail = user?.email || 'No email';
   const userPhone = user?.mobile || 'No phone';
-  const userCity = user?.location?.city || user?.preferences?.city || 'Not set';
+  const userCity = user?.location?.city || user?.profile?.city || user?.preferences?.city || 'Not set';
   const userSports = user?.preferences?.favoriteGames || [];
   const userJoinDate = (user as any)?.createdAt
     ? new Date((user as any).createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })
     : 'Recently';
   const userRating = (user as any)?.trustScore ? ((user as any).trustScore / 20).toFixed(1) : '4.5';
 
-  const rawAge = (user?.preferences as any)?.age;
-  const userAge = (rawAge !== undefined && rawAge !== null && rawAge !== '')
+  const rawAge = user?.preferences?.age ?? user?.profile?.age;
+  const userAge = (rawAge !== undefined && rawAge !== null)
     ? `${rawAge} years`
     : (user?.preferences?.ageGroup || 'Not set');
 
@@ -174,7 +141,7 @@ const ProfileScreen = () => {
         </TouchableOpacity>
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 120 }}>
         {/* Profile Header */}
         <View style={styles.profileHeader}>
           <View style={styles.profileImageContainer}>
@@ -268,36 +235,8 @@ const ProfileScreen = () => {
               age={userAge}
               isEmailVerified={user?.verification?.email?.verified}
               isPhoneVerified={user?.verification?.mobile?.verified}
-              onEditAge={() => {
-                setEditingAge(true);
-                setTempAge(((user?.preferences as any)?.age?.toString()) || '');
-              }}
             />
 
-            {/* Age Editor */}
-            {editingAge && (
-              <View style={[styles.section, { borderLeftWidth: 4, borderLeftColor: theme.colors.accent.neonGreen }]}>
-                <Text style={styles.sectionTitle}>Update Age</Text>
-                <View style={styles.editAgeRow}>
-                  <TextInput
-                    style={styles.ageInput}
-                    value={tempAge}
-                    onChangeText={setTempAge}
-                    keyboardType="numeric"
-                    placeholder="Enter age"
-                    autoFocus
-                  />
-                  <View style={styles.editAgeButtons}>
-                    <TouchableOpacity onPress={() => setEditingAge(false)} style={styles.cancelBtn}>
-                      <Ionicons name="close" size={24} color={theme.colors.text.secondary} />
-                    </TouchableOpacity>
-                    <TouchableOpacity onPress={updateAge} style={styles.saveBtn}>
-                      <Ionicons name="checkmark" size={24} color={theme.colors.accent.neonGreen} />
-                    </TouchableOpacity>
-                  </View>
-                </View>
-              </View>
-            )}
 
             {/* Account & Settings */}
             <View style={styles.section}>

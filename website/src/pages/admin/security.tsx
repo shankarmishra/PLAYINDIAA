@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import AdminNav from '../../components/AdminNav';
+import { BACKEND_API_URL } from '../../config/constants';
 
 const SecurityPage = () => {
   const router = useRouter();
@@ -10,6 +11,7 @@ const SecurityPage = () => {
   const [loginNotifications, setLoginNotifications] = useState(true);
   const [securityEmail, setSecurityEmail] = useState('admin@playindia.com');
   const [activityLogs, setActivityLogs] = useState<any[]>([]);
+  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     const adminToken = typeof window !== 'undefined' ? localStorage.getItem('adminToken') : null;
@@ -28,16 +30,62 @@ const SecurityPage = () => {
       console.error('Error parsing admin data:', e);
     }
 
-    // TODO: Fetch activity logs from API
-    setActivityLogs([
-      { user: 'admin@playindia.com', action: 'Login', time: new Date().toLocaleString(), ip: '127.0.0.1' },
-    ]);
+    // Fetch saved security config
+    fetch(`${BACKEND_API_URL}/api/admin/config/security`, {
+      headers: { Authorization: `Bearer ${adminToken}` },
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.success && res.data?.value) {
+          if (typeof res.data.value.twoFactorEnabled === 'boolean') setTwoFactorEnabled(res.data.value.twoFactorEnabled);
+          if (typeof res.data.value.loginNotifications === 'boolean') setLoginNotifications(res.data.value.loginNotifications);
+          if (res.data.value.securityEmail) setSecurityEmail(res.data.value.securityEmail);
+        }
+      })
+      .catch(() => { /* keep defaults */ });
+
+    // Fetch activity log
+    fetch(`${BACKEND_API_URL}/api/admin/security/logs`, {
+      headers: { Authorization: `Bearer ${adminToken}` },
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.success && Array.isArray(res.data)) {
+          setActivityLogs(
+            res.data.slice(0, 10).map((l: any) => ({
+              user: l.actor,
+              action: l.action,
+              time: new Date(l.at).toLocaleString('en-IN'),
+              ip: l.status || '—',
+            }))
+          );
+        }
+      })
+      .catch(() => {
+        // Fallback: at least show the current session
+        setActivityLogs([{ user: 'admin@playindia.com', action: 'Login', time: new Date().toLocaleString(), ip: '127.0.0.1' }]);
+      });
   }, [router]);
 
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Implement API call to save security settings
-    alert('Security settings saved successfully!');
+    setSaved(false);
+    try {
+      const adminToken = typeof window !== 'undefined' ? localStorage.getItem('adminToken') : null;
+      const res = await fetch(`${BACKEND_API_URL}/api/admin/config/security`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ value: { twoFactorEnabled, loginNotifications, securityEmail } }),
+      });
+      if (!res.ok) throw new Error('Save failed');
+      setSaved(true);
+      setTimeout(() => setSaved(false), 3000);
+    } catch (err: any) {
+      alert(`Could not save: ${err.message}`);
+    }
   };
 
   const Toggle = ({ on, onChange }: { on: boolean; onChange: () => void }) => (

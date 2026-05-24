@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import AdminNav from '../../components/AdminNav';
+import { BACKEND_API_URL } from '../../config/constants';
 
 const AdminCommissions = () => {
   const router = useRouter();
@@ -13,6 +14,8 @@ const AdminCommissions = () => {
     tournament: 20,
   });
   const [loading, setLoading] = useState(false);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const adminToken = typeof window !== 'undefined' ? localStorage.getItem('adminToken') : null;
@@ -28,17 +31,44 @@ const AdminCommissions = () => {
     } catch (e) {
       console.error('Error parsing admin data:', e);
     }
+
+    // Load existing rates from backend
+    fetch(`${BACKEND_API_URL}/api/admin/config/commissions`, {
+      headers: { Authorization: `Bearer ${adminToken}` },
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.success && res.data?.value) {
+          setCommissionRates({ ...commissionRates, ...res.data.value });
+          if (res.data.updatedAt) setSavedAt(res.data.updatedAt);
+        }
+      })
+      .catch(() => { /* keep defaults */ });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router]);
 
   const handleUpdateRates = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    
-    // TODO: Implement API call to save commission rates
-    setTimeout(() => {
-      alert('Commission rates updated successfully!');
+    setError(null);
+    try {
+      const adminToken = typeof window !== 'undefined' ? localStorage.getItem('adminToken') : null;
+      const res = await fetch(`${BACKEND_API_URL}/api/admin/config/commissions`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ value: commissionRates }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || 'Save failed');
+      setSavedAt(data.data?.updatedAt || new Date().toISOString());
+    } catch (err: any) {
+      setError(err.message || 'Could not reach the server');
+    } finally {
       setLoading(false);
-    }, 1000);
+    }
   };
 
   return (
@@ -101,14 +131,23 @@ const AdminCommissions = () => {
                   </div>
                 ))}
               </div>
-              <div className="pt-4">
+              <div className="pt-4 flex items-center justify-between flex-wrap gap-3">
                 <button
                   type="submit"
                   disabled={loading}
                   className="btn-lime !py-2.5 !px-6 text-xs disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {loading ? 'Updating…' : 'Update rates'}
+                  {loading ? 'Saving…' : 'Save rates'}
                 </button>
+                <div className="text-[11px] font-mono uppercase tracking-[0.18em]">
+                  {error ? (
+                    <span className="text-saffron">⚠ {error}</span>
+                  ) : savedAt ? (
+                    <span className="text-lime">✓ Saved · {new Date(savedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span>
+                  ) : (
+                    <span className="text-muted">Live config · /api/admin/config/commissions</span>
+                  )}
+                </div>
               </div>
             </form>
           </div>

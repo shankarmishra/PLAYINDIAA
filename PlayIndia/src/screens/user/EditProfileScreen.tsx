@@ -29,9 +29,9 @@ const EditProfileScreen = () => {
         name: user?.name || '',
         email: user?.email || '',
         mobile: user?.mobile || '',
-        city: user?.preferences?.city || '',
-        age: user?.preferences?.age?.toString() || '',
-        bio: (user as any)?.profile?.bio || '',
+        city: user?.preferences?.city || user?.profile?.city || '',
+        age: user?.preferences?.age?.toString() || user?.profile?.age?.toString() || '',
+        bio: user?.profile?.bio || '',
     });
 
     const handleUpdate = async () => {
@@ -44,14 +44,17 @@ const EditProfileScreen = () => {
             setLoading(true);
             const updateData = {
                 name: formData.name,
+                city: formData.city, // top-level so backend syncs to both preferences and profile
+                age: formData.age ? parseInt(formData.age) : undefined,
                 preferences: {
                     ...user?.preferences,
                     city: formData.city,
                     age: formData.age ? parseInt(formData.age) : undefined,
                 },
-                age: formData.age ? parseInt(formData.age) : undefined,
                 profile: {
                     ...user?.profile,
+                    city: formData.city,
+                    age: formData.age ? parseInt(formData.age) : undefined,
                     bio: formData.bio
                 }
             };

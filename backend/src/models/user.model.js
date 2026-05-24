@@ -145,6 +145,7 @@ const userSchema = new mongoose.Schema({
   profile: {
     gender: String,
     dateOfBirth: String, // Can be date or string depending on format
+    age: Number,
     city: String,
     bio: String,
     experience: String, // Years of experience

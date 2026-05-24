@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import AdminNav from '../../components/AdminNav';
+import { BACKEND_API_URL } from '../../config/constants';
 
 const AdminSettings = () => {
   const router = useRouter();
@@ -19,6 +20,8 @@ const AdminSettings = () => {
     tournamentFeature: true,
   });
   const [loading, setLoading] = useState(false);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const adminToken = typeof window !== 'undefined' ? localStorage.getItem('adminToken') : null;
@@ -34,17 +37,42 @@ const AdminSettings = () => {
     } catch (e) {
       console.error('Error parsing admin data:', e);
     }
+
+    fetch(`${BACKEND_API_URL}/api/admin/config/settings`, {
+      headers: { Authorization: `Bearer ${adminToken}` },
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.success && res.data?.value) {
+          setSettings((prev) => ({ ...prev, ...res.data.value }));
+          if (res.data.updatedAt) setSavedAt(res.data.updatedAt);
+        }
+      })
+      .catch(() => { /* keep defaults */ });
   }, [router]);
 
   const handleSaveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    
-    // TODO: Implement API call to save settings
-    setTimeout(() => {
-      alert('Settings saved successfully!');
+    setError(null);
+    try {
+      const adminToken = typeof window !== 'undefined' ? localStorage.getItem('adminToken') : null;
+      const res = await fetch(`${BACKEND_API_URL}/api/admin/config/settings`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${adminToken}`,
+        },
+        body: JSON.stringify({ value: settings }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || 'Save failed');
+      setSavedAt(data.data?.updatedAt || new Date().toISOString());
+    } catch (err: any) {
+      setError(err.message || 'Could not reach the server');
+    } finally {
       setLoading(false);
-    }, 1000);
+    }
   };
 
   const inputCls = "w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30";

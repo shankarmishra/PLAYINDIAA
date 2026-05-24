@@ -15,6 +15,7 @@ const notificationController = require('../controllers/notification.controller')
 const supportController = require('../controllers/support.controller');
 const achievementController = require('../controllers/achievement.controller');
 const playpointController = require('../controllers/playpoint.controller');
+const inviteController = require('../controllers/invite.controller');
 
 const router = express.Router();
 
@@ -312,5 +313,21 @@ router.route('/playpoints/bookings')
 
 router.route('/playpoints/:id/bookings')
   .get(protect, playpointController.getPlayPointBookings);
+
+// Invite routes
+router.route('/invites')
+  .post(protect, inviteController.sendInvite)
+  .get(protect, inviteController.getInvites);
+
+router.route('/invites/:id/accept')
+  .post(protect, inviteController.acceptInvite);
+
+router.route('/invites/:id/decline')
+  .post(protect, inviteController.declineInvite);
+
+// Chat room message routes
+router.route('/chats/:roomId/messages')
+  .get(protect, inviteController.getMessages)
+  .post(protect, inviteController.sendMessage);
 
 module.exports = router;

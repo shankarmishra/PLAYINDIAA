@@ -1368,13 +1368,17 @@ const RegisterScreen: React.FC<Props> = React.memo(({ navigation }) => {
             {/* Navigation Buttons */}
             <View style={styles.stepButtons}>
               <TouchableOpacity
-                style={[styles.stepButton, styles.secondaryButton]}
+                style={[
+                  styles.stepButton,
+                  styles.secondaryButton,
+                  styles.finalPreviousButton,
+                ]}
                 onPress={handlePrevious}
                 disabled={isLoading}
               >
                 <Icon name="chevron-back" size={20} color="#000" />
-                <Text style={[styles.buttonText, { color: '#000' }]}>
-                  Previous
+                <Text style={[styles.buttonText, { color: '#000', fontSize: 13 }]}>
+                  Back
                 </Text>
               </TouchableOpacity>
 
@@ -1382,6 +1386,7 @@ const RegisterScreen: React.FC<Props> = React.memo(({ navigation }) => {
                 style={[
                   styles.stepButton,
                   styles.primaryButton,
+                  styles.finalRegisterButton,
                   isLoading && styles.buttonDisabled,
                 ]}
                 onPress={handleRegister}
@@ -1713,7 +1718,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
     borderRadius: 12,
     paddingHorizontal: 14,
-    height: 48,
+    minHeight: 52,
     borderWidth: 1,
     borderColor: '#E0E0E0',
   },
@@ -1741,10 +1746,10 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   textArea: {
-    height: 100,
+    minHeight: 120,
     textAlignVertical: 'top',
-    paddingTop: 12,
-    paddingHorizontal: 12,
+    paddingTop: 14,
+    paddingBottom: 14,
   },
   eyeIcon: {
     padding: 6,
@@ -1900,12 +1905,18 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.25,
     shadowRadius: 8,
-    elevation: 5,
+    elevation: 6,
   },
   secondaryButton: {
-    backgroundColor: '#F0F0F0',
+    backgroundColor: '#F5F5F5',
     borderWidth: 1,
     borderColor: '#E0E0E0',
+  },
+  finalRegisterButton: {
+    flex: 1.8,
+  },
+  finalPreviousButton: {
+    flex: 0.7,
   },
   buttonGradient: {
     flexDirection: 'row',

@@ -39,6 +39,7 @@ interface User {
   profile?: {
     gender?: string;
     dateOfBirth?: string;
+    age?: number;
     city?: string;
     bio?: string;
     experience?: string;
@@ -203,13 +204,9 @@ const useAuth = () => {
 
       const registerData: any = { name, email, password, mobile, role };
 
-      // Add all additional data fields
+      // Add additionalData as a nested object if provided
       if (additionalData) {
-        Object.keys(additionalData).forEach(key => {
-          if (additionalData[key] !== undefined && additionalData[key] !== '') {
-            registerData[key] = additionalData[key];
-          }
-        });
+        registerData.additionalData = additionalData;
       }
 
       console.log('Sending registration data:', registerData);
@@ -263,14 +260,16 @@ const useAuth = () => {
 
   const refreshUser = async () => {
     try {
-      if (!token) return;
+      // Read token directly from AsyncStorage - don't rely on state which may not be set yet
+      const storedToken = await AsyncStorage.getItem('userToken');
+      if (!storedToken) return;
 
       const response = await ApiService.auth.me();
 
       if (response.data.success) {
-        const user = response.data.user;
-        await AsyncStorage.setItem('user', JSON.stringify(user));
-        setUser(user);
+        const freshUser = response.data.user;
+        await AsyncStorage.setItem('user', JSON.stringify(freshUser));
+        setUser(freshUser);
       }
     } catch (error) {
       console.error('Failed to refresh user:', error);

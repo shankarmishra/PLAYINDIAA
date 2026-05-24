@@ -370,7 +370,8 @@ exports.getUserProfile = exports.getUserProfile;
 
 exports.updateUserProfile = async (req, res, next) => {
   try {
-    const allowedUpdates = ['name', 'email', 'mobile', 'location', 'preferences', 'profile'];
+    // Allow both explicit nested fields and top-level helpers that we handle below
+    const allowedUpdates = ['name', 'email', 'mobile', 'location', 'preferences', 'profile', 'city', 'age'];
     const updates = Object.keys(req.body);
     const isValidOperation = updates.every(update => allowedUpdates.includes(update));
 
@@ -407,6 +408,24 @@ exports.updateUserProfile = async (req, res, next) => {
     // Ensure age is synced if provided at top level or in preferences
     if (req.body.age) {
       updateData['preferences.age'] = req.body.age;
+      // Also update in profile for consistency
+      updateData['profile.age'] = req.body.age;
+    }
+
+    // Ensure city is synced to all locations if provided at top level
+    if (req.body.city) {
+      updateData['preferences.city'] = req.body.city;
+      updateData['profile.city'] = req.body.city;
+      delete updateData.city; // Remove top-level so $set works correctly
+    }
+
+    // Also sync city from preferences to profile, and vice versa
+    if (req.body.preferences?.city) {
+      updateData['profile.city'] = req.body.preferences.city;
+    }
+
+    if (req.body.profile?.city) {
+      updateData['preferences.city'] = req.body.profile.city;
     }
 
     const user = await User.findOneAndUpdate(

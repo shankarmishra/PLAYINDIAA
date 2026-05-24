@@ -2,14 +2,16 @@ import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import AdminNav from '../../components/AdminNav';
+import { BACKEND_API_URL } from '../../config/constants';
 
 const AdminReports = () => {
   const router = useRouter();
   const [adminInfo, setAdminInfo] = useState<any>(null);
-  const [reportType, setReportType] = useState<string>('users');
+  const [reportType, setReportType] = useState<string>('overview');
   const [dateRange, setDateRange] = useState({ start: '', end: '' });
   const [loading, setLoading] = useState(false);
   const [reportData, setReportData] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const adminToken = typeof window !== 'undefined' ? localStorage.getItem('adminToken') : null;
@@ -29,22 +31,61 @@ const AdminReports = () => {
 
   const generateReport = async () => {
     setLoading(true);
-    // TODO: Implement API call to generate report
-    setTimeout(() => {
+    setError(null);
+    try {
+      const adminToken = typeof window !== 'undefined' ? localStorage.getItem('adminToken') : null;
+      const params = new URLSearchParams({ type: reportType });
+      if (dateRange.start) params.set('from', dateRange.start);
+      if (dateRange.end)   params.set('to',   dateRange.end);
+      const res = await fetch(`${BACKEND_API_URL}/api/admin/reports/generate?${params.toString()}`, {
+        headers: { Authorization: `Bearer ${adminToken}` },
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || 'Report failed');
       setReportData({
         type: reportType,
         dateRange,
-        generatedAt: new Date().toISOString(),
-        data: 'Report data will be generated here...'
+        generatedAt: data.data?.generatedAt || new Date().toISOString(),
+        data: data.data,
       });
+    } catch (err: any) {
+      setError(err.message || 'Could not reach the server');
+    } finally {
       setLoading(false);
-      alert('Report generated successfully!');
-    }, 2000);
+    }
   };
 
   const exportReport = (format: 'csv' | 'pdf' | 'excel') => {
-    // TODO: Implement export functionality
-    alert(`Exporting report as ${format.toUpperCase()}...`);
+    if (!reportData?.data) {
+      alert('Generate a report first.');
+      return;
+    }
+    // Client-side CSV export from the JSON we already have
+    if (format === 'csv') {
+      const flat = flatten(reportData.data);
+      const csv = [Object.keys(flat).join(','), Object.values(flat).join(',')].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `playindia-${reportType}-${Date.now()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      return;
+    }
+    alert(`${format.toUpperCase()} export coming soon — try CSV for now.`);
+  };
+
+  // Flatten nested data for CSV
+  const flatten = (obj: any, prefix = ''): Record<string, any> => {
+    const out: Record<string, any> = {};
+    for (const k in obj) {
+      const v = obj[k];
+      const key = prefix ? `${prefix}.${k}` : k;
+      if (v !== null && typeof v === 'object' && !Array.isArray(v)) Object.assign(out, flatten(v, key));
+      else out[key] = Array.isArray(v) ? v.length : v;
+    }
+    return out;
   };
 
   const inputCls = "w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30";

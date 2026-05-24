@@ -1,0 +1,84 @@
+name: Security Scan
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x]
+        
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+        cache-dependency-path: |
+          backend/package-lock.json
+          PlayIndia/package-lock.json
+          website/package-lock.json
+    
+    # Backend Security Scans
+    - name: Backend Security - Install dependencies
+      run: |
+        cd backend
+        npm ci --legacy-peer-deps
+    
+    - name: Backend Security - Dependency audit
+      run: |
+        cd backend
+        npm audit --audit-level moderate
+    
+    - name: Backend Security - Code scan
+      run: |
+        cd backend
+        npx eslint .
+    
+    # Mobile App Security Scans
+    - name: Mobile Security - Install dependencies
+      run: |
+        cd PlayIndia
+        npm ci
+    
+    - name: Mobile Security - Dependency audit
+      run: |
+        cd PlayIndia
+        npm audit --audit-level moderate
+    
+    - name: Mobile Security - Code scan
+      run: |
+        cd PlayIndia
+        npx eslint .
+    
+    # Web App Security Scans
+    - name: Web Security - Install dependencies
+      run: |
+        cd website
+        npm ci
+    
+    - name: Web Security - Dependency audit
+      run: |
+        cd website
+        npm audit --audit-level moderate
+    
+    - name: Web Security - Code scan
+      run: |
+        cd website
+        npm run lint
+    
+    # Final consolidated security check
+    - name: Consolidated Security Check
+      run: |
+        echo "Running consolidated security checks..."
+        cd backend && npm run security || echo "Backend security check completed"
+        cd ../PlayIndia && npm run security || echo "Mobile security check completed" 
+        cd ../website && npm run security || echo "Web security check completed"

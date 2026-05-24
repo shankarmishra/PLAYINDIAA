@@ -1,0 +1,101 @@
+name: Claude Security Analysis
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  claude-security-analysis:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x]
+        
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+        cache-dependency-path: |
+          backend/package-lock.json
+          PlayIndia/package-lock.json
+          website/package-lock.json
+    
+    # Backend Security Analysis
+    - name: Backend - Install dependencies
+      run: |
+        cd backend
+        npm ci --legacy-peer-deps
+    
+    - name: Backend - Dependency security audit
+      run: |
+        cd backend
+        npm audit --audit-level moderate
+        npm audit --json > backend-audit-report.json || echo "Audit completed with issues"
+    
+    - name: Backend - Code security scan
+      run: |
+        cd backend
+        npx eslint . --format=json --output-file backend-eslint-report.json || echo "ESLint completed with issues"
+    
+    # Mobile App Security Analysis
+    - name: Mobile App - Install dependencies
+      run: |
+        cd PlayIndia
+        npm ci
+    
+    - name: Mobile App - Dependency security audit
+      run: |
+        cd PlayIndia
+        npm audit --audit-level moderate
+        npm audit --json > mobile-audit-report.json || echo "Audit completed with issues"
+    
+    - name: Mobile App - Code security scan
+      run: |
+        cd PlayIndia
+        npx eslint . --format=json --output-file mobile-eslint-report.json || echo "ESLint completed with issues"
+    
+    # Web App Security Analysis
+    - name: Web App - Install dependencies
+      run: |
+        cd website
+        npm ci
+    
+    - name: Web App - Dependency security audit
+      run: |
+        cd website
+        npm audit --audit-level moderate
+        npm audit --json > web-audit-report.json || echo "Audit completed with issues"
+    
+    - name: Web App - Code security scan
+      run: |
+        cd website
+        npm run lint -- --format=json --output-file web-lint-report.json || echo "Linting completed with issues"
+    
+    # Upload security reports
+    - name: Upload security reports
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: security-reports
+        path: |
+          backend/backend-audit-report.json
+          backend/backend-eslint-report.json
+          PlayIndia/mobile-audit-report.json
+          PlayIndia/mobile-eslint-report.json
+          website/web-audit-report.json
+          website/web-lint-report.json
+        retention-days: 30
+    
+    # Final consolidated security check
+    - name: Final Security Status
+      run: |
+        echo "Claude Security Analysis completed for all project components"
+        echo "Backend, Mobile App, and Web App security scans executed"
+        echo "Reports available as artifacts"

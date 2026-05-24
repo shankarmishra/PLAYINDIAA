@@ -11,7 +11,6 @@ interface PersonalInfoProps {
     age: string;
     isEmailVerified?: boolean;
     isPhoneVerified?: boolean;
-    onEditAge?: () => void;
 }
 
 const PersonalInfo: React.FC<PersonalInfoProps> = ({
@@ -22,7 +21,6 @@ const PersonalInfo: React.FC<PersonalInfoProps> = ({
     age,
     isEmailVerified,
     isPhoneVerified,
-    onEditAge,
 }) => {
     return (
         <View style={styles.section}>
@@ -84,14 +82,7 @@ const PersonalInfo: React.FC<PersonalInfoProps> = ({
                 </View>
                 <View style={styles.textContainer}>
                     <Text style={styles.infoLabel}>Age</Text>
-                    <View style={styles.valueWithBadge}>
-                        <Text style={styles.infoValue}>{age}</Text>
-                        {onEditAge && (
-                            <TouchableOpacity onPress={onEditAge} style={styles.badge}>
-                                <Ionicons name="create-outline" size={14} color={theme.colors.text.secondary} />
-                            </TouchableOpacity>
-                        )}
-                    </View>
+                    <Text style={styles.infoValue}>{age}</Text>
                 </View>
             </View>
         </View>
