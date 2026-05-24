@@ -1,325 +1,371 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 
+/* =========================================================================
+   /partner — Partner with PlayIndia.
+   Hero + 4 partnership tracks + contact CTA.
+   ========================================================================= */
+
+const TRACKS = [
+  {
+    code: 'T-01',
+    name: 'Stadium & venue owners',
+    accent: 'lime',
+    pitch: 'Plug your turf, court, club or maidan into the PlayPoints network. We bring weekday occupancy you can’t WhatsApp your way into.',
+    perks: [
+      'PlayPoints booking engine — by-the-hour or by-the-half',
+      'Live capacity dashboard with no-show insurance',
+      'Weekly settlement · 0% setup, 5% per booking',
+      'Listed in 4 city discovery feeds: Mumbai, Pune, Bengaluru, Delhi',
+    ],
+    proof: 'Shivaji Park · MIG Club · Andheri Sports Complex',
+  },
+  {
+    code: 'T-02',
+    name: 'Tournament organisers',
+    accent: 'lime',
+    pitch: 'Knock-outs without spreadsheets. Brackets auto-generate, entry fees clear via wallet, prizes are TDS-handled. From 16-player gully cups to state opens.',
+    perks: [
+      'Bracket engine: knockout, league, double-elim, round-robin',
+      'Live scoring + auto-certificates · QR badges',
+      'Sponsor placements & ad-revenue split',
+      'Prize money disbursed in ≤14 working days',
+    ],
+    proof: 'Mumbai T20 Premier · Pune Junior Open · BLR Pickleball Cup',
+  },
+  {
+    code: 'T-03',
+    name: 'Brands & sponsors',
+    accent: 'saffron',
+    pitch: 'Don’t buy a banner. Buy access to a verified athletic audience that books pitches and buys gear weekly. Tournament-level, city-level, or pan-India.',
+    perks: [
+      'Audience segments by sport, skill, city, gender, age',
+      'Co-branded tournaments & academy programs',
+      'In-app placements with real CTR transparency',
+      'Foot-traffic activations at our partner venues',
+    ],
+    proof: 'Working with regional sportswear, beverage & banking brands',
+  },
+  {
+    code: 'T-04',
+    name: 'Coaching academies',
+    accent: 'saffron',
+    pitch: 'Run your academy on autopilot. Batches, parent updates, monthly fee collection, video review — one operations stack, not five WhatsApp groups.',
+    perks: [
+      'Academy mode · multi-coach, multi-batch, attendance ledger',
+      'Parent portal with weekly progress reports',
+      'Automated fee collection & receipts',
+      'Verified coach badge boosts inbound by ~3×',
+    ],
+    proof: 'Khar Gym Cricket Academy · Marine Lines Tennis Centre',
+  },
+];
+
+const STATS = [
+  { v: '1,420+', l: 'PlayPoints listed', s: 'across 4 cities' },
+  { v: '₹3.6 Cr', l: 'Disbursed to partners', s: 'in the last 90 days' },
+  { v: '46', l: 'Verified academies', s: 'on academy-mode' },
+  { v: '12 days', l: 'Avg onboarding', s: 'KYC to live listing' },
+];
+
 const PartnerPage = () => {
+  const [form, setForm] = useState({ name: '', org: '', email: '', track: '', message: '' });
+  const [sent, setSent] = useState(false);
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSent(true);
+  };
+
   return (
-    <div>
+    <div className="bg-base text-floodlight">
       <Head>
-        <title>Partner with Us - TeamUp India</title>
-        <meta name="description" content="Learn about partnership and franchise opportunities with TeamUp India" />
+        <title>Partner with PlayIndia — venues, tournaments, brands, academies</title>
+        <meta name="description" content="Plug into the PlayIndia network. Stadium owners, tournament organisers, brands, coaching academies — pick your track." />
       </Head>
 
-      {/* Hero Section */}
-      <section className="py-20 px-6 bg-gradient-to-r from-gray-900 to-gray-800 text-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Partner with TeamUp India</h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Join our network of PlayPoints and become part of India's premier sports ecosystem
-          </p>
+      {/* ── Hero ──────────────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=2400&q=85"
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover opacity-25 scale-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-base/85 via-base/95 to-base" />
+        </div>
+        <div className="floodlight absolute inset-0" aria-hidden="true" />
+        <div className="pitch-grid absolute inset-0 opacity-30" aria-hidden="true" />
+
+        <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-16 lg:pb-24">
+          <div className="chip mb-7">
+            <span className="chip-dot" />
+            46 new partners joined this quarter
+          </div>
+          <div className="grid lg:grid-cols-12 gap-10 items-end">
+            <h1 className="lg:col-span-8 display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+              Saath
+              <br />
+              <span className="text-lime">khelte</span>
+              <br />
+              hain.
+            </h1>
+            <p className="lg:col-span-4 text-floodlight/85 text-lg leading-relaxed">
+              Four tracks. One contract. Whether you own a turf, organise a league, run a brand or operate an academy — there’s a clean way to plug in. Pick your lane below.
+            </p>
+          </div>
+
+          {/* Stats strip */}
+          <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden">
+            {STATS.map((s, i) => (
+              <div key={s.l} className="bg-base p-5 lg:p-6">
+                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+                  P{String(i + 1).padStart(2, '0')} · {s.s}
+                </div>
+                <div className="mt-3 font-display tnum text-floodlight text-3xl lg:text-5xl leading-none">{s.v}</div>
+                <div className="mt-2 text-floodlight/75 text-sm">{s.l}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* What are PlayPoints */}
-      <section className="py-16 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">What are PlayPoints?</h2>
-              <p className="text-lg text-gray-700 mb-6">
-                PlayPoints are our physical touchpoints across India that serve as sports hubs for the local community. 
-                These are strategically located centers that provide access to coaches, equipment, and sports facilities.
-              </p>
-              <ul className="space-y-4">
-                <li className="flex items-start">
-                  <div className="flex-shrink-0 bg-red-100 p-1 rounded-full mr-3">
-                    <svg className="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+      {/* ── Tracks ────────────────────────────────────────────────────── */}
+      <section className="relative bg-base border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+          <div className="grid lg:grid-cols-12 gap-10 mb-14 items-end">
+            <div className="lg:col-span-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ four tracks</div>
+              <h2 className="display text-floodlight text-5xl lg:text-7xl leading-[0.92]">
+                Pick where
+                <br />
+                you stand.
+              </h2>
+            </div>
+            <p className="lg:col-span-5 text-floodlight/75 text-base leading-relaxed">
+              Each track is run by a dedicated partner manager based in Mumbai or Bengaluru. They walk you through onboarding, KYC and first listing — usually inside 12 days.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-5">
+            {TRACKS.map((t) => (
+              <article key={t.code} className="card p-7 lg:p-9 relative overflow-hidden group">
+                <div className="flex items-start justify-between gap-5">
+                  <div>
+                    <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+                      {t.code} / track
+                    </div>
+                    <h3 className="mt-2 font-display text-floodlight text-3xl leading-tight">
+                      {t.name}
+                    </h3>
+                  </div>
+                  <span
+                    className="font-display text-7xl leading-none select-none transition-transform group-hover:translate-x-1"
+                    style={{ color: t.accent === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)', opacity: 0.18 }}
+                  >
+                    {t.code.split('-')[1]}
+                  </span>
+                </div>
+
+                <p className="mt-5 text-floodlight/80 text-[15px] leading-relaxed">{t.pitch}</p>
+
+                <ul className="mt-6 space-y-2.5">
+                  {t.perks.map((p) => (
+                    <li key={p} className="flex items-start gap-2.5 text-sm text-floodlight/90">
+                      <span
+                        className="mt-1.5 inline-block w-1.5 h-1.5 rounded-full shrink-0"
+                        style={{ background: t.accent === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)' }}
+                      />
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-7 pt-5 border-t border-line flex items-center justify-between gap-4">
+                  <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted">
+                    proof · {t.proof}
+                  </div>
+                  <a href="#talk" className="inline-flex items-center gap-2 link-athletic text-floodlight">
+                    Talk to us
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Process ───────────────────────────────────────────────────── */}
+      <section className="relative bg-surface border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+          <div className="grid lg:grid-cols-12 gap-10 mb-12 items-end">
+            <div className="lg:col-span-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ from intro to live</div>
+              <h2 className="display text-floodlight text-5xl lg:text-7xl leading-[0.92]">
+                12 days,
+                <br />
+                <span className="text-lime">door-to-door.</span>
+              </h2>
+            </div>
+            <p className="lg:col-span-5 text-floodlight/75 text-base leading-relaxed">
+              We move at the pace you’d expect from a Mumbai monsoon match — fast when it’s on. Most partners go from first call to live listing inside two weeks.
+            </p>
+          </div>
+
+          <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden">
+            {[
+              { d: 'Day 1', t: 'Discovery call', b: '30-min Zoom with a partner manager. Understand your shop, your goals, your numbers.' },
+              { d: 'Day 2-4', t: 'KYC + paperwork', b: 'GSTIN, registration certificates, bank account, MoU. We give you a checklist; you upload at your pace.' },
+              { d: 'Day 5-9', t: 'Onboarding + dashboards', b: 'Inventory upload (or fixture sheet, or brief). Dashboard training. Settlement schedule set.' },
+              { d: 'Day 10-12', t: 'Go live', b: 'Listing flips live in discovery. First bookings within hours typically. We co-monitor the first week.' },
+            ].map((s, i) => (
+              <li key={s.t} className="bg-surface p-6 lg:p-7 hover:bg-surface-2 transition-colors">
+                <div className="font-display tnum text-lime text-3xl leading-none">0{i + 1}</div>
+                <div className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted">{s.d}</div>
+                <h3 className="mt-1 font-display text-floodlight text-xl">{s.t}</h3>
+                <p className="mt-2 text-floodlight/70 text-sm leading-relaxed">{s.b}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ── Talk to us / form ─────────────────────────────────────────── */}
+      <section id="talk" className="relative bg-base border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ talk to us</div>
+            <h2 className="display text-floodlight text-4xl lg:text-6xl leading-[0.92] mb-6">
+              Drop a note.
+              <br />
+              We reply same day.
+            </h2>
+            <p className="text-floodlight/75 text-base leading-relaxed">
+              Tell us who you are and what you want to plug in. A partner manager from your city writes back within one working day in IST.
+            </p>
+
+            <div className="mt-8 space-y-3">
+              {[
+                { c: 'P1', t: 'partners@playindia.com', s: 'Direct line to the partnerships desk' },
+                { c: 'P2', t: '+91 80 4000 1100', s: 'Mon-Sat · 10:00–19:00 IST' },
+                { c: 'P3', t: 'Bengaluru HQ · Indiranagar', s: 'Walk-in by appointment · Mon-Fri' },
+              ].map((c) => (
+                <div key={c.c} className="border border-line rounded-xl p-4 bg-surface/40 hover:border-lime transition-colors">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">{c.c} / channel</div>
+                  <div className="mt-1 font-display text-floodlight text-lg break-all">{c.t}</div>
+                  <div className="mt-1 text-floodlight/70 text-xs">{c.s}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="card p-7 lg:p-10">
+              {sent ? (
+                <div className="text-center py-8">
+                  <div className="w-16 h-16 rounded-full bg-lime/15 border border-lime/40 flex items-center justify-center mx-auto mb-6">
+                    <svg viewBox="0 0 24 24" className="w-8 h-8 text-lime" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path d="m5 12 5 5L20 7" />
                     </svg>
                   </div>
-                  <span className="text-gray-700">Centralized sports facilities in local communities</span>
-                </li>
-                <li className="flex items-start">
-                  <div className="flex-shrink-0 bg-red-100 p-1 rounded-full mr-3">
-                    <svg className="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <span className="text-gray-700">Access to certified coaches and trainers</span>
-                </li>
-                <li className="flex items-start">
-                  <div className="flex-shrink-0 bg-red-100 p-1 rounded-full mr-3">
-                    <svg className="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <span className="text-gray-700">Quality sports equipment and gear</span>
-                </li>
-                <li className="flex items-start">
-                  <div className="flex-shrink-0 bg-red-100 p-1 rounded-full mr-3">
-                    <svg className="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <span className="text-gray-700">Tournament and event hosting capabilities</span>
-                </li>
-              </ul>
-            </div>
-            <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-96" />
-          </div>
-        </div>
-      </section>
-
-      {/* Franchise Benefits */}
-      <section className="py-16 bg-white px-6">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Franchise Benefits</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white p-8 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Revenue Sharing</h3>
-              <p className="text-gray-600">
-                Attractive revenue sharing model with multiple income streams from coaching, equipment sales, and events.
-              </p>
-            </div>
-            
-            <div className="bg-white p-8 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="h-8 w-8 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Brand Support</h3>
-              <p className="text-gray-600">
-                Full brand support, marketing materials, and operational guidance to ensure success.
-              </p>
-            </div>
-            
-            <div className="bg-white p-8 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg className="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Network Access</h3>
-              <p className="text-gray-600">
-                Access to our entire network of coaches, players, and sports enthusiasts.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How to Apply */}
-      <section className="py-16 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">How to Apply</h2>
-            <p className="text-lg text-gray-600">Join us as a PlayPoint franchise partner</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Application Process</h3>
-              <div className="space-y-6">
-                <div className="flex">
-                  <div className="flex-shrink-0 w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-600 font-bold mr-4">1</div>
-                  <div>
-                    <h4 className="font-bold text-gray-900">Submit Application</h4>
-                    <p className="text-gray-600">Fill out the application form with your details and preferred location</p>
-                  </div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-2">/ received</div>
+                  <h3 className="font-display text-floodlight text-3xl mb-3">Got it. Catch up soon.</h3>
+                  <p className="text-floodlight/70 text-sm max-w-md mx-auto">
+                    A partner manager from your city will write back to{' '}
+                    <span className="text-floodlight font-mono">{form.email || 'your email'}</span>{' '}
+                    within one working day.
+                  </p>
                 </div>
-                
-                <div className="flex">
-                  <div className="flex-shrink-0 w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-600 font-bold mr-4">2</div>
-                  <div>
-                    <h4 className="font-bold text-gray-900">Document Verification</h4>
-                    <p className="text-gray-600">Submit required documents for verification and background check</p>
-                  </div>
-                </div>
-                
-                <div className="flex">
-                  <div className="flex-shrink-0 w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-600 font-bold mr-4">3</div>
-                  <div>
-                    <h4 className="font-bold text-gray-900">Location Assessment</h4>
-                    <p className="text-gray-600">Our team evaluates the potential location for the PlayPoint</p>
-                  </div>
-                </div>
-                
-                <div className="flex">
-                  <div className="flex-shrink-0 w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-600 font-bold mr-4">4</div>
-                  <div>
-                    <h4 className="font-bold text-gray-900">Agreement Signing</h4>
-                    <p className="text-gray-600">Sign the franchise agreement and begin setup process</p>
-                  </div>
-                </div>
-              </div>
+              ) : (
+                <>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-1">/ enquiry</div>
+                  <h3 className="font-display text-floodlight text-3xl mb-7">Start the conversation</h3>
+                  <form onSubmit={submit} className="space-y-5">
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <Field id="p-name" label="Your name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} />
+                      <Field id="p-org" label="Organisation" value={form.org} onChange={(v) => setForm({ ...form, org: v })} />
+                    </div>
+                    <Field id="p-email" label="Email" type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} />
+                    <div>
+                      <label htmlFor="p-track" className="block mb-2 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
+                        Which track?
+                      </label>
+                      <select
+                        id="p-track"
+                        required
+                        value={form.track}
+                        onChange={(e) => setForm({ ...form, track: e.target.value })}
+                        className="w-full rounded-lg bg-base border border-line text-floodlight px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition appearance-none"
+                        style={{
+                          backgroundImage:
+                            'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'8\' viewBox=\'0 0 12 8\' fill=\'none\' stroke=\'%23caff33\' stroke-width=\'2\'><path d=\'M1 1l5 5 5-5\'/></svg>")',
+                          backgroundRepeat: 'no-repeat',
+                          backgroundPosition: 'right 1rem center',
+                          paddingRight: '2.5rem',
+                        }}
+                      >
+                        <option value="" disabled>Pick a lane…</option>
+                        {TRACKS.map((t) => (
+                          <option key={t.code} value={t.name}>{t.name}</option>
+                        ))}
+                        <option value="other">Something else</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="p-message" className="block mb-2 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
+                        Tell us what you’re after
+                      </label>
+                      <textarea
+                        id="p-message"
+                        rows={6}
+                        required
+                        value={form.message}
+                        onChange={(e) => setForm({ ...form, message: e.target.value })}
+                        placeholder="‘Two turfs in Bandra, want to plug into PlayPoints, 60% weekday occupancy gap…’"
+                        className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition resize-none"
+                      />
+                    </div>
+                    <button type="submit" className="btn-lime !py-3.5">
+                      Send enquiry
+                      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+                        <path d="M5 12h14m-6-6 6 6-6 6" />
+                      </svg>
+                    </button>
+                  </form>
+                </>
+              )}
             </div>
-            
-            <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Apply Now</h3>
-              <form className="space-y-6">
-                <div>
-                  <label htmlFor="name" className="block text-gray-700 mb-2">Full Name</label>
-                  <input
-                    type="text"
-                    id="name"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-                    placeholder="Enter your full name"
-                  />
-                </div>
-                
-                <div>
-                  <label htmlFor="email" className="block text-gray-700 mb-2">Email Address</label>
-                  <input
-                    type="email"
-                    id="email"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-                    placeholder="Enter your email"
-                  />
-                </div>
-                
-                <div>
-                  <label htmlFor="phone" className="block text-gray-700 mb-2">Phone Number</label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-                    placeholder="Enter your phone number"
-                  />
-                </div>
-                
-                <div>
-                  <label htmlFor="location" className="block text-gray-700 mb-2">Preferred Location</label>
-                  <input
-                    type="text"
-                    id="location"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-                    placeholder="Enter city/area where you want to establish PlayPoint"
-                  />
-                </div>
-                
-                <div>
-                  <label htmlFor="investment" className="block text-gray-700 mb-2">Investment Capacity</label>
-                  <select id="investment" className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500">
-                    <option>Select investment capacity</option>
-                    <option>₹5 Lakhs - ₹10 Lakhs</option>
-                    <option>₹10 Lakhs - ₹25 Lakhs</option>
-                    <option>₹25 Lakhs - ₹50 Lakhs</option>
-                    <option>Above ₹50 Lakhs</option>
-                  </select>
-                </div>
-                
-                <button
-                  type="submit"
-                  className="w-full bg-red-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-red-700 transition duration-300"
-                >
-                  Submit Application
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Requirements */}
-      <section className="py-16 bg-white px-6">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Requirements to Partner</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="text-4xl mb-4 text-red-500">💼</div>
-              <h3 className="text-lg font-bold mb-3 text-gray-900">Business Experience</h3>
-              <p className="text-gray-600 text-sm">
-                Prior experience in sports, fitness, retail, or service industry preferred
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="text-4xl mb-4 text-green-500">💰</div>
-              <h3 className="text-lg font-bold mb-3 text-gray-900">Investment</h3>
-              <p className="text-gray-600 text-sm">
-                Minimum investment capacity of ₹5 Lakhs for a PlayPoint setup
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="text-4xl mb-4 text-blue-500">📍</div>
-              <h3 className="text-lg font-bold mb-3 text-gray-900">Location</h3>
-              <p className="text-gray-600 text-sm">
-                Access to high-traffic area with good connectivity and parking
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="text-4xl mb-4 text-purple-500">🤝</div>
-              <h3 className="text-lg font-bold mb-3 text-gray-900">Commitment</h3>
-              <p className="text-gray-600 text-sm">
-                Long-term commitment to grow the sports ecosystem in your area
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3D Sports Models Section */}
-      <section className="py-16 px-6 bg-gradient-to-r from-blue-900 to-purple-900 text-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-12">3D Sports Experience for Partners</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
-              <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-2">3D Cricket Arena</h3>
-              <p className="text-gray-300">Virtual cricket training for your customers</p>
-            </div>
-            
-            <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
-              <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-2">3D Football Field</h3>
-              <p className="text-gray-300">Immersive football training environment</p>
-            </div>
-            
-            <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
-              <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-2">3D Tennis Court</h3>
-              <p className="text-gray-300">Virtual tennis coaching experience</p>
-            </div>
-            
-            <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
-              <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-2">3D Badminton Hall</h3>
-              <p className="text-gray-300">Advanced badminton training modules</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Ready to Partner with TeamUp India?</h2>
-          <p className="text-lg text-gray-700 mb-8">
-            Join our PlayPoints network and be part of India's largest sports ecosystem.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="#apply" className="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
-              Apply Now
-            </Link>
-            <Link href="/contact" className="bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
-              Contact Us
-            </Link>
           </div>
         </div>
       </section>
     </div>
   );
 };
+
+const Field: React.FC<{
+  id: string;
+  label: string;
+  type?: string;
+  value: string;
+  onChange: (v: string) => void;
+}> = ({ id, label, type = 'text', value, onChange }) => (
+  <div>
+    <label htmlFor={id} className="block mb-2 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
+      {label}
+    </label>
+    <input
+      id={id}
+      type={type}
+      required
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+    />
+  </div>
+);
 
 export default PartnerPage;

@@ -1,300 +1,287 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 
+/* =========================================================================
+   /blog — Blog landing.
+   Featured post + grid of 6 article cards (Indian sports topics).
+   ========================================================================= */
+
+const FEATURED = {
+  category: 'Long read',
+  title: 'How PKL changed kabaddi — and what it means for India’s next bench sport',
+  excerpt:
+    'A decade after the Pro Kabaddi League launched, the sport that families ignored is on prime-time TV. We unpack the playbook — TV rights, school programs, regional team identity — and ask which sport could be next. Pickleball is the obvious bet. Carrom isn’t crazy.',
+  author: { name: 'Saurav Mehra', role: 'Editor', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Saurav&backgroundColor=1c2238' },
+  date: '20 May 2026',
+  read: '8 min read',
+  img: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=2400&q=85',
+};
+
+const POSTS = [
+  {
+    category: 'Fields & venues',
+    title: 'Mumbai’s 12 hidden cricket grounds — the ones not on Cricbuzz',
+    excerpt:
+      'Beyond Shivaji Park and MIG Club, the city hides pitches you can book for ₹400 an hour. We walked twelve of them in two weekends.',
+    author: { name: 'Priya Kulkarni', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Priya&backgroundColor=1c2238' },
+    date: '17 May 2026',
+    read: '6 min',
+    img: 'https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1600&q=85',
+    accent: 'lime',
+  },
+  {
+    category: 'Equipment',
+    title: 'Why every Indian student should pick up pickleball this year',
+    excerpt:
+      'Low-impact, low-cost, addictive in 20 minutes. A small wooden paddle and a ₹150 ball is your entire kit. Here’s why colleges are quietly building courts.',
+    author: { name: 'Imran Sheikh', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Imran&backgroundColor=1c2238' },
+    date: '14 May 2026',
+    read: '5 min',
+    img: 'https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=1600&q=85',
+    accent: 'saffron',
+  },
+  {
+    category: 'Coaching',
+    title: 'The Khar Gym method — how a 70-year-old coach builds Mumbai pacers',
+    excerpt:
+      'Inside the routine: 4am wake-ups, sand-pit overs, no video review until age 14. The science doesn’t agree with all of it. The pacers don’t care.',
+    author: { name: 'Aarav Bhatia', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Aarav&backgroundColor=1c2238' },
+    date: '11 May 2026',
+    read: '9 min',
+    img: 'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1600&q=85',
+    accent: 'lime',
+  },
+  {
+    category: 'Industry',
+    title: 'India’s sports-tech took ₹2,800 Cr in 2025 — where did it actually go?',
+    excerpt:
+      'We pulled every disclosed round, ranked by sport, by city, by stage. The headline number is fantasy cricket. The growth story isn’t.',
+    author: { name: 'Mehek Joshi', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Mehek&backgroundColor=1c2238' },
+    date: '07 May 2026',
+    read: '11 min',
+    img: 'https://images.unsplash.com/photo-1486286701208-1d58e9338013?auto=format&fit=crop&w=1600&q=85',
+    accent: 'saffron',
+  },
+  {
+    category: 'Athletes',
+    title: 'Marine Lines to Wimbledon qualifiers — Diya Ramesh on the unglamorous miles',
+    excerpt:
+      'A profile of the 17-year-old who trained on the Cooperage clay courts before anyone was watching. The road wasn’t cinematic. It was a 5:30am autoride, six days a week, for nine years.',
+    author: { name: 'Saurav Mehra', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Saurav&backgroundColor=1c2238' },
+    date: '03 May 2026',
+    read: '7 min',
+    img: 'https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=1600&q=85',
+    accent: 'lime',
+  },
+  {
+    category: 'Product',
+    title: 'How we built coach availability without breaking 6am batch chaos',
+    excerpt:
+      'The engineering problem behind a simple-looking calendar slot. Time-zones, daylight changes (yes really), and the 23 ways a coach cancels last minute.',
+    author: { name: 'PlayIndia Engineering', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Engineering&backgroundColor=1c2238' },
+    date: '29 Apr 2026',
+    read: '8 min',
+    img: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1600&q=85',
+    accent: 'lime',
+  },
+];
+
+const CATEGORIES = ['All', 'Long read', 'Fields & venues', 'Equipment', 'Coaching', 'Industry', 'Athletes', 'Product'];
+
 const BlogPage = () => {
+  const [active, setActive] = useState('All');
+  const filtered = active === 'All' ? POSTS : POSTS.filter((p) => p.category === active);
+
   return (
-    <div>
+    <div className="bg-base text-floodlight">
       <Head>
-        <title>Blog & Resources - TeamUp India</title>
-        <meta name="description" content="Sports tips, training guides, and platform updates from TeamUp India" />
+        <title>Field notes — the PlayIndia blog</title>
+        <meta name="description" content="Long reads, founder essays, athlete profiles and product notes from PlayIndia. Indian sports, written in long form." />
       </Head>
 
-      {/* Hero Section */}
-      <section className="py-20 px-6 bg-gradient-to-r from-gray-900 to-gray-800 text-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Blog & Resources</h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Sports tips, training guides, and platform updates to help you excel in your sport
-          </p>
-        </div>
-      </section>
+      {/* ── Hero / featured ───────────────────────────────────────────── */}
+      <section className="relative overflow-hidden">
+        <div className="floodlight absolute inset-0" aria-hidden="true" />
+        <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
 
-      {/* Featured Articles */}
-      <section className="py-16 px-6">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Featured Articles</h2>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-              <div className="bg-gray-200 border-2 border-dashed w-full h-48" />
-              <div className="p-6">
-                <div className="flex items-center text-sm text-gray-500 mb-2">
-                  <span>Sports Tips</span>
-                  <span className="mx-2">•</span>
-                  <span>5 min read</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Top 10 Cricket Training Drills for Beginners</h3>
-                <p className="text-gray-600 mb-4">
-                  Improve your cricket skills with these proven drills that professional coaches use to train players.
-                </p>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-500">Jan 10, 2026</span>
-                  <Link href="/blog/cricket-drills" className="text-red-600 font-medium hover:underline">Read More</Link>
-                </div>
-              </div>
-            </div>
-            
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-              <div className="bg-gray-200 border-2 border-dashed w-full h-48" />
-              <div className="p-6">
-                <div className="flex items-center text-sm text-gray-500 mb-2">
-                  <span>Training Guides</span>
-                  <span className="mx-2">•</span>
-                  <span>7 min read</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Football Fitness: Complete Conditioning Program</h3>
-                <p className="text-gray-600 mb-4">
-                  A comprehensive fitness program designed specifically for football players of all levels.
-                </p>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-500">Jan 8, 2026</span>
-                  <Link href="/blog/football-fitness" className="text-red-600 font-medium hover:underline">Read More</Link>
-                </div>
-              </div>
-            </div>
-            
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-              <div className="bg-gray-200 border-2 border-dashed w-full h-48" />
-              <div className="p-6">
-                <div className="flex items-center text-sm text-gray-500 mb-2">
-                  <span>Platform Updates</span>
-                  <span className="mx-2">•</span>
-                  <span>3 min read</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">New Features in TeamUp India App v2.0</h3>
-                <p className="text-gray-600 mb-4">
-                  Discover the latest features and improvements in our updated platform for players and coaches.
-                </p>
-                <div className="flex justify-between items-center">
-                  <span className="text-sm text-gray-500">Jan 5, 2026</span>
-                  <Link href="/blog/app-updates" className="text-red-600 font-medium hover:underline">Read More</Link>
-                </div>
-              </div>
-            </div>
+        <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-12 lg:pb-16">
+          <div className="chip mb-7">
+            <span className="chip-dot" />
+            Field notes · weekly long reads
           </div>
-        </div>
-      </section>
-
-      {/* Sports Categories */}
-      <section className="py-16 bg-white px-6">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Sports Categories</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Link href="/blog/category/cricket" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 text-center">
-              <div className="text-4xl mb-4 text-red-500">🏏</div>
-              <h3 className="text-lg font-bold mb-2 text-gray-900">Cricket</h3>
-              <p className="text-gray-600">Training tips, techniques, and strategies</p>
-            </Link>
-            
-            <Link href="/blog/category/football" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 text-center">
-              <div className="text-4xl mb-4 text-green-500">⚽</div>
-              <h3 className="text-lg font-bold mb-2 text-gray-900">Football</h3>
-              <p className="text-gray-600">Fitness, skills, and match preparation</p>
-            </Link>
-            
-            <Link href="/blog/category/tennis" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 text-center">
-              <div className="text-4xl mb-4 text-blue-500">🎾</div>
-              <h3 className="text-lg font-bold mb-2 text-gray-900">Tennis</h3>
-              <p className="text-gray-600">Techniques, equipment, and training</p>
-            </Link>
-            
-            <Link href="/blog/category/badminton" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 text-center">
-              <div className="text-4xl mb-4 text-yellow-500">🏸</div>
-              <h3 className="text-lg font-bold mb-2 text-gray-900">Badminton</h3>
-              <p className="text-gray-600">Skills, strategies, and improvement</p>
-            </Link>
-            
-            <Link href="/blog/category/basketball" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 text-center">
-              <div className="text-4xl mb-4 text-orange-500">🏀</div>
-              <h3 className="text-lg font-bold mb-2 text-gray-900">Basketball</h3>
-              <p className="text-gray-600">Drills, techniques, and conditioning</p>
-            </Link>
-            
-            <Link href="/blog/category/swimming" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 text-center">
-              <div className="text-4xl mb-4 text-purple-500">🏊</div>
-              <h3 className="text-lg font-bold mb-2 text-gray-900">Swimming</h3>
-              <p className="text-gray-600">Strokes, training, and performance</p>
-            </Link>
-            
-            <Link href="/blog/category/yoga" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 text-center">
-              <div className="text-4xl mb-4 text-pink-500">🧘</div>
-              <h3 className="text-lg font-bold mb-2 text-gray-900">Yoga</h3>
-              <p className="text-gray-600">Flexibility, strength, and mindfulness</p>
-            </Link>
-            
-            <Link href="/blog/category/boxing" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 text-center">
-              <div className="text-4xl mb-4 text-indigo-500">🥊</div>
-              <h3 className="text-lg font-bold mb-2 text-gray-900">Boxing</h3>
-              <p className="text-gray-600">Techniques, training, and conditioning</p>
-            </Link>
+          <div className="grid lg:grid-cols-12 gap-10 items-end mb-12">
+            <h1 className="lg:col-span-8 display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+              Stories
+              <br />
+              from the
+              <br />
+              <span className="text-lime">pitch</span>.
+            </h1>
+            <p className="lg:col-span-4 text-floodlight/85 text-lg leading-relaxed">
+              Reportage, essays, profiles and product notes. No 6-headline listicles. No SEO bait. Just things we wished someone had written when we started in Indian sport.
+            </p>
           </div>
-        </div>
-      </section>
 
-      {/* Latest Articles */}
-      <section className="py-16 px-6">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Latest Articles</h2>
-          
-          <div className="space-y-8">
-            <div className="flex flex-col md:flex-row bg-white rounded-lg shadow-md overflow-hidden">
-              <div className="md:w-1/3">
-                <div className="bg-gray-200 border-2 border-dashed w-full h-48 md:h-full" />
-              </div>
-              <div className="md:w-2/3 p-6">
-                <div className="flex items-center text-sm text-gray-500 mb-2">
-                  <span>Training Guides</span>
-                  <span className="mx-2">•</span>
-                  <span>Jan 12, 2026</span>
+          {/* Featured */}
+          <Link href="#" className="group block card overflow-hidden">
+            <div className="grid lg:grid-cols-12 items-stretch">
+              <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto overflow-hidden">
+                <img
+                  src={FEATURED.img}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-base/40 via-transparent to-transparent lg:from-transparent lg:to-base/40" />
+                <div className="absolute top-5 left-5">
+                  <span className="chip bg-lime/15 border-lime/40 text-lime">
+                    <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+                    featured
+                  </span>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">How to Improve Your Tennis Serve: A Complete Guide</h3>
-                <p className="text-gray-600 mb-4">
-                  Master your tennis serve with these step-by-step instructions from professional coaches. 
-                  Learn about grip, stance, and timing to add power and accuracy to your serve.
-                </p>
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center">
-                    <div className="bg-gray-200 border-2 border-dashed rounded-full w-8 h-8 mr-2" />
-                    <span className="text-sm text-gray-700">Coach Ajay Sharma</span>
+              </div>
+              <div className="lg:col-span-5 p-7 lg:p-10 flex flex-col justify-center">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">
+                  / {FEATURED.category}
+                </div>
+                <h2 className="font-display text-floodlight text-3xl lg:text-4xl leading-tight group-hover:text-lime transition-colors">
+                  {FEATURED.title}
+                </h2>
+                <p className="mt-4 text-floodlight/75 text-[15px] leading-relaxed">{FEATURED.excerpt}</p>
+
+                <div className="mt-7 pt-5 border-t border-line flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <img src={FEATURED.author.img} alt="" loading="lazy" className="w-10 h-10 rounded-full border border-line object-cover" />
+                    <div>
+                      <div className="text-sm text-floodlight">{FEATURED.author.name}</div>
+                      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{FEATURED.author.role}</div>
+                    </div>
                   </div>
-                  <Link href="/blog/tennis-serve" className="text-red-600 font-medium hover:underline">Read More</Link>
-                </div>
-              </div>
-            </div>
-            
-            <div className="flex flex-col md:flex-row bg-white rounded-lg shadow-md overflow-hidden">
-              <div className="md:w-1/3">
-                <div className="bg-gray-200 border-2 border-dashed w-full h-48 md:h-full" />
-              </div>
-              <div className="md:w-2/3 p-6">
-                <div className="flex items-center text-sm text-gray-500 mb-2">
-                  <span>Sports Nutrition</span>
-                  <span className="mx-2">•</span>
-                  <span>Jan 10, 2026</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Nutrition Tips for Athletes: Fueling Your Performance</h3>
-                <p className="text-gray-600 mb-4">
-                  Learn about the right foods and timing to maximize your athletic performance. 
-                  Understand the importance of macronutrients and hydration for optimal results.
-                </p>
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center">
-                    <div className="bg-gray-200 border-2 border-dashed rounded-full w-8 h-8 mr-2" />
-                    <span className="text-sm text-gray-700">Sports Nutritionist Priya</span>
+                  <div className="text-right">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">{FEATURED.date}</div>
+                    <div className="font-mono text-[10px] text-lime tnum">{FEATURED.read}</div>
                   </div>
-                  <Link href="/blog/sports-nutrition" className="text-red-600 font-medium hover:underline">Read More</Link>
                 </div>
               </div>
             </div>
-            
-            <div className="flex flex-col md:flex-row bg-white rounded-lg shadow-md overflow-hidden">
-              <div className="md:w-1/3">
-                <div className="bg-gray-200 border-2 border-dashed w-full h-48 md:h-full" />
-              </div>
-              <div className="md:w-2/3 p-6">
-                <div className="flex items-center text-sm text-gray-500 mb-2">
-                  <span>Platform Updates</span>
-                  <span className="mx-2">•</span>
-                  <span>Jan 8, 2026</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">New AI-Powered Matching System for Players and Coaches</h3>
-                <p className="text-gray-600 mb-4">
-                  We've launched our new AI-powered system that matches players with the most suitable coaches 
-                  based on skill level, location, and training goals.
-                </p>
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center">
-                    <div className="bg-gray-200 border-2 border-dashed rounded-full w-8 h-8 mr-2" />
-                    <span className="text-sm text-gray-700">TeamUp India Tech Team</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* ── Filter chips ──────────────────────────────────────────────── */}
+      <section className="relative bg-base border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10 lg:py-12">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime">/ filter</div>
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((c) => (
+                <button
+                  key={c}
+                  onClick={() => setActive(c)}
+                  className={`px-3 py-1.5 rounded-full text-sm border transition-all ${
+                    active === c
+                      ? 'bg-lime text-base border-lime'
+                      : 'bg-base text-floodlight border-line hover:border-lime'
+                  }`}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Grid ──────────────────────────────────────────────────────── */}
+      <section className="relative bg-base">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 pb-20 lg:pb-28">
+          {filtered.length === 0 ? (
+            <div className="card p-12 text-center">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-2">/ empty bench</div>
+              <p className="text-floodlight/75">No posts in this category yet. Hit "All" to see everything.</p>
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filtered.map((p, i) => (
+                <Link key={i} href="#" className="card overflow-hidden group flex flex-col">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <img
+                      src={p.img}
+                      alt=""
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-base/70 to-transparent" />
+                    <div className="absolute top-4 left-4">
+                      <span
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-[0.22em] border bg-base/70 backdrop-blur"
+                        style={{
+                          color: p.accent === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)',
+                          borderColor: p.accent === 'lime' ? 'rgba(202,255,51,0.4)' : 'rgba(255,107,53,0.4)',
+                        }}
+                      >
+                        <span
+                          className="w-1.5 h-1.5 rounded-full"
+                          style={{ background: p.accent === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)' }}
+                        />
+                        {p.category}
+                      </span>
+                    </div>
                   </div>
-                  <Link href="/blog/ai-matching" className="text-red-600 font-medium hover:underline">Read More</Link>
-                </div>
-              </div>
+                  <div className="p-6 flex-1 flex flex-col">
+                    <h3 className="font-display text-floodlight text-xl leading-tight group-hover:text-lime transition-colors">
+                      {p.title}
+                    </h3>
+                    <p className="mt-3 text-floodlight/70 text-sm leading-relaxed line-clamp-3">{p.excerpt}</p>
+                    <div className="mt-auto pt-5 border-t border-line flex items-center justify-between text-[11px]">
+                      <div className="flex items-center gap-2">
+                        <img src={p.author.img} alt="" loading="lazy" className="w-7 h-7 rounded-full border border-line object-cover" />
+                        <span className="text-floodlight/80">{p.author.name}</span>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-mono uppercase tracking-[0.18em] text-muted">{p.date}</div>
+                        <div className="font-mono tnum text-lime">{p.read}</div>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              ))}
             </div>
-          </div>
-        </div>
-      </section>
+          )}
 
-      {/* Newsletter */}
-      <section className="py-16 bg-white px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Stay Updated with Sports News</h2>
-          <p className="text-lg text-gray-600 mb-8">
-            Subscribe to our newsletter for the latest sports tips, training guides, and platform updates
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
-            <input
-              type="email"
-              placeholder="Enter your email address"
-              className="flex-grow px-4 py-3 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-            />
-            <button className="bg-red-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-red-700 transition duration-300">
-              Subscribe
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 3D Sports Models Section */}
-      <section className="py-16 px-6 bg-gradient-to-r from-blue-900 to-purple-900 text-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-12">3D Sports Training Resources</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
-              <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-2">3D Cricket Training</h3>
-              <p className="text-gray-300">Interactive cricket drills and techniques</p>
+          {/* Newsletter strip */}
+          <div className="mt-16 card p-7 lg:p-10 grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ subscribe</div>
+              <h3 className="font-display text-floodlight text-3xl lg:text-4xl leading-tight">
+                One long read a week.
+                <br />
+                <span className="text-lime">No fillers.</span>
+              </h3>
+              <p className="mt-4 text-floodlight/75 text-base leading-relaxed max-w-xl">
+                Saturday mornings, your inbox. Long-form on Indian sport. No promotional emails. Unsubscribe in one tap.
+              </p>
             </div>
-            
-            <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
-              <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-2">3D Football Training</h3>
-              <p className="text-gray-300">Virtual football skill development</p>
-            </div>
-            
-            <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
-              <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-2">3D Tennis Training</h3>
-              <p className="text-gray-300">Immersive tennis coaching modules</p>
-            </div>
-            
-            <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
-              <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-              <h3 className="text-xl font-bold mb-2">3D Badminton Training</h3>
-              <p className="text-gray-300">Advanced badminton technique training</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Ready to Improve Your Sports Performance?</h2>
-          <p className="text-lg text-gray-700 mb-8">
-            Access our complete library of sports resources and connect with professional coaches.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/register" className="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
-              Join Now
-            </Link>
-            <Link href="/coaches" className="bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
-              Find a Coach
-            </Link>
+            <form
+              className="lg:col-span-5 flex flex-col sm:flex-row gap-3"
+              onSubmit={(e) => {
+                e.preventDefault();
+                alert('Subscribed (mock). Real signup uses the wallet email.');
+              }}
+            >
+              <input
+                type="email"
+                required
+                placeholder="you@playindia.com"
+                className="flex-1 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+              />
+              <button type="submit" className="btn-lime !py-3.5 justify-center">
+                Subscribe
+                <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </form>
           </div>
         </div>
       </section>

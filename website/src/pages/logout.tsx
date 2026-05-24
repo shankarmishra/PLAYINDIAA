@@ -1,54 +1,134 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import Layout from '../components/Layout';
+
+/* =========================================================================
+   /logout — Goodbye/logout page.
+   Clears localStorage, shows polished signed-out card with sign-in-again CTA.
+   ========================================================================= */
 
 const LogoutPage = () => {
+  const [signOutAt, setSignOutAt] = useState('');
+
   useEffect(() => {
-    // Simulate logout process
-    // In a real application, you would clear user tokens and session data here
-    setTimeout(() => {
-      // Redirect to home page after logout
-      window.location.href = '/';
-    }, 2000);
+    // Clear all auth-related state from localStorage
+    if (typeof window !== 'undefined') {
+      try {
+        const keysToClear = [
+          'userToken',
+          'user',
+          'pendingUserEmail',
+          'pendingUserData',
+          'adminToken',
+          'admin',
+          'session',
+        ];
+        keysToClear.forEach((k) => {
+          try {
+            localStorage.removeItem(k);
+          } catch {}
+        });
+        // sessionStorage too, in case any session keys live there
+        try { sessionStorage.clear(); } catch {}
+      } catch (e) {
+        console.error('Logout cleanup failed:', e);
+      }
+    }
+    setSignOutAt(
+      new Date().toLocaleTimeString('en-IN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+        timeZone: 'Asia/Kolkata',
+      }),
+    );
   }, []);
 
   return (
-    <Layout title="Logging Out - TeamUp India" description="Logging out of your TeamUp India account">
+    <div className="bg-base text-floodlight">
       <Head>
-        <title>Logging Out - TeamUp India</title>
-        <meta name="description" content="Logging out of your TeamUp India account" />
+        <title>Signed out — PlayIndia</title>
+        <meta name="description" content="You’re signed out of PlayIndia. Come back any time." />
       </Head>
 
-      <div className="max-w-md mx-auto py-20 px-6">
-        <div className="bg-white rounded-lg shadow-lg p-8 text-center">
-          <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg className="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-            </svg>
+      <section className="relative overflow-hidden min-h-[80vh] flex items-center">
+        <div className="floodlight absolute inset-0" aria-hidden="true" />
+        <div className="pitch-grid absolute inset-0 opacity-30" aria-hidden="true" />
+
+        <div className="relative max-w-3xl mx-auto px-5 lg:px-8 py-20 w-full">
+          <div className="chip mb-7">
+            <span className="chip-dot" />
+            Session cleared
           </div>
-          
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Logging Out</h1>
-          <p className="text-gray-600 mb-6">
-            You are being logged out of your TeamUp India account. Please wait...
-          </p>
-          
-          <div className="flex justify-center mb-6">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-red-600"></div>
+
+          <h1 className="display-tight text-floodlight text-6xl lg:text-8xl leading-[0.85]">
+            Match
+            <br />
+            <span className="text-lime">over.</span>
+            <br />
+            For now.
+          </h1>
+
+          <div className="mt-12 card p-7 lg:p-10">
+            <div className="grid sm:grid-cols-12 gap-6 items-start">
+              <div className="sm:col-span-2">
+                <div className="w-14 h-14 rounded-full bg-lime/15 border border-lime/40 flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" className="w-7 h-7 text-lime" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+                  </svg>
+                </div>
+              </div>
+              <div className="sm:col-span-10">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-2">/ signed out</div>
+                <h2 className="font-display text-floodlight text-3xl mb-3">You’re out clean.</h2>
+                <p className="text-floodlight/80 text-base leading-relaxed">
+                  Your session, tokens and cached data are wiped from this browser. Wallet balance, bookings and squads stay safe on the network — they’ll be right where you left them when you sign back in.
+                </p>
+
+                <div className="mt-6 pt-5 border-t border-line grid grid-cols-2 gap-px bg-line border-y-0 border-x-0">
+                  <div className="bg-base p-4 -mx-0">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">signed out at</div>
+                    <div className="mt-1 font-display tnum text-floodlight text-xl">{signOutAt || '—'} IST</div>
+                  </div>
+                  <div className="bg-base p-4 pl-5">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">device</div>
+                    <div className="mt-1 text-floodlight text-sm">This browser only</div>
+                  </div>
+                </div>
+
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Link href="/login" className="btn-lime">
+                    Sign in again
+                    <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </Link>
+                  <Link href="/" className="btn-ghost">
+                    Back to home
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
-          
-          <p className="text-gray-500 text-sm">
-            You will be redirected to the home page shortly.
-          </p>
-          
-          <div className="mt-8">
-            <Link href="/" className="text-red-600 hover:underline font-medium">
-              Go to Home Page
+
+          {/* Footer hints */}
+          <div className="mt-10 grid sm:grid-cols-3 gap-3 text-sm">
+            <Link href="/find-players" className="border border-line rounded-xl p-4 hover:border-lime transition-colors">
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">/ explore</div>
+              <div className="mt-1 text-floodlight">Find players</div>
+            </Link>
+            <Link href="/help" className="border border-line rounded-xl p-4 hover:border-lime transition-colors">
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">/ self-serve</div>
+              <div className="mt-1 text-floodlight">Help centre</div>
+            </Link>
+            <Link href="/contact" className="border border-line rounded-xl p-4 hover:border-lime transition-colors">
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">/ reach us</div>
+              <div className="mt-1 text-floodlight">Contact the team</div>
             </Link>
           </div>
         </div>
-      </div>
-    </Layout>
+      </section>
+    </div>
   );
 };
 

@@ -2,217 +2,325 @@ import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 
-const ThreeDSportsExperiencePage = () => {
+/* =========================================================================
+   /3d-experience — 3D experience showcase.
+   Hero with rotating CSS animation. 3 use-case cards. "Coming Q2 2026".
+   ========================================================================= */
+
+const USES = [
+  {
+    code: '3D-01',
+    name: 'Training visualisation',
+    accent: 'lime',
+    pitch:
+      'Watch your bowling action from 6 angles, your tennis serve from over the head, your kabaddi raid in slow-mo from above. Coaches mark frames; players replay.',
+    bullets: [
+      'Auto-skeleton tracking from phone video',
+      'Side-by-side compare with pro reference',
+      'Frame-by-frame coach annotations',
+      'Shareable clips to squad chat',
+    ],
+  },
+  {
+    code: '3D-02',
+    name: 'Equipment AR try-on',
+    accent: 'saffron',
+    pitch:
+      'Hold up your phone, see a Yonex Astrox 99 land in your hand. Bat handle thickness, glove fit, jersey size — all rotated, all 3D, before you buy.',
+    bullets: [
+      'AR try-on for bats, gloves, jerseys, paddles',
+      'Real dimensions overlaid on your hand / body',
+      'Compare two products side-by-side',
+      'One-tap add to cart from the AR view',
+    ],
+  },
+  {
+    code: '3D-03',
+    name: 'Virtual coaching room',
+    accent: 'lime',
+    pitch:
+      'Your coach in Bengaluru drawing the field placement, you in Surat seeing it rotate in 3D on your phone. Tactics rooms that don’t need everyone on the same maidan.',
+    bullets: [
+      '3D field templates for all 12 sports',
+      'Multi-coach drawing with player markers',
+      'Recorded sessions saved to your locker',
+      'Works offline once a session is downloaded',
+    ],
+  },
+];
+
+const Experience3DPage = () => {
   return (
-    <div>
+    <div className="bg-base text-floodlight">
       <Head>
-        <title>3D Sports Experience - TeamUp India</title>
-        <meta name="description" content="Experience immersive 3D sports training and visualization on TeamUp India" />
+        <title>3D experience — PlayIndia (coming Q2 2026)</title>
+        <meta name="description" content="3D training visualisation, AR equipment try-on, virtual coaching rooms. Coming to PlayIndia in Q2 2026." />
+        <style>{`
+          @keyframes float-rotate-y {
+            0%, 100% { transform: perspective(800px) rotateY(0deg) rotateX(8deg) translateY(0); }
+            50%      { transform: perspective(800px) rotateY(180deg) rotateX(8deg) translateY(-12px); }
+          }
+          @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+          }
+          @keyframes float-up {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-14px); }
+          }
+        `}</style>
       </Head>
 
-      {/* Hero Section */}
-      <section className="py-20 px-6 bg-gradient-to-r from-blue-900 to-purple-900 text-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Immersive 3D Sports Experience</h1>
-          <p className="text-xl text-gray-200 max-w-3xl mx-auto">
-            Experience sports like never before with our cutting-edge 3D technology that brings training to life
+      {/* ── Hero ──────────────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden">
+        <div className="floodlight absolute inset-0" aria-hidden="true" />
+        <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
+        <div className="grain absolute inset-0" aria-hidden="true" />
+
+        <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-16 lg:pb-28">
+          <div className="flex flex-wrap items-center gap-3 mb-7">
+            <span className="chip">
+              <span className="chip-dot" />
+              In the lab
+            </span>
+            <span
+              className="chip"
+              style={{
+                background: 'rgba(255,107,53,0.10)',
+                color: 'var(--color-saffron)',
+                borderColor: 'rgba(255,107,53,0.40)',
+              }}
+            >
+              Coming Q2 2026
+            </span>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-7">
+              <h1 className="display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+                Sport,
+                <br />
+                in <span className="text-lime">3D.</span>
+                <br />
+                On your phone.
+              </h1>
+              <p className="mt-7 text-floodlight/85 text-lg lg:text-xl max-w-xl leading-relaxed">
+                We’re building 3D into PlayIndia — for training playback, equipment try-on, and tactics rooms that don’t need everyone on the same maidan. The first beta lands in your app in Q2 2026.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link href="#uses" className="btn-lime">
+                  See what’s coming
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </Link>
+                <Link href="#waitlist" className="btn-ghost">
+                  Join the beta waitlist
+                </Link>
+              </div>
+
+              <div className="mt-10 flex flex-wrap items-center gap-6 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+                <span><span className="text-lime">12</span> sports modelled</span>
+                <span className="opacity-30">·</span>
+                <span><span className="text-lime">6</span> studios partnered</span>
+                <span className="opacity-30">·</span>
+                <span><span className="text-lime">240</span> on waitlist</span>
+              </div>
+            </div>
+
+            {/* Right — rotating CSS scene */}
+            <div className="lg:col-span-5">
+              <RotatingScene />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Use cases ─────────────────────────────────────────────────── */}
+      <section id="uses" className="relative bg-base border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+          <div className="grid lg:grid-cols-12 gap-10 mb-14 items-end">
+            <div className="lg:col-span-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ three use-cases</div>
+              <h2 className="display text-floodlight text-5xl lg:text-7xl leading-[0.92]">
+                What 3D
+                <br />
+                actually does.
+              </h2>
+            </div>
+            <p className="lg:col-span-5 text-floodlight/75 text-base leading-relaxed">
+              We’re not adding 3D for novelty. Each of these is a concrete workflow our coaches and stores have been asking for since the day we started.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {USES.map((u, i) => (
+              <article key={u.code} className="card p-7 lg:p-8 group">
+                <div className="flex items-start justify-between">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{u.code}</div>
+                  <span
+                    className="font-display text-5xl leading-none select-none"
+                    style={{ color: u.accent === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)', opacity: 0.18 }}
+                  >
+                    0{i + 1}
+                  </span>
+                </div>
+                <h3 className="mt-3 font-display text-floodlight text-2xl leading-tight">{u.name}</h3>
+                <p className="mt-3 text-floodlight/75 text-[15px] leading-relaxed">{u.pitch}</p>
+
+                <ul className="mt-6 space-y-2.5">
+                  {u.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-2.5 text-sm text-floodlight/85">
+                      <span
+                        className="mt-1.5 inline-block w-1.5 h-1.5 rounded-full shrink-0"
+                        style={{ background: u.accent === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)' }}
+                      />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Tech behind ───────────────────────────────────────────────── */}
+      <section className="relative bg-surface border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ under the hood</div>
+              <h2 className="display text-floodlight text-5xl lg:text-7xl leading-[0.92]">
+                Phone-first.
+                <br />
+                Coach-tested.
+              </h2>
+              <p className="mt-5 text-floodlight/80 text-lg leading-relaxed max-w-xl">
+                Everything runs on your phone. No headset, no PC, no extra hardware. We tested with academies in Pune and Bengaluru through 2025 before deciding it was good enough to ship.
+              </p>
+              <div className="mt-7 grid grid-cols-2 gap-4">
+                {[
+                  { k: 'pose detection', v: 'On-device · MediaPipe' },
+                  { k: 'AR rendering', v: 'WebGPU · 60 fps target' },
+                  { k: '3D assets', v: 'GLB · under 4MB each' },
+                  { k: 'offline mode', v: 'Last 14 days cached' },
+                ].map((t) => (
+                  <div key={t.k} className="border border-line rounded-xl p-4 bg-base/40">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">{t.k}</div>
+                    <div className="mt-1 text-floodlight text-sm">{t.v}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <RotatingScene variant="ball" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Waitlist CTA ──────────────────────────────────────────────── */}
+      <section id="waitlist" className="relative bg-base border-t border-line overflow-hidden">
+        <div className="floodlight absolute inset-0" aria-hidden="true" />
+        <div className="relative max-w-5xl mx-auto px-5 lg:px-8 py-24 lg:py-32 text-center">
+          <div className="chip mb-7 mx-auto" style={{ background: 'rgba(255,107,53,0.10)', color: 'var(--color-saffron)', borderColor: 'rgba(255,107,53,0.40)' }}>
+            <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />
+            Coming Q2 2026
+          </div>
+          <h2 className="display text-floodlight text-[12vw] lg:text-[8rem] leading-[0.86]">
+            Be first
+            <br />
+            <span className="text-lime">on-pitch.</span>
+          </h2>
+          <p className="mt-8 text-floodlight/80 text-lg max-w-xl mx-auto">
+            We open the beta to 1,000 players, 200 coaches and 50 stores. Drop your email — we work down the list city by city.
           </p>
-        </div>
-      </section>
-
-      {/* 3D Sports Modules */}
-      <section className="py-16 bg-gray-100">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center mb-12">3D Sports Modules</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4 flex items-center justify-center">
-                <span className="text-gray-500">3D Cricket</span>
-              </div>
-              <h3 className="text-xl font-bold mb-2">3D Cricket Simulator</h3>
-              <p className="text-gray-600 mb-4">
-                Practice batting, bowling, and fielding in a realistic 3D cricket environment
-              </p>
-              <button className="bg-red-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-700">
-                Try Experience
-              </button>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4 flex items-center justify-center">
-                <span className="text-gray-500">3D Football</span>
-              </div>
-              <h3 className="text-xl font-bold mb-2">3D Football Trainer</h3>
-              <p className="text-gray-600 mb-4">
-                Improve your dribbling, shooting, and passing skills in a 3D football environment
-              </p>
-              <button className="bg-red-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-700">
-                Try Experience
-              </button>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4 flex items-center justify-center">
-                <span className="text-gray-500">3D Tennis</span>
-              </div>
-              <h3 className="text-xl font-bold mb-2">3D Tennis Court</h3>
-              <p className="text-gray-600 mb-4">
-                Practice your serves, volleys, and groundstrokes in a realistic tennis environment
-              </p>
-              <button className="bg-red-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-700">
-                Try Experience
-              </button>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4 flex items-center justify-center">
-                <span className="text-gray-500">3D Badminton</span>
-              </div>
-              <h3 className="text-xl font-bold mb-2">3D Badminton Arena</h3>
-              <p className="text-gray-600 mb-4">
-                Perfect your serves, smashes, and net play in a 3D badminton environment
-              </p>
-              <button className="bg-red-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-700">
-                Try Experience
-              </button>
-            </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              alert('You’re on the waitlist (mock). Real signup uses your PlayIndia account.');
+            }}
+            className="mt-10 max-w-xl mx-auto flex flex-col sm:flex-row gap-3"
+          >
+            <input
+              type="email"
+              required
+              placeholder="you@playindia.com"
+              className="flex-1 rounded-full bg-base border border-line text-floodlight placeholder:text-muted px-5 py-4 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+            />
+            <button type="submit" className="btn-lime !py-4 !px-6 justify-center">
+              Join waitlist
+              <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </button>
+          </form>
+          <div className="mt-6 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+            no spam · one launch email · unsubscribe in one tap
           </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center mb-12">How 3D Sports Experience Works</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-red-600">1</span>
-              </div>
-              <h3 className="text-xl font-bold mb-3">Select Sport</h3>
-              <p className="text-gray-600">
-                Choose from a variety of sports available in our 3D experience platform
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-green-600">2</span>
-              </div>
-              <h3 className="text-xl font-bold mb-3">Customize Training</h3>
-              <p className="text-gray-600">
-                Set your skill level, training duration, and specific areas to focus on
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-blue-600">3</span>
-              </div>
-              <h3 className="text-xl font-bold mb-3">Train & Improve</h3>
-              <p className="text-gray-600">
-                Engage in immersive 3D training sessions and track your progress
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Benefits */}
-      <section className="py-16 bg-gray-100">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center mb-12">Benefits of 3D Sports Training</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="text-4xl mb-4 text-red-500">🎯</div>
-              <h3 className="text-xl font-bold mb-3">Precision Training</h3>
-              <p className="text-gray-600">
-                Practice specific techniques and movements with precise feedback in a risk-free environment
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="text-4xl mb-4 text-green-500">📊</div>
-              <h3 className="text-xl font-bold mb-3">Performance Analytics</h3>
-              <p className="text-gray-600">
-                Get detailed analytics on your performance to identify areas for improvement
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="text-4xl mb-4 text-blue-500">🔄</div>
-              <h3 className="text-xl font-bold mb-3">Repeatable Scenarios</h3>
-              <p className="text-gray-600">
-                Practice challenging game situations repeatedly until you master them
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="text-4xl mb-4 text-yellow-500">🛡️</div>
-              <h3 className="text-xl font-bold mb-3">Injury Prevention</h3>
-              <p className="text-gray-600">
-                Practice movements safely without the risk of physical injury
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="text-4xl mb-4 text-indigo-500">🌍</div>
-              <h3 className="text-xl font-bold mb-3">Accessible Anywhere</h3>
-              <p className="text-gray-600">
-                Access training modules from anywhere with an internet connection
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="text-4xl mb-4 text-purple-500">👥</div>
-              <h3 className="text-xl font-bold mb-3">Coach Integration</h3>
-              <p className="text-gray-600">
-                Coaches can assign specific 3D training modules to their players
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Integration with Platform */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-bold mb-6">Seamless Integration with TeamUp India</h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-12">
-            Our 3D sports experience seamlessly integrates with the TeamUp India platform, allowing coaches to assign training modules, 
-            players to track their progress, and stores to offer 3D equipment visualization.
-          </p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-xl font-bold mb-3 text-red-600">For Coaches</h3>
-              <p className="text-gray-600">
-                Assign 3D training modules to players and track their virtual performance
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-xl font-bold mb-3 text-red-600">For Players</h3>
-              <p className="text-gray-600">
-                Access immersive training sessions and improve skills in a virtual environment
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-xl font-bold mb-3 text-red-600">For Stores</h3>
-              <p className="text-gray-600">
-                Offer 3D product visualization to help customers make informed purchases
-              </p>
-            </div>
-          </div>
-          
-          <Link href="/register" className="inline-block bg-red-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-red-700 transition duration-300">
-            Get Started with 3D Training
-          </Link>
         </div>
       </section>
     </div>
   );
 };
 
-export default ThreeDSportsExperiencePage;
+/* ── Rotating CSS scene ──────────────────────────────────────────────── */
+
+const RotatingScene: React.FC<{ variant?: 'cube' | 'ball' }> = ({ variant = 'cube' }) => (
+  <div className="relative aspect-square w-full max-w-md mx-auto">
+    {/* Glow */}
+    <div className="absolute inset-0 bg-lime/10 rounded-full blur-3xl" aria-hidden="true" />
+
+    {/* Outer ring */}
+    <div
+      className="absolute inset-4 rounded-full border border-lime/30"
+      style={{ animation: 'spin-slow 22s linear infinite' }}
+    >
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1 w-2 h-2 rounded-full bg-lime shadow-[0_0_14px_rgba(202,255,51,0.9)]" />
+    </div>
+
+    {/* Mid ring */}
+    <div
+      className="absolute inset-12 rounded-full border border-saffron/30"
+      style={{ animation: 'spin-slow 14s linear infinite reverse' }}
+    >
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1 w-1.5 h-1.5 rounded-full bg-saffron shadow-[0_0_10px_rgba(255,107,53,0.9)]" />
+    </div>
+
+    {/* Inner cube / ball */}
+    <div
+      className="absolute inset-1/4 flex items-center justify-center"
+      style={{ animation: variant === 'cube' ? 'float-rotate-y 7s ease-in-out infinite' : 'float-up 5s ease-in-out infinite' }}
+    >
+      {variant === 'cube' ? (
+        <div className="relative w-full h-full" style={{ transformStyle: 'preserve-3d' }}>
+          <div className="absolute inset-0 border-2 border-lime bg-lime/10 rounded-xl" />
+          <div className="absolute inset-3 border border-lime/40 rounded-lg" />
+          <div className="absolute inset-0 flex items-center justify-center font-display text-lime text-4xl">PI</div>
+        </div>
+      ) : (
+        <div className="relative w-full h-full rounded-full bg-gradient-to-br from-lime via-lime-dim to-pitch border-4 border-lime shadow-[0_0_60px_-10px_rgba(202,255,51,0.6)]">
+          <div className="absolute inset-2 rounded-full border-2 border-base/60" />
+          <div className="absolute top-1/2 left-0 right-0 h-px bg-base/40" />
+          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-base/40" />
+        </div>
+      )}
+    </div>
+
+    {/* Floating data chips */}
+    <div className="absolute top-6 left-2 px-2.5 py-1 rounded-md border border-line bg-base/80 backdrop-blur font-mono text-[10px] uppercase tracking-wider text-lime">
+      tracking · 60fps
+    </div>
+    <div className="absolute bottom-6 right-2 px-2.5 py-1 rounded-md border border-line bg-base/80 backdrop-blur font-mono text-[10px] uppercase tracking-wider text-saffron">
+      ar · on-device
+    </div>
+    <div className="absolute top-1/2 -translate-y-1/2 right-0 px-2.5 py-1 rounded-md border border-line bg-base/80 backdrop-blur font-mono text-[10px] uppercase tracking-wider text-floodlight">
+      pose · ok
+    </div>
+  </div>
+);
+
+export default Experience3DPage;
