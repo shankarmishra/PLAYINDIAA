@@ -12,11 +12,12 @@ interface LayoutProps {
 
 const NAV = [
   { href: '/', label: 'Home' },
-  { href: '/find-players', label: 'Find players', highlight: true },
+  { href: '/find-players', label: 'Players', highlight: true },
+  { href: '/coaches', label: 'Coaches' },
+  { href: '/venues', label: 'Venues' },
+  { href: '/tournaments', label: 'Tournaments' },
   { href: '/features', label: 'Features' },
-  { href: '/how-it-works', label: 'How it works' },
   { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
 ];
 
 // Ticker copy — scoreboard-style headlines that scroll across the top bar.
@@ -62,11 +63,11 @@ const Layout: React.FC<LayoutProps> = ({
       {showNav && (
         <>
           {/* Marquee ticker — fixed at very top */}
-          <div className="bg-lime text-base overflow-hidden border-b border-base/10">
+          <div className="bg-saffron text-base overflow-hidden border-b border-base/10">
             <div className="marquee-track py-1.5 text-[11px] font-mono uppercase tracking-[0.14em] whitespace-nowrap">
               {[...TICKER, ...TICKER, ...TICKER].map((item, i) => (
                 <span key={i} className="inline-flex items-center gap-2 px-6">
-                  <span className="inline-block px-1.5 py-px bg-base text-lime font-display text-[10px]">
+                  <span className="inline-block px-1.5 py-px bg-base text-saffron font-display text-[10px]">
                     {item.tag}
                   </span>
                   <span>{item.text}</span>
@@ -86,7 +87,7 @@ const Layout: React.FC<LayoutProps> = ({
           >
             <div className="max-w-7xl mx-auto flex items-center justify-between px-5 lg:px-8 h-16">
               <Link href="/" className="flex items-center gap-2.5 group">
-                <span className="relative inline-flex items-center justify-center w-9 h-9 rounded-md bg-lime text-base">
+                <span className="relative inline-flex items-center justify-center w-9 h-9 rounded-md bg-saffron text-base">
                   <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="M4 4 L20 4 L20 20 L4 20 Z" />
                     <path d="M4 12 L20 12" />
@@ -108,15 +109,15 @@ const Layout: React.FC<LayoutProps> = ({
                       key={item.href}
                       href={item.href}
                       className={`relative px-3 py-2 text-sm transition-colors inline-flex items-center gap-1.5 ${
-                        active ? 'text-lime' : 'text-floodlight hover:text-lime'
+                        active ? 'text-saffron' : 'text-floodlight hover:text-saffron'
                       }`}
                     >
                       {item.highlight && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" aria-hidden="true" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" aria-hidden="true" />
                       )}
                       {item.label}
                       {active && (
-                        <span className="absolute left-3 right-3 -bottom-px h-px bg-lime" />
+                        <span className="absolute left-3 right-3 -bottom-px h-px bg-saffron" />
                       )}
                     </Link>
                   );
@@ -124,7 +125,7 @@ const Layout: React.FC<LayoutProps> = ({
               </nav>
 
               <div className="hidden lg:flex items-center gap-2">
-                <Link href="/login" className="text-sm text-floodlight hover:text-lime px-3 py-2 transition-colors">
+                <Link href="/login" className="text-sm text-floodlight hover:text-saffron px-3 py-2 transition-colors">
                   Sign in
                 </Link>
                 <Link href="/register" className="btn-lime !py-2.5 !px-4 text-xs">
@@ -156,11 +157,11 @@ const Layout: React.FC<LayoutProps> = ({
                       href={item.href}
                       className={`px-3 py-3 rounded-md text-sm inline-flex items-center gap-2 ${
                         router.pathname === item.href
-                          ? 'text-lime bg-lime/5'
+                          ? 'text-saffron bg-saffron/5'
                           : 'text-floodlight hover:bg-surface'
                       }`}
                     >
-                      {item.highlight && <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />}
+                      {item.highlight && <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />}
                       {item.label}
                     </Link>
                   ))}
@@ -197,7 +198,7 @@ const Layout: React.FC<LayoutProps> = ({
                 <h3 className="font-display text-floodlight text-2xl mb-3">
                   Game on,
                   <br />
-                  <span className="text-lime">India.</span>
+                  <span className="text-saffron">India.</span>
                 </h3>
                 <p className="text-muted text-sm leading-relaxed max-w-xs">
                   One floodlit network for every player, coach, store and delivery partner — booking, gear, tournaments, payouts.
@@ -238,9 +239,9 @@ const Layout: React.FC<LayoutProps> = ({
                 © {new Date().getFullYear()} PlayIndia · Made in India · Built for the field
               </p>
               <div className="flex items-center gap-5 text-xs">
-                <Link href="/privacy" className="text-muted hover:text-lime transition-colors">Privacy</Link>
-                <Link href="/terms" className="text-muted hover:text-lime transition-colors">Terms</Link>
-                <Link href="/refund-policy" className="text-muted hover:text-lime transition-colors">Refunds</Link>
+                <Link href="/privacy" className="text-muted hover:text-saffron transition-colors">Privacy</Link>
+                <Link href="/terms" className="text-muted hover:text-saffron transition-colors">Terms</Link>
+                <Link href="/refund-policy" className="text-muted hover:text-saffron transition-colors">Refunds</Link>
               </div>
             </div>
           </div>
@@ -252,11 +253,11 @@ const Layout: React.FC<LayoutProps> = ({
 
 const FooterCol: React.FC<{ title: string; links: { href: string; label: string }[] }> = ({ title, links }) => (
   <div>
-    <h4 className="text-[10px] font-mono uppercase tracking-[0.22em] text-lime mb-4">{title}</h4>
+    <h4 className="text-[10px] font-mono uppercase tracking-[0.22em] text-saffron mb-4">{title}</h4>
     <ul className="space-y-2.5">
       {links.map((l) => (
         <li key={l.href}>
-          <Link href={l.href} className="text-floodlight text-sm hover:text-lime transition-colors">
+          <Link href={l.href} className="text-floodlight text-sm hover:text-saffron transition-colors">
             {l.label}
           </Link>
         </li>
