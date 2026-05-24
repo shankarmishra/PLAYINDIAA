@@ -7,136 +7,169 @@ interface AdminNavProps {
   onLogout?: () => void;
 }
 
+const PRIMARY = [
+  { href: '/admin', label: 'Overview' },
+  { href: '/admin/approvals', label: 'Approvals' },
+  { href: '/admin/users', label: 'Users' },
+  { href: '/admin/orders', label: 'Orders' },
+  { href: '/admin/bookings', label: 'Bookings' },
+  { href: '/admin/support', label: 'Support' },
+];
+
+const SECONDARY = [
+  { href: '/admin/analytics', label: 'Analytics' },
+  { href: '/admin/commissions', label: 'Commissions' },
+  { href: '/admin/cms', label: 'CMS' },
+  { href: '/admin/security', label: 'Security' },
+  { href: '/admin/settings', label: 'Settings' },
+  { href: '/admin/reports', label: 'Reports' },
+];
+
 const AdminNav: React.FC<AdminNavProps> = ({ adminInfo, onLogout }) => {
   const router = useRouter();
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const handleLogout = () => {
-    if (onLogout) {
-      onLogout();
-    } else {
-      if (typeof window !== 'undefined') {
-        localStorage.removeItem('adminToken');
-        localStorage.removeItem('admin');
-      }
-      router.push('/admin/login');
+    if (onLogout) return onLogout();
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('adminToken');
+      localStorage.removeItem('admin');
     }
+    router.push('/admin/login');
   };
 
-  const navLinks = [
-    { href: '/admin', label: 'Dashboard' },
-    { href: '/admin/approvals', label: 'Approvals' },
-    { href: '/admin/users', label: 'Users' },
-    { href: '/admin/analytics', label: 'Analytics' },
-    { href: '/admin/commissions', label: 'Commissions' },
-    { href: '/admin/cms', label: 'CMS' },
-    { href: '/admin/security', label: 'Security' },
-    { href: '/admin/settings', label: 'Settings' },
-    { href: '/admin/bookings', label: 'Bookings' },
-    { href: '/admin/orders', label: 'Orders' },
-    { href: '/admin/support', label: 'Support' },
-    { href: '/admin/reports', label: 'Reports' },
-  ];
-
-  const isActive = (href: string) => router.pathname === href;
+  const isActive = (href: string) =>
+    href === '/admin' ? router.pathname === href : router.pathname === href || router.pathname.startsWith(href + '/');
 
   return (
-    <nav className="bg-gray-900 text-white shadow-lg">
-      <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <Link href="/admin" className="text-xl font-bold text-red-400 hover:text-red-300 transition-colors">
-              TeamUp India Admin
-            </Link>
-          </div>
+    <header className="sticky top-0 z-40 bg-base/90 backdrop-blur-md border-b border-line">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          {/* Brand */}
+          <Link href="/admin" className="flex items-center gap-2.5 group flex-shrink-0">
+            <span className="relative inline-flex items-center justify-center w-9 h-9 rounded-md bg-saffron text-base">
+              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M3 12h7l2-7 4 14 2-7h3" />
+              </svg>
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-floodlight text-[14px] tracking-tight">PLAYINDIA · ADMIN</span>
+              <span className="font-mono text-[9px] tracking-[0.2em] text-muted mt-0.5">CONTROL ROOM</span>
+            </span>
+          </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex lg:items-center lg:space-x-1 xl:space-x-2">
-            {navLinks.map((link) => (
+          {/* Desktop nav */}
+          <nav className="hidden lg:flex items-center gap-0.5">
+            {PRIMARY.map((l) => (
               <Link
-                key={link.href}
-                href={link.href}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                  isActive(link.href)
-                    ? 'bg-red-600 text-white'
-                    : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+                key={l.href}
+                href={l.href}
+                className={`relative px-3 py-1.5 text-sm rounded-md transition-colors ${
+                  isActive(l.href) ? 'text-base bg-lime' : 'text-floodlight hover:text-lime'
                 }`}
               >
-                {link.label}
+                {l.label}
               </Link>
             ))}
+
+            {/* More dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setMoreOpen((v) => !v)}
+                onBlur={() => setTimeout(() => setMoreOpen(false), 150)}
+                className={`px-3 py-1.5 text-sm rounded-md transition-colors inline-flex items-center gap-1 ${
+                  SECONDARY.some((s) => isActive(s.href)) ? 'text-lime' : 'text-floodlight hover:text-lime'
+                }`}
+              >
+                More
+                <svg viewBox="0 0 24 24" className={`w-3.5 h-3.5 transition-transform ${moreOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              {moreOpen && (
+                <div className="absolute right-0 mt-2 w-56 rounded-xl border border-line bg-surface shadow-2xl py-1.5 overflow-hidden">
+                  {SECONDARY.map((l) => (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      className={`block px-4 py-2.5 text-sm transition-colors ${
+                        isActive(l.href) ? 'text-lime bg-base' : 'text-floodlight hover:bg-base hover:text-lime'
+                      }`}
+                    >
+                      {l.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </nav>
+
+          <div className="hidden lg:flex items-center gap-3">
             {adminInfo && (
-              <span className="ml-4 px-3 py-2 text-sm text-gray-200 border-l border-gray-700">
-                Welcome, <span className="font-semibold text-white">{adminInfo.name}</span>
-              </span>
+              <div className="flex items-center gap-2.5 text-right">
+                <div className="text-right leading-none">
+                  <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-muted">Operator</div>
+                  <div className="text-sm text-floodlight mt-0.5">{adminInfo.name || 'Admin'}</div>
+                </div>
+                <div className="w-8 h-8 rounded-full bg-saffron text-base font-display flex items-center justify-center text-sm">
+                  {(adminInfo.name || 'A').charAt(0).toUpperCase()}
+                </div>
+              </div>
             )}
             <button
               onClick={handleLogout}
-              className="ml-4 px-4 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-md transition-colors"
+              className="text-floodlight hover:text-saffron text-sm font-mono uppercase tracking-[0.16em] transition-colors"
+              title="Sign out"
             >
-              Logout
+              ⎋ Sign out
             </button>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="lg:hidden flex items-center space-x-4">
+          {/* Mobile button */}
+          <div className="lg:hidden flex items-center gap-3">
             {adminInfo && (
-              <span className="text-sm text-gray-200 hidden sm:block">
-                {adminInfo.name}
-              </span>
+              <div className="w-8 h-8 rounded-full bg-saffron text-base font-display flex items-center justify-center text-sm">
+                {(adminInfo.name || 'A').charAt(0).toUpperCase()}
+              </div>
             )}
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-gray-300 hover:text-white hover:bg-gray-800 focus:outline-none"
+              onClick={() => setOpen(!open)}
+              className="inline-flex items-center justify-center w-10 h-10 rounded-md border border-line text-floodlight"
+              aria-label="Menu"
             >
-              <svg
-                className="h-6 w-6"
-                stroke="currentColor"
-                fill="none"
-                viewBox="0 0 24 24"
-              >
-                {isMobileMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                )}
+              <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.2">
+                {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
               </svg>
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Mobile Navigation */}
-      {isMobileMenuOpen && (
-        <div className="lg:hidden bg-gray-800 border-t border-gray-700">
-          <div className="px-2 pt-2 pb-3 space-y-1">
-            {navLinks.map((link) => (
+        {open && (
+          <div className="lg:hidden border-t border-line py-4 grid grid-cols-2 gap-1">
+            {[...PRIMARY, ...SECONDARY].map((l) => (
               <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={`block px-3 py-2 rounded-md text-base font-medium transition-colors ${
-                  isActive(link.href)
-                    ? 'bg-red-600 text-white'
-                    : 'text-gray-300 hover:bg-gray-700 hover:text-white'
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className={`px-3 py-2.5 rounded-md text-sm ${
+                  isActive(l.href) ? 'text-base bg-lime' : 'text-floodlight hover:bg-surface'
                 }`}
               >
-                {link.label}
+                {l.label}
               </Link>
             ))}
             <button
               onClick={handleLogout}
-              className="block w-full text-left px-3 py-2 rounded-md text-base font-medium bg-red-600 hover:bg-red-700 text-white transition-colors"
+              className="col-span-2 mt-2 px-3 py-2.5 text-sm font-mono uppercase tracking-[0.16em] text-saffron border border-line rounded-md"
             >
-              Logout
+              ⎋ Sign out
             </button>
           </div>
-        </div>
-      )}
-    </nav>
+        )}
+      </div>
+    </header>
   );
 };
 
 export default AdminNav;
-

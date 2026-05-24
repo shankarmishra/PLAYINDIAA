@@ -331,250 +331,192 @@ const AdminDashboard = () => {
     return num.toString();
   };
 
+  const totalPending = stats.pendingCoaches + stats.pendingStores + stats.pendingDelivery;
+
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-base text-floodlight">
       <Head>
-        <title>Admin Dashboard - TeamUp India</title>
-        <meta name="description" content="Admin dashboard for TeamUp India platform management" />
+        <title>Overview — PlayIndia Admin</title>
+        <meta name="description" content="Operator overview for the PlayIndia control room" />
       </Head>
 
       <AdminNav adminInfo={adminInfo} />
 
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
-          <p className="text-gray-600">Manage the TeamUp India platform and monitor performance</p>
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
+        {/* Page header */}
+        <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ overview · {new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</div>
+            <h1 className="display text-floodlight text-5xl lg:text-6xl">
+              Control room.
+            </h1>
+            <p className="mt-3 text-floodlight/70 text-base">A live look at the network. Pending approvals get top billing.</p>
+          </div>
+          <button
+            onClick={fetchDashboardData}
+            disabled={loading}
+            className="btn-ghost !py-2.5 !px-4 text-xs disabled:opacity-50"
+          >
+            <svg viewBox="0 0 24 24" className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5" />
+            </svg>
+            Refresh
+          </button>
         </div>
 
         {error && (
-          <div className="bg-red-100 border-2 border-red-400 text-red-800 px-6 py-4 rounded-lg relative mb-4 shadow-md" role="alert">
-            <div className="flex items-start">
-              <svg className="w-6 h-6 text-red-600 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <div className="flex-1">
-                <p className="font-semibold mb-1">Error</p>
-                <p className="text-sm">{error}</p>
-                {error.includes('permission') && (
-                  <p className="text-xs mt-2 text-red-700">
-                    Please make sure you are logged in as an administrator with proper permissions.
-                  </p>
-                )}
-              </div>
-              <button 
-                onClick={fetchDashboardData} 
-                className="ml-4 text-red-800 hover:text-red-900 font-semibold underline text-sm"
-              >
-                Retry
-              </button>
+          <div role="alert" className="mb-8 flex gap-3 rounded-lg border border-saffron/40 bg-saffron/10 px-5 py-4 text-sm text-floodlight">
+            <svg viewBox="0 0 20 20" className="w-5 h-5 mt-0.5 flex-shrink-0 text-saffron" fill="currentColor">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM10 6v5M10 14v.01" clipRule="evenodd" />
+            </svg>
+            <div className="flex-1">
+              <p className="font-display uppercase text-xs tracking-wider text-saffron mb-1">Network error</p>
+              <p>{error}</p>
+              {error.includes('permission') && (
+                <p className="mt-2 text-xs text-muted">Ensure you’re signed in with an admin operator account.</p>
+              )}
             </div>
+            <button onClick={fetchDashboardData} className="link-athletic text-saffron flex-shrink-0">
+              Retry →
+            </button>
           </div>
         )}
 
         {loading ? (
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
-            <p className="mt-4 text-gray-600">Loading dashboard data...</p>
+          <div className="border border-line rounded-2xl py-20 text-center">
+            <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+            <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Polling the network…</p>
           </div>
         ) : (
           <>
-            {/* Stats Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-              <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-shadow">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">Total Users</h3>
-                <p className="text-3xl font-bold text-red-600 mb-1">{formatNumber(stats.totalUsers)}</p>
-                <p className="text-sm text-gray-600 font-medium">+{stats.todayUsers} today</p>
-              </div>
-              <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-shadow">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">Total Coaches</h3>
-                <p className="text-3xl font-bold text-green-600 mb-1">{formatNumber(stats.totalCoaches)}</p>
-                <p className="text-sm text-gray-600 font-medium">{stats.pendingCoaches} pending</p>
-              </div>
-              <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-shadow">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">Total Stores</h3>
-                <p className="text-3xl font-bold text-blue-600 mb-1">{formatNumber(stats.totalStores)}</p>
-                <p className="text-sm text-gray-600 font-medium">{stats.pendingStores} pending</p>
-              </div>
-              <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200 hover:shadow-lg transition-shadow">
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">Delivery Partners</h3>
-                <p className="text-3xl font-bold text-purple-600 mb-1">{formatNumber(stats.totalDelivery)}</p>
-                <p className="text-sm text-gray-600 font-medium">{stats.pendingDelivery} pending</p>
-              </div>
+            {/* Scoreboard */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden mb-10">
+              <StatCell index="S01" label="Players" value={formatNumber(stats.totalUsers)} sub={`+${stats.todayUsers} today`} tone="lime" />
+              <StatCell index="S02" label="Coaches" value={formatNumber(stats.totalCoaches)} sub={`${stats.pendingCoaches} in queue`} tone={stats.pendingCoaches > 0 ? 'saffron' : 'lime'} />
+              <StatCell index="S03" label="Stores" value={formatNumber(stats.totalStores)} sub={`${stats.pendingStores} in queue`} tone={stats.pendingStores > 0 ? 'saffron' : 'lime'} />
+              <StatCell index="S04" label="Delivery" value={formatNumber(stats.totalDelivery)} sub={`${stats.pendingDelivery} in queue`} tone={stats.pendingDelivery > 0 ? 'saffron' : 'lime'} />
             </div>
 
-            {/* Platform Metrics */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-              <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                <h3 className="text-lg font-semibold text-gray-800 mb-4">Daily Activity</h3>
-                <div className="space-y-4">
+            <div className="grid lg:grid-cols-3 gap-5 mb-10">
+              {/* Daily activity */}
+              <div className="lg:col-span-2 card p-6 lg:p-8">
+                <div className="flex items-center justify-between mb-6">
                   <div>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-gray-700 font-medium">New Users</span>
-                      <span className="text-gray-900 font-semibold">{stats.todayUsers}</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2.5">
-                      <div 
-                        className="bg-red-600 h-2.5 rounded-full transition-all duration-300" 
-                        style={{width: `${Math.min((stats.todayUsers / 100) * 100, 100)}%`}}
-                      ></div>
-                    </div>
+                    <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ today</div>
+                    <h3 className="mt-1 font-display text-floodlight text-2xl">Daily activity</h3>
                   </div>
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-gray-700 font-medium">Bookings</span>
-                      <span className="text-gray-900 font-semibold">{stats.todayBookings}</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2.5">
-                      <div 
-                        className="bg-green-600 h-2.5 rounded-full transition-all duration-300" 
-                        style={{width: `${Math.min((stats.todayBookings / 100) * 100, 100)}%`}}
-                      ></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-gray-700 font-medium">Orders</span>
-                      <span className="text-gray-900 font-semibold">{stats.todayOrders}</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2.5">
-                      <div 
-                        className="bg-blue-600 h-2.5 rounded-full transition-all duration-300" 
-                        style={{width: `${Math.min((stats.todayOrders / 100) * 100, 100)}%`}}
-                      ></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span className="text-gray-700 font-medium">Deliveries</span>
-                      <span className="text-gray-900 font-semibold">{stats.todayDeliveries}</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2.5">
-                      <div 
-                        className="bg-purple-600 h-2.5 rounded-full transition-all duration-300" 
-                        style={{width: `${Math.min((stats.todayDeliveries / 100) * 100, 100)}%`}}
-                      ></div>
-                    </div>
-                  </div>
+                </div>
+                <div className="space-y-5">
+                  <MeterRow label="New users" value={stats.todayUsers} max={100} tone="lime" />
+                  <MeterRow label="Bookings" value={stats.todayBookings} max={100} tone="lime" />
+                  <MeterRow label="Orders" value={stats.todayOrders} max={100} tone="saffron" />
+                  <MeterRow label="Deliveries" value={stats.todayDeliveries} max={100} tone="saffron" />
                 </div>
               </div>
 
-              <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200">
-                <h3 className="text-lg font-semibold text-gray-800 mb-4">Pending Approvals</h3>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                    <span className="text-gray-700 font-medium">Coach Registrations</span>
-                    <span className="bg-yellow-100 text-yellow-800 text-sm font-semibold px-3 py-1 rounded-full border border-yellow-300">
-                      {stats.pendingCoaches}
-                    </span>
+              {/* Pending queue */}
+              <div className="card p-6 lg:p-8 relative overflow-hidden">
+                {totalPending > 0 && (
+                  <div className="absolute top-4 right-4 chip" style={{ borderColor: 'var(--color-saffron)', background: 'rgba(255,107,53,0.08)' }}>
+                    <span className="chip-dot" style={{ background: 'var(--color-saffron)', boxShadow: '0 0 10px var(--color-saffron)' }} />
+                    {totalPending} waiting
                   </div>
-                  <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                    <span className="text-gray-700 font-medium">Store Registrations</span>
-                    <span className="bg-yellow-100 text-yellow-800 text-sm font-semibold px-3 py-1 rounded-full border border-yellow-300">
-                      {stats.pendingStores}
-                    </span>
-                  </div>
-                  <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                    <span className="text-gray-700 font-medium">Delivery Registrations</span>
-                    <span className="bg-yellow-100 text-yellow-800 text-sm font-semibold px-3 py-1 rounded-full border border-yellow-300">
-                      {stats.pendingDelivery}
-                    </span>
-                  </div>
-                  <div className="pt-4">
-                    <Link href="/admin/approvals" className="text-red-600 hover:text-red-700 font-semibold transition-colors inline-flex items-center">
-                      Review All Approvals →
-                    </Link>
-                  </div>
+                )}
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ queue</div>
+                <h3 className="mt-1 font-display text-floodlight text-2xl">Approvals</h3>
+
+                <div className="mt-6 space-y-3">
+                  {[
+                    { label: 'Coaches', count: stats.pendingCoaches },
+                    { label: 'Stores', count: stats.pendingStores },
+                    { label: 'Delivery', count: stats.pendingDelivery },
+                  ].map((row) => (
+                    <div key={row.label} className="flex items-center justify-between py-2.5 border-b border-line last:border-0">
+                      <span className="text-floodlight">{row.label}</span>
+                      <span className={`font-display tnum text-xl ${row.count > 0 ? 'text-saffron' : 'text-muted'}`}>
+                        {String(row.count).padStart(2, '0')}
+                      </span>
+                    </div>
+                  ))}
                 </div>
-              </div>
-            </div>
 
-            {/* Quick Actions */}
-            <div className="mb-8">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <Link href="/admin/approvals" className="bg-white border-2 border-gray-200 hover:border-red-500 hover:bg-red-50 p-6 rounded-xl text-center transition-all duration-300 shadow-sm hover:shadow-md">
-                  <div className="text-3xl mb-3">✅</div>
-                  <h3 className="font-semibold text-gray-800">Approvals</h3>
-                  <p className="text-sm text-gray-600 mt-1">Review pending</p>
-                </Link>
-                <Link href="/admin/users" className="bg-white border-2 border-gray-200 hover:border-blue-500 hover:bg-blue-50 p-6 rounded-xl text-center transition-all duration-300 shadow-sm hover:shadow-md">
-                  <div className="text-3xl mb-3">👥</div>
-                  <h3 className="font-semibold text-gray-800">User Management</h3>
-                  <p className="text-sm text-gray-600 mt-1">Manage users</p>
-                </Link>
-                <Link href="/admin/shop" className="bg-white border-2 border-gray-200 hover:border-green-500 hover:bg-green-50 p-6 rounded-xl text-center transition-all duration-300 shadow-sm hover:shadow-md">
-                  <div className="text-4xl mb-3">🛍️</div>
-                  <h3 className="font-bold text-lg mb-1">Shop Management</h3>
-                  <p className="text-sm text-gray-600">Manage products, orders & revenue</p>
-                </Link>
-                <Link href="/admin/cms" className="bg-white border-2 border-gray-200 hover:border-green-500 hover:bg-green-50 p-6 rounded-xl text-center transition-all duration-300 shadow-sm hover:shadow-md">
-                  <div className="text-3xl mb-3">📝</div>
-                  <h3 className="font-semibold text-gray-800">Content Management</h3>
-                  <p className="text-sm text-gray-600 mt-1">Manage content</p>
-                </Link>
-                <Link href="/admin/analytics" className="bg-white border-2 border-gray-200 hover:border-purple-500 hover:bg-purple-50 p-6 rounded-xl text-center transition-all duration-300 shadow-sm hover:shadow-md">
-                  <div className="text-3xl mb-3">📊</div>
-                  <h3 className="font-semibold text-gray-800">Analytics</h3>
-                  <p className="text-sm text-gray-600 mt-1">View reports</p>
+                <Link href="/admin/approvals" className="mt-5 inline-flex link-athletic text-lime">
+                  Open queue →
                 </Link>
               </div>
             </div>
 
-            {/* Recent Activity */}
+            {/* Quick actions */}
+            <div className="mb-10">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-4">/ quick actions</div>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+                {[
+                  { href: '/admin/approvals', label: 'Approvals', icon: 'M9 11 12 14 22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11' },
+                  { href: '/admin/users', label: 'Users', icon: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75' },
+                  { href: '/admin/shop', label: 'Shop', icon: 'M5 9h22l-2 16H7L5 9ZM11 9V6a5 5 0 0 1 10 0v3' },
+                  { href: '/admin/cms', label: 'CMS', icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6ZM14 2v6h6M8 13h8M8 17h8' },
+                  { href: '/admin/analytics', label: 'Analytics', icon: 'M5 26V8M5 26h22M9 22l5-6 4 4 8-10' },
+                ].map((a) => (
+                  <Link key={a.href} href={a.href} className="card p-5 group">
+                    <svg viewBox="0 0 32 32" className="w-6 h-6 text-lime group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <path d={a.icon} />
+                    </svg>
+                    <div className="mt-3 font-display text-floodlight text-base">{a.label}</div>
+                    <div className="mt-1 font-mono text-[10px] text-muted uppercase tracking-[0.18em]">Open →</div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Recent feed */}
             <div>
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-xl font-bold text-gray-900">Recent Platform Activity</h2>
-                <button 
-                  onClick={fetchDashboardData}
-                  className="text-sm text-red-600 hover:underline"
-                >
-                  Refresh
-                </button>
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ live feed</div>
+                  <h2 className="mt-1 font-display text-floodlight text-2xl">Last 10 events</h2>
+                </div>
               </div>
-              <div className="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
-                <table className="min-w-full divide-y divide-gray-200">
-                  <thead className="bg-gray-50">
-                    <tr>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Activity</th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">User</th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Time</th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Status</th>
-                      <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Action</th>
+              <div className="card overflow-hidden">
+                <table className="min-w-full">
+                  <thead>
+                    <tr className="border-b border-line">
+                      {['Event', 'Operator', 'Time', 'Status', ''].map((h) => (
+                        <th key={h} className="px-5 py-3 text-left text-[10px] font-mono uppercase tracking-[0.22em] text-muted">
+                          {h}
+                        </th>
+                      ))}
                     </tr>
                   </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
-                    {recentActivity.length > 0 ? (
-                      recentActivity.map((activity) => (
-                        <tr key={activity._id} className="hover:bg-gray-50 transition-colors">
-                          <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{activity.activity}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">{activity.user}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{activity.time}</td>
-                          <td className="px-6 py-4 whitespace-nowrap">
-                            <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full border ${
-                              activity.status === 'pending' ? 'bg-yellow-100 text-yellow-800 border-yellow-300' :
-                              activity.status === 'active' ? 'bg-green-100 text-green-800 border-green-300' :
-                              activity.status === 'rejected' ? 'bg-red-100 text-red-800 border-red-300' :
-                              'bg-blue-100 text-blue-800 border-blue-300'
-                            }`}>
-                              {activity.status}
-                            </span>
-                          </td>
-                          <td className="px-6 py-4 whitespace-nowrap">
-                            {activity.status === 'pending' && (
-                              <Link 
-                                href={`/admin/approvals?type=${activity.type}`}
-                                className="text-red-600 hover:text-red-700 font-semibold text-sm transition-colors"
-                              >
-                                Review
-                              </Link>
-                            )}
-                          </td>
-                        </tr>
-                      ))
-                    ) : (
+                  <tbody>
+                    {recentActivity.length > 0 ? recentActivity.map((a) => (
+                      <tr key={a._id} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
+                        <td className="px-5 py-3.5 text-sm text-floodlight">{a.activity}</td>
+                        <td className="px-5 py-3.5 text-sm text-floodlight">{a.user}</td>
+                        <td className="px-5 py-3.5 text-xs font-mono text-muted">{a.time}</td>
+                        <td className="px-5 py-3.5">
+                          <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
+                            a.status === 'Pending' ? 'border-saffron/40 text-saffron bg-saffron/10' :
+                            a.status === 'Approved' || a.status === 'active' ? 'border-lime/40 text-lime bg-lime/10' :
+                            a.status === 'rejected' ? 'border-saffron/40 text-saffron bg-saffron/10' :
+                            'border-line text-floodlight'
+                          }`}>
+                            <span className="w-1 h-1 rounded-full bg-current" />
+                            {a.status}
+                          </span>
+                        </td>
+                        <td className="px-5 py-3.5 text-right">
+                          {a.status === 'Pending' && (
+                            <Link href={`/admin/approvals?type=${a.type}`} className="link-athletic text-lime">
+                              Review →
+                            </Link>
+                          )}
+                        </td>
+                      </tr>
+                    )) : (
                       <tr>
-                        <td colSpan={5} className="px-6 py-4 text-center text-gray-500 font-medium">
-                          No recent activity
+                        <td colSpan={5} className="px-5 py-12 text-center">
+                          <div className="text-muted font-mono text-xs uppercase tracking-[0.22em]">No events yet</div>
+                          <div className="mt-2 text-floodlight/60 text-sm">Activity will appear here as it happens</div>
                         </td>
                       </tr>
                     )}
@@ -588,5 +530,38 @@ const AdminDashboard = () => {
     </div>
   );
 };
+
+const StatCell: React.FC<{ index: string; label: string; value: string; sub: string; tone: 'lime' | 'saffron' }> = ({
+  index, label, value, sub, tone
+}) => (
+  <div className="relative bg-base p-6 lg:p-7 group hover:bg-surface/30 transition-colors">
+    <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+      {index} · {sub}
+    </div>
+    <div className={`mt-4 font-display tnum text-4xl lg:text-6xl leading-none ${tone === 'saffron' ? 'text-saffron' : 'text-floodlight'}`}>
+      {value}
+    </div>
+    <div className="mt-3 text-floodlight/75 text-sm">{label}</div>
+    <div className={`mt-5 h-px bg-line transition-colors ${tone === 'saffron' ? 'group-hover:bg-saffron' : 'group-hover:bg-lime'}`} />
+  </div>
+);
+
+const MeterRow: React.FC<{ label: string; value: number; max: number; tone: 'lime' | 'saffron' }> = ({ label, value, max, tone }) => (
+  <div>
+    <div className="flex items-baseline justify-between mb-2">
+      <span className="text-sm text-floodlight">{label}</span>
+      <span className="font-display tnum text-xl text-floodlight">{value}</span>
+    </div>
+    <div className="h-1.5 bg-line rounded-full overflow-hidden">
+      <div
+        className="h-full rounded-full transition-all duration-500"
+        style={{
+          width: `${Math.min((value / max) * 100, 100)}%`,
+          background: tone === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)',
+        }}
+      />
+    </div>
+  </div>
+);
 
 export default AdminDashboard;

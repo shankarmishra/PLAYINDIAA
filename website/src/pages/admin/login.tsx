@@ -82,79 +82,117 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 flex items-center justify-center px-6">
+    <div className="relative min-h-screen bg-base text-floodlight flex items-center justify-center px-5 overflow-hidden">
       <Head>
-        <title>Admin Login - TeamUp India</title>
-        <meta name="description" content="Admin login for TeamUp India platform" />
+        <title>Control room — PlayIndia Admin</title>
+        <meta name="description" content="Admin sign-in for the PlayIndia platform" />
       </Head>
 
-      <div className="max-w-md w-full">
-        <div className="bg-white rounded-lg shadow-2xl p-8">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Admin Login</h1>
-            <p className="text-gray-600">TeamUp India Admin Portal</p>
-            <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-              <p className="text-sm text-blue-800 font-medium">Default Credentials:</p>
-              <p className="text-xs text-blue-700 mt-1">Email: admin@playindia.com</p>
-              <p className="text-xs text-blue-700">Password: admin123</p>
-            </div>
-            <div className="mt-3 p-2 bg-yellow-50 border border-yellow-200 rounded text-xs text-yellow-800">
-              <p className="font-medium">⚠️ Backend URL: {BACKEND_API_URL}</p>
-              <p className="mt-1">Make sure the backend server is running!</p>
-            </div>
+      <div className="floodlight absolute inset-0" aria-hidden="true" />
+      <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
+
+      {/* Diagonal sliver */}
+      <div className="absolute top-0 right-0 w-1/2 h-2 bg-saffron" aria-hidden="true" />
+      <div className="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-lime" aria-hidden="true" />
+      <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-lime" aria-hidden="true" />
+
+      <div className="relative max-w-md w-full">
+        {/* Floating brand */}
+        <div className="text-center mb-7">
+          <div className="inline-flex items-center gap-2 chip mb-5" style={{ borderColor: 'var(--color-saffron)' }}>
+            <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />
+            Restricted area
           </div>
-          
+          <h1 className="display-tight text-floodlight text-5xl leading-[0.86]">
+            Control
+            <br />
+            <span className="text-saffron">room.</span>
+          </h1>
+          <p className="mt-3 text-muted text-sm font-mono uppercase tracking-[0.18em]">PlayIndia / operator sign-in</p>
+        </div>
+
+        <div className="card p-7">
           {error && (
-            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
-              <span className="block sm:inline">{error}</span>
+            <div role="alert" className="mb-5 flex gap-3 rounded-lg border border-saffron/40 bg-saffron/10 px-4 py-3 text-sm text-floodlight">
+              <svg viewBox="0 0 20 20" className="w-5 h-5 mt-0.5 flex-shrink-0 text-saffron" fill="currentColor">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.7 7.3a1 1 0 00-1.4 1.4L8.6 10l-1.3 1.3a1 1 0 101.4 1.4L10 11.4l1.3 1.3a1 1 0 001.4-1.4L11.4 10l1.3-1.3a1 1 0 00-1.4-1.4L10 8.6 8.7 7.3z" clipRule="evenodd" />
+              </svg>
+              <span>{error}</span>
             </div>
           )}
-          
-          <form onSubmit={handleLogin}>
-            <div className="mb-6">
-              <label htmlFor="admin-email" className="block text-gray-700 font-semibold mb-2">Email Address *</label>
+
+          <form onSubmit={handleLogin} className="space-y-5">
+            <div>
+              <label htmlFor="admin-email" className="block mb-2 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
+                Operator email
+              </label>
               <input
                 id="admin-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition bg-white text-gray-900"
                 placeholder="admin@playindia.com"
+                className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition"
               />
             </div>
-            
-            <div className="mb-6">
-              <label htmlFor="admin-password" className="block text-gray-700 font-semibold mb-2">Password *</label>
+
+            <div>
+              <label htmlFor="admin-password" className="block mb-2 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
+                Pass-key
+              </label>
               <input
                 id="admin-password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition bg-white text-gray-900"
-                placeholder="Enter your password"
+                placeholder="••••••••"
+                className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition"
               />
             </div>
-            
+
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-red-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-red-700 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
+              className="w-full inline-flex items-center justify-center gap-2.5 py-3.5 px-5 rounded-full bg-saffron text-base font-display text-sm uppercase tracking-[0.04em] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_40px_-10px_rgba(255,107,53,0.6)] disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading ? 'Logging in...' : 'Login to Admin Dashboard'}
+              {loading ? (
+                <>
+                  <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-30" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
+                    <path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.4 0 0 5.4 0 12h4z" />
+                  </svg>
+                  Authenticating
+                </>
+              ) : (
+                <>
+                  Enter the control room
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </>
+              )}
             </button>
           </form>
-          
-          <div className="mt-6 text-center">
-            <Link href="/login" className="text-gray-600 hover:text-red-600 transition">
-              ← Back to User Login
-            </Link>
+
+          <div className="mt-6 pt-5 border-t border-line text-xs font-mono tracking-wider text-muted space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span>Backend node</span>
+              <span className="text-floodlight truncate ml-2">{BACKEND_API_URL.replace(/^https?:\/\//, '')}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span>Default access</span>
+              <span className="text-floodlight">admin@playindia.com · admin123</span>
+            </div>
           </div>
         </div>
-        
-        <div className="mt-6 text-center text-white text-sm">
-          <p>Authorized personnel only</p>
+
+        <div className="mt-6 flex items-center justify-between text-xs text-muted">
+          <Link href="/login" className="hover:text-lime transition-colors">
+            ← Player / coach login
+          </Link>
+          <span className="font-mono uppercase tracking-[0.18em]">Authorised personnel only</span>
         </div>
       </div>
     </div>
