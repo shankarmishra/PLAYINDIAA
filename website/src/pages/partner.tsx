@@ -107,7 +107,7 @@ const PartnerPage = () => {
             <h1 className="lg:col-span-8 display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
               Saath
               <br />
-              <span className="text-lime">khelte</span>
+              <span className="text-saffron">khelte</span>
               <br />
               hain.
             </h1>
@@ -136,7 +136,7 @@ const PartnerPage = () => {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
           <div className="grid lg:grid-cols-12 gap-10 mb-14 items-end">
             <div className="lg:col-span-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ four tracks</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ four tracks</div>
               <h2 className="display text-floodlight text-5xl lg:text-7xl leading-[0.92]">
                 Pick where
                 <br />
@@ -204,11 +204,11 @@ const PartnerPage = () => {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
           <div className="grid lg:grid-cols-12 gap-10 mb-12 items-end">
             <div className="lg:col-span-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ from intro to live</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ from intro to live</div>
               <h2 className="display text-floodlight text-5xl lg:text-7xl leading-[0.92]">
                 12 days,
                 <br />
-                <span className="text-lime">door-to-door.</span>
+                <span className="text-saffron">door-to-door.</span>
               </h2>
             </div>
             <p className="lg:col-span-5 text-floodlight/75 text-base leading-relaxed">
@@ -224,7 +224,7 @@ const PartnerPage = () => {
               { d: 'Day 10-12', t: 'Go live', b: 'Listing flips live in discovery. First bookings within hours typically. We co-monitor the first week.' },
             ].map((s, i) => (
               <li key={s.t} className="bg-surface p-6 lg:p-7 hover:bg-surface-2 transition-colors">
-                <div className="font-display tnum text-lime text-3xl leading-none">0{i + 1}</div>
+                <div className="font-display tnum text-saffron text-3xl leading-none">0{i + 1}</div>
                 <div className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted">{s.d}</div>
                 <h3 className="mt-1 font-display text-floodlight text-xl">{s.t}</h3>
                 <p className="mt-2 text-floodlight/70 text-sm leading-relaxed">{s.b}</p>
@@ -238,7 +238,7 @@ const PartnerPage = () => {
       <section id="talk" className="relative bg-base border-t border-line">
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5">
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ talk to us</div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ talk to us</div>
             <h2 className="display text-floodlight text-4xl lg:text-6xl leading-[0.92] mb-6">
               Drop a note.
               <br />
@@ -268,11 +268,11 @@ const PartnerPage = () => {
               {sent ? (
                 <div className="text-center py-8">
                   <div className="w-16 h-16 rounded-full bg-lime/15 border border-lime/40 flex items-center justify-center mx-auto mb-6">
-                    <svg viewBox="0 0 24 24" className="w-8 h-8 text-lime" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <svg viewBox="0 0 24 24" className="w-8 h-8 text-saffron" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="m5 12 5 5L20 7" />
                     </svg>
                   </div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-2">/ received</div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-2">/ received</div>
                   <h3 className="font-display text-floodlight text-3xl mb-3">Got it. Catch up soon.</h3>
                   <p className="text-floodlight/70 text-sm max-w-md mx-auto">
                     A partner manager from your city will write back to{' '}
@@ -282,7 +282,7 @@ const PartnerPage = () => {
                 </div>
               ) : (
                 <>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-1">/ enquiry</div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-1">/ enquiry</div>
                   <h3 className="font-display text-floodlight text-3xl mb-7">Start the conversation</h3>
                   <form onSubmit={submit} className="space-y-5">
                     <div className="grid sm:grid-cols-2 gap-5">

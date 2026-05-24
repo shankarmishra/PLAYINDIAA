@@ -46,7 +46,7 @@ const PrivacyPage = () => {
             <h1 className="lg:col-span-8 display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
               Privacy,
               <br />
-              <span className="text-lime">honestly</span>
+              <span className="text-saffron">honestly</span>
               <br />
               written.
             </h1>
@@ -58,9 +58,9 @@ const PrivacyPage = () => {
           </div>
 
           <div className="mt-12 flex flex-wrap items-center gap-6 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
-            <span><span className="text-lime">effective</span> · {EFFECTIVE_DATE}</span>
+            <span><span className="text-saffron">effective</span> · {EFFECTIVE_DATE}</span>
             <span className="opacity-30">·</span>
-            <span><span className="text-lime">last updated</span> · {LAST_UPDATED}</span>
+            <span><span className="text-saffron">last updated</span> · {LAST_UPDATED}</span>
             <span className="opacity-30">·</span>
             <span>governed by Indian law · Mumbai jurisdiction</span>
           </div>
@@ -73,20 +73,20 @@ const PrivacyPage = () => {
           {/* TOC */}
           <aside className="lg:col-span-4">
             <div className="card p-6 lg:sticky lg:top-24">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-4">/ contents</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-4">/ contents</div>
               <ol className="space-y-2.5">
                 {TOC.map((t) => (
                   <li key={t.id}>
                     <a href={`#${t.id}`} className="flex items-baseline gap-3 group">
-                      <span className="font-display tnum text-muted text-sm group-hover:text-lime transition w-8">{t.n}</span>
-                      <span className="text-floodlight/80 group-hover:text-lime text-sm transition">{t.label}</span>
+                      <span className="font-display tnum text-muted text-sm group-hover:text-saffron transition w-8">{t.n}</span>
+                      <span className="text-floodlight/80 group-hover:text-saffron text-sm transition">{t.label}</span>
                     </a>
                   </li>
                 ))}
               </ol>
               <div className="mt-6 pt-5 border-t border-line text-xs text-muted leading-relaxed">
                 Questions? Email{' '}
-                <a href="mailto:privacy@playindia.com" className="text-lime hover:underline font-mono">privacy@playindia.com</a>
+                <a href="mailto:privacy@playindia.com" className="text-saffron hover:underline font-mono">privacy@playindia.com</a>
               </div>
             </div>
           </aside>
@@ -174,7 +174,7 @@ const PrivacyPage = () => {
               ]} />
               <P>
                 To exercise any of these rights, write to{' '}
-                <a href="mailto:privacy@playindia.com" className="text-lime font-mono hover:underline">privacy@playindia.com</a>{' '}
+                <a href="mailto:privacy@playindia.com" className="text-saffron font-mono hover:underline">privacy@playindia.com</a>{' '}
                 from the email registered with your account. We respond within 30 days.
               </P>
             </Section>
@@ -187,11 +187,11 @@ const PrivacyPage = () => {
 
             <Section id="s9" n="09" title="Security">
               <P>
-                Data in transit is protected by TLS 1.3. Data at rest is encrypted using AES-256. Access to production systems is restricted by role, MFA-gated, and audit-logged. We run quarterly penetration tests and publish an annual security summary to <span className="text-lime font-mono">/security</span>.
+                Data in transit is protected by TLS 1.3. Data at rest is encrypted using AES-256. Access to production systems is restricted by role, MFA-gated, and audit-logged. We run quarterly penetration tests and publish an annual security summary to <span className="text-saffron font-mono">/security</span>.
               </P>
               <P>
                 No system is unbreakable. If you suspect your account is compromised, write to{' '}
-                <a href="mailto:security@playindia.com" className="text-lime font-mono hover:underline">security@playindia.com</a>{' '}
+                <a href="mailto:security@playindia.com" className="text-saffron font-mono hover:underline">security@playindia.com</a>{' '}
                 immediately and we will lock the account within 1 hour during IST business hours.
               </P>
             </Section>
@@ -207,14 +207,14 @@ const PrivacyPage = () => {
                 In accordance with the IT Act 2000 and the DPDP Act 2023, we have appointed a grievance officer:
               </P>
               <div className="mt-4 card p-5 lg:p-6 not-prose">
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ grievance officer</div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ grievance officer</div>
                 <div className="font-display text-floodlight text-lg">Ms. Anjali Deshpande</div>
                 <div className="mt-3 space-y-1 text-floodlight/80 text-sm">
                   <div>PlayIndia Sports Networks Pvt. Ltd.</div>
                   <div>3rd Floor, Sundar Chambers, Marine Lines</div>
                   <div>Mumbai 400002, Maharashtra, India</div>
                   <div className="pt-2">
-                    <a href="mailto:grievance@playindia.com" className="text-lime hover:underline font-mono">grievance@playindia.com</a>
+                    <a href="mailto:grievance@playindia.com" className="text-saffron hover:underline font-mono">grievance@playindia.com</a>
                   </div>
                   <div>Phone · +91 22 6100 1100 · Mon-Fri · 10:00–18:00 IST</div>
                 </div>
@@ -230,8 +230,8 @@ const PrivacyPage = () => {
                 / end of policy · v 3.2
               </div>
               <div className="flex flex-wrap gap-3">
-                <Link href="/terms" className="link-athletic text-lime">Terms of service →</Link>
-                <Link href="/refund-policy" className="link-athletic text-lime">Refund policy →</Link>
+                <Link href="/terms" className="link-athletic text-saffron">Terms of service →</Link>
+                <Link href="/refund-policy" className="link-athletic text-saffron">Refund policy →</Link>
               </div>
             </div>
           </article>
@@ -244,7 +244,7 @@ const PrivacyPage = () => {
 const Section: React.FC<{ id: string; n: string; title: string; children: React.ReactNode }> = ({ id, n, title, children }) => (
   <section id={id} className="scroll-mt-24">
     <div className="flex items-baseline gap-5 mb-5">
-      <span className="font-display text-lime text-3xl tnum leading-none">{n}</span>
+      <span className="font-display text-saffron text-3xl tnum leading-none">{n}</span>
       <h2 className="font-display text-floodlight text-3xl lg:text-4xl leading-tight">{title}</h2>
     </div>
     <div className="space-y-4 text-floodlight/80 text-[15px] leading-relaxed pl-0 lg:pl-12">

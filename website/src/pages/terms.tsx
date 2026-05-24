@@ -49,7 +49,7 @@ const TermsPage = () => {
               <br />
               of the
               <br />
-              <span className="text-lime">field.</span>
+              <span className="text-saffron">field.</span>
             </h1>
             <p className="lg:col-span-4 text-floodlight/80 text-base leading-relaxed">
               The contract between you and PlayIndia. We have stripped out the corporate fog where we could; the legal teeth that remain are because Indian regulators need them.
@@ -57,9 +57,9 @@ const TermsPage = () => {
           </div>
 
           <div className="mt-12 flex flex-wrap items-center gap-6 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
-            <span><span className="text-lime">effective</span> · {EFFECTIVE_DATE}</span>
+            <span><span className="text-saffron">effective</span> · {EFFECTIVE_DATE}</span>
             <span className="opacity-30">·</span>
-            <span><span className="text-lime">last updated</span> · {LAST_UPDATED}</span>
+            <span><span className="text-saffron">last updated</span> · {LAST_UPDATED}</span>
             <span className="opacity-30">·</span>
             <span>governed by Indian law · Mumbai jurisdiction</span>
           </div>
@@ -72,20 +72,20 @@ const TermsPage = () => {
           {/* TOC */}
           <aside className="lg:col-span-4">
             <div className="card p-6 lg:sticky lg:top-24">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-4">/ contents</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-4">/ contents</div>
               <ol className="space-y-2.5">
                 {TOC.map((t) => (
                   <li key={t.id}>
                     <a href={`#${t.id}`} className="flex items-baseline gap-3 group">
-                      <span className="font-display tnum text-muted text-sm group-hover:text-lime transition w-8">{t.n}</span>
-                      <span className="text-floodlight/80 group-hover:text-lime text-sm transition">{t.label}</span>
+                      <span className="font-display tnum text-muted text-sm group-hover:text-saffron transition w-8">{t.n}</span>
+                      <span className="text-floodlight/80 group-hover:text-saffron text-sm transition">{t.label}</span>
                     </a>
                   </li>
                 ))}
               </ol>
               <div className="mt-6 pt-5 border-t border-line text-xs text-muted leading-relaxed">
                 Disputes? Email{' '}
-                <a href="mailto:legal@playindia.com" className="text-lime hover:underline font-mono">legal@playindia.com</a>
+                <a href="mailto:legal@playindia.com" className="text-saffron hover:underline font-mono">legal@playindia.com</a>
               </div>
             </div>
           </aside>
@@ -95,7 +95,7 @@ const TermsPage = () => {
 
             <Section id="a1" n="01" title="Acceptance & eligibility">
               <P>
-                By creating an account, downloading our app or otherwise using the PlayIndia Platform, you confirm that you have read, understood and agreed to these Terms, our <Link href="/privacy" className="text-lime hover:underline">Privacy Policy</Link> and our <Link href="/refund-policy" className="text-lime hover:underline">Refund Policy</Link>. If you do not agree, please do not use the Platform.
+                By creating an account, downloading our app or otherwise using the PlayIndia Platform, you confirm that you have read, understood and agreed to these Terms, our <Link href="/privacy" className="text-saffron hover:underline">Privacy Policy</Link> and our <Link href="/refund-policy" className="text-saffron hover:underline">Refund Policy</Link>. If you do not agree, please do not use the Platform.
               </P>
               <P>
                 You may use the Platform if you are at least 18 years old and competent to contract under Indian law. Minors between 13 and 18 may use the Platform only with verifiable consent from a parent or guardian. Persons below 13 may not use the Platform.
@@ -158,7 +158,7 @@ const TermsPage = () => {
 
             <Section id="a7" n="07" title="Cancellations & refunds">
               <P>
-                Cancellation timelines and refund eligibility differ by product (coach session, PlayPoint, tournament entry, store order, wallet credit). The complete schedule is published at <Link href="/refund-policy" className="text-lime hover:underline">/refund-policy</Link> and incorporated by reference into these Terms.
+                Cancellation timelines and refund eligibility differ by product (coach session, PlayPoint, tournament entry, store order, wallet credit). The complete schedule is published at <Link href="/refund-policy" className="text-saffron hover:underline">/refund-policy</Link> and incorporated by reference into these Terms.
               </P>
             </Section>
 
@@ -217,7 +217,7 @@ const TermsPage = () => {
                   <div>Mumbai 400002, Maharashtra, India</div>
                   <div>CIN · U74999MH2025PTC123456</div>
                   <div className="pt-2">
-                    <a href="mailto:legal@playindia.com" className="text-lime hover:underline font-mono">legal@playindia.com</a>
+                    <a href="mailto:legal@playindia.com" className="text-saffron hover:underline font-mono">legal@playindia.com</a>
                   </div>
                 </div>
               </div>
@@ -228,8 +228,8 @@ const TermsPage = () => {
                 / end of terms · v 3.2
               </div>
               <div className="flex flex-wrap gap-3">
-                <Link href="/privacy" className="link-athletic text-lime">Privacy policy →</Link>
-                <Link href="/refund-policy" className="link-athletic text-lime">Refund policy →</Link>
+                <Link href="/privacy" className="link-athletic text-saffron">Privacy policy →</Link>
+                <Link href="/refund-policy" className="link-athletic text-saffron">Refund policy →</Link>
               </div>
             </div>
           </article>
@@ -242,7 +242,7 @@ const TermsPage = () => {
 const Section: React.FC<{ id: string; n: string; title: string; children: React.ReactNode }> = ({ id, n, title, children }) => (
   <section id={id} className="scroll-mt-24">
     <div className="flex items-baseline gap-5 mb-5">
-      <span className="font-display text-lime text-3xl tnum leading-none">{n}</span>
+      <span className="font-display text-saffron text-3xl tnum leading-none">{n}</span>
       <h2 className="font-display text-floodlight text-3xl lg:text-4xl leading-tight">{title}</h2>
     </div>
     <div className="space-y-4 text-floodlight/80 text-[15px] leading-relaxed pl-0 lg:pl-12">

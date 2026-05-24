@@ -125,7 +125,7 @@ const HelpPage = () => {
             <h1 className="lg:col-span-8 display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
               Stuck?
               <br />
-              <span className="text-lime">Pakad lo</span>
+              <span className="text-saffron">Pakad lo</span>
               <br />
               the answer.
             </h1>
@@ -137,7 +137,7 @@ const HelpPage = () => {
           {/* Search bar (cosmetic) */}
           <div className="mt-12 card p-3 lg:p-4 max-w-3xl">
             <div className="flex items-center gap-3 px-3 lg:px-4">
-              <svg viewBox="0 0 24 24" className="w-5 h-5 lg:w-6 lg:h-6 text-lime" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg viewBox="0 0 24 24" className="w-5 h-5 lg:w-6 lg:h-6 text-saffron" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
               </svg>
               <input
@@ -159,7 +159,7 @@ const HelpPage = () => {
                 <button
                   key={t}
                   onClick={() => setQuery(t)}
-                  className="px-2 py-0.5 rounded-full border border-line hover:border-lime hover:text-lime transition"
+                  className="px-2 py-0.5 rounded-full border border-line hover:border-lime hover:text-saffron transition"
                 >
                   {t}
                 </button>
@@ -174,7 +174,7 @@ const HelpPage = () => {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
           <div className="grid lg:grid-cols-12 gap-10 items-end mb-12">
             <div className="lg:col-span-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ topics</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ topics</div>
               <h2 className="display text-floodlight text-4xl lg:text-6xl">
                 Pick a
                 <br />
@@ -201,10 +201,10 @@ const HelpPage = () => {
                 <ul className="mt-5 space-y-2">
                   {c.topics.map((t) => (
                     <li key={t} className="flex items-center gap-2 text-sm text-floodlight/85 group/topic">
-                      <svg viewBox="0 0 24 24" className="w-3 h-3 text-muted group-hover/topic:text-lime transition" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <svg viewBox="0 0 24 24" className="w-3 h-3 text-muted group-hover/topic:text-saffron transition" fill="none" stroke="currentColor" strokeWidth="2.5">
                         <path d="M5 12h14m-6-6 6 6-6 6" />
                       </svg>
-                      <span className="hover:text-lime cursor-pointer transition">{t}</span>
+                      <span className="hover:text-saffron cursor-pointer transition">{t}</span>
                     </li>
                   ))}
                 </ul>
@@ -219,11 +219,11 @@ const HelpPage = () => {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
           <div className="grid lg:grid-cols-12 gap-10 mb-12">
             <div className="lg:col-span-5">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ asked every week</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ asked every week</div>
               <h2 className="display text-floodlight text-4xl lg:text-6xl leading-[0.9]">
                 Top
                 <br />
-                <span className="text-lime">FAQs</span>.
+                <span className="text-saffron">FAQs</span>.
               </h2>
               <p className="mt-5 text-floodlight/70 text-base leading-relaxed">
                 The six we field in support tickets, group chats and at MIG Club tea-breaks more than any others.
@@ -284,11 +284,11 @@ const FaqRow: React.FC<{ idx: number; q: string; a: string }> = ({ idx, q, a }) 
     <div className="card p-5 lg:p-6 cursor-pointer" onClick={() => setOpen(!open)}>
       <div className="flex items-start justify-between gap-5">
         <div className="flex items-start gap-4">
-          <span className="font-display text-lime text-2xl tnum leading-none mt-0.5">{String(idx + 1).padStart(2, '0')}</span>
+          <span className="font-display text-saffron text-2xl tnum leading-none mt-0.5">{String(idx + 1).padStart(2, '0')}</span>
           <h3 className="font-display text-floodlight text-lg lg:text-xl leading-tight">{q}</h3>
         </div>
         <span className={`shrink-0 mt-1 w-7 h-7 rounded-full border border-line flex items-center justify-center transition-transform ${open ? 'rotate-45 border-lime bg-lime/10' : ''}`}>
-          <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-lime" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-saffron" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M12 5v14M5 12h14" />
           </svg>
         </span>

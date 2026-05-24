@@ -64,7 +64,7 @@ const LogoutPage = () => {
           <h1 className="display-tight text-floodlight text-6xl lg:text-8xl leading-[0.85]">
             Match
             <br />
-            <span className="text-lime">over.</span>
+            <span className="text-saffron">over.</span>
             <br />
             For now.
           </h1>
@@ -73,13 +73,13 @@ const LogoutPage = () => {
             <div className="grid sm:grid-cols-12 gap-6 items-start">
               <div className="sm:col-span-2">
                 <div className="w-14 h-14 rounded-full bg-lime/15 border border-lime/40 flex items-center justify-center">
-                  <svg viewBox="0 0 24 24" className="w-7 h-7 text-lime" fill="none" stroke="currentColor" strokeWidth="2">
+                  <svg viewBox="0 0 24 24" className="w-7 h-7 text-saffron" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
                   </svg>
                 </div>
               </div>
               <div className="sm:col-span-10">
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-2">/ signed out</div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-2">/ signed out</div>
                 <h2 className="font-display text-floodlight text-3xl mb-3">You’re out clean.</h2>
                 <p className="text-floodlight/80 text-base leading-relaxed">
                   Your session, tokens and cached data are wiped from this browser. Wallet balance, bookings and squads stay safe on the network — they’ll be right where you left them when you sign back in.

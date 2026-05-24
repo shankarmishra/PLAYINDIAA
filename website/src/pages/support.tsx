@@ -140,13 +140,13 @@ const SupportPage = () => {
             <h1 className="lg:col-span-8 display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
               We pick
               <br />
-              <span className="text-lime">up.</span>
+              <span className="text-saffron">up.</span>
               <br />
               Promise.
             </h1>
             <div className="lg:col-span-4">
               <div className="card p-5">
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ live stat</div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ live stat</div>
                 <div className="display tnum text-floodlight text-5xl leading-none">3h 22m</div>
                 <div className="mt-2 text-floodlight/70 text-sm">avg. first response · last 7 days</div>
                 <div className="mt-4 pt-4 border-t border-line flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em] text-muted">
@@ -155,7 +155,7 @@ const SupportPage = () => {
                 </div>
                 <div className="mt-2 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em] text-muted">
                   <span>closed today</span>
-                  <span className="text-lime">128</span>
+                  <span className="text-saffron">128</span>
                 </div>
               </div>
             </div>
@@ -168,7 +168,7 @@ const SupportPage = () => {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-20">
           <div className="grid lg:grid-cols-12 gap-10 items-end mb-10">
             <div className="lg:col-span-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ pick a lane</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ pick a lane</div>
               <h2 className="display text-floodlight text-4xl lg:text-6xl leading-[0.92]">
                 Four ways
                 <br />
@@ -186,7 +186,7 @@ const SupportPage = () => {
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{c.code}</span>
                   <span
-                    className="text-lime opacity-70 group-hover:opacity-100 transition"
+                    className="text-saffron opacity-70 group-hover:opacity-100 transition"
                     style={{ color: c.accent === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)' }}
                   >
                     {renderIcon(c.icon)}
@@ -213,11 +213,11 @@ const SupportPage = () => {
               {submitted ? (
                 <div className="text-center py-8">
                   <div className="w-16 h-16 rounded-full bg-lime/15 border border-lime/40 flex items-center justify-center mx-auto mb-6">
-                    <svg viewBox="0 0 24 24" className="w-8 h-8 text-lime" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <svg viewBox="0 0 24 24" className="w-8 h-8 text-saffron" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="m5 12 5 5L20 7" />
                     </svg>
                   </div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-2">/ ticket raised</div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-2">/ ticket raised</div>
                   <h2 className="font-display text-floodlight text-3xl mb-3">Caught it. We’re on.</h2>
                   <p className="text-floodlight/70 text-sm max-w-md mx-auto mb-5">
                     Your ticket id is below — save it. We’ll reply on{' '}
@@ -225,7 +225,7 @@ const SupportPage = () => {
                     within the day.
                   </p>
                   <div className="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-lime/50 bg-lime/10">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">ticket</span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron">ticket</span>
                     <span className="font-display tnum text-floodlight text-xl">{ticketId}</span>
                   </div>
                   <div className="mt-7">
@@ -236,7 +236,7 @@ const SupportPage = () => {
                         setCategory('');
                         setMessage('');
                       }}
-                      className="link-athletic text-lime"
+                      className="link-athletic text-saffron"
                     >
                       Raise another →
                     </button>
@@ -244,7 +244,7 @@ const SupportPage = () => {
                 </div>
               ) : (
                 <>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-2">/ ticket</div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-2">/ ticket</div>
                   <h2 className="font-display text-floodlight text-3xl lg:text-4xl mb-7">Tell us what broke.</h2>
                   <form onSubmit={submit} className="space-y-5">
                     <div className="grid sm:grid-cols-2 gap-5">
@@ -302,7 +302,7 @@ const SupportPage = () => {
                           <path d="M5 12h14m-6-6 6 6-6 6" />
                         </svg>
                       </button>
-                      <span className="text-muted text-sm">Or email <span className="text-lime font-mono">help@playindia.com</span> direct</span>
+                      <span className="text-muted text-sm">Or email <span className="text-saffron font-mono">help@playindia.com</span> direct</span>
                     </div>
                   </form>
                 </>
@@ -351,7 +351,7 @@ const SupportPage = () => {
             </div>
 
             <div className="card p-6">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ before you submit</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ before you submit</div>
               <h3 className="font-display text-floodlight text-xl mb-3">Saves us both time</h3>
               <ul className="space-y-3 text-sm text-floodlight/80">
                 {[
@@ -375,7 +375,7 @@ const SupportPage = () => {
                   <div className="mt-1 font-display text-floodlight text-lg">Browse help centre</div>
                   <div className="mt-1 text-floodlight/70 text-xs">94 articles · indexed by role</div>
                 </div>
-                <svg viewBox="0 0 24 24" className="w-5 h-5 text-lime group-hover:translate-x-1 transition" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <svg viewBox="0 0 24 24" className="w-5 h-5 text-saffron group-hover:translate-x-1 transition" fill="none" stroke="currentColor" strokeWidth="2.5">
                   <path d="M5 12h14m-6-6 6 6-6 6" />
                 </svg>
               </div>

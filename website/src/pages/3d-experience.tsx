@@ -100,7 +100,7 @@ const Experience3DPage = () => {
               <h1 className="display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
                 Sport,
                 <br />
-                in <span className="text-lime">3D.</span>
+                in <span className="text-saffron">3D.</span>
                 <br />
                 On your phone.
               </h1>
@@ -121,11 +121,11 @@ const Experience3DPage = () => {
               </div>
 
               <div className="mt-10 flex flex-wrap items-center gap-6 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
-                <span><span className="text-lime">12</span> sports modelled</span>
+                <span><span className="text-saffron">12</span> sports modelled</span>
                 <span className="opacity-30">·</span>
-                <span><span className="text-lime">6</span> studios partnered</span>
+                <span><span className="text-saffron">6</span> studios partnered</span>
                 <span className="opacity-30">·</span>
-                <span><span className="text-lime">240</span> on waitlist</span>
+                <span><span className="text-saffron">240</span> on waitlist</span>
               </div>
             </div>
 
@@ -142,7 +142,7 @@ const Experience3DPage = () => {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
           <div className="grid lg:grid-cols-12 gap-10 mb-14 items-end">
             <div className="lg:col-span-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ three use-cases</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ three use-cases</div>
               <h2 className="display text-floodlight text-5xl lg:text-7xl leading-[0.92]">
                 What 3D
                 <br />
@@ -233,7 +233,7 @@ const Experience3DPage = () => {
           <h2 className="display text-floodlight text-[12vw] lg:text-[8rem] leading-[0.86]">
             Be first
             <br />
-            <span className="text-lime">on-pitch.</span>
+            <span className="text-saffron">on-pitch.</span>
           </h2>
           <p className="mt-8 text-floodlight/80 text-lg max-w-xl mx-auto">
             We open the beta to 1,000 players, 200 coaches and 50 stores. Drop your email — we work down the list city by city.
@@ -299,7 +299,7 @@ const RotatingScene: React.FC<{ variant?: 'cube' | 'ball' }> = ({ variant = 'cub
         <div className="relative w-full h-full" style={{ transformStyle: 'preserve-3d' }}>
           <div className="absolute inset-0 border-2 border-lime bg-lime/10 rounded-xl" />
           <div className="absolute inset-3 border border-lime/40 rounded-lg" />
-          <div className="absolute inset-0 flex items-center justify-center font-display text-lime text-4xl">PI</div>
+          <div className="absolute inset-0 flex items-center justify-center font-display text-saffron text-4xl">PI</div>
         </div>
       ) : (
         <div className="relative w-full h-full rounded-full bg-gradient-to-br from-lime via-lime-dim to-pitch border-4 border-lime shadow-[0_0_60px_-10px_rgba(202,255,51,0.6)]">
@@ -311,7 +311,7 @@ const RotatingScene: React.FC<{ variant?: 'cube' | 'ball' }> = ({ variant = 'cub
     </div>
 
     {/* Floating data chips */}
-    <div className="absolute top-6 left-2 px-2.5 py-1 rounded-md border border-line bg-base/80 backdrop-blur font-mono text-[10px] uppercase tracking-wider text-lime">
+    <div className="absolute top-6 left-2 px-2.5 py-1 rounded-md border border-line bg-base/80 backdrop-blur font-mono text-[10px] uppercase tracking-wider text-saffron">
       tracking · 60fps
     </div>
     <div className="absolute bottom-6 right-2 px-2.5 py-1 rounded-md border border-line bg-base/80 backdrop-blur font-mono text-[10px] uppercase tracking-wider text-saffron">

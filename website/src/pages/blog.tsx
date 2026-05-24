@@ -116,7 +116,7 @@ const BlogPage = () => {
               <br />
               from the
               <br />
-              <span className="text-lime">pitch</span>.
+              <span className="text-saffron">pitch</span>.
             </h1>
             <p className="lg:col-span-4 text-floodlight/85 text-lg leading-relaxed">
               Reportage, essays, profiles and product notes. No 6-headline listicles. No SEO bait. Just things we wished someone had written when we started in Indian sport.
@@ -134,17 +134,17 @@ const BlogPage = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-base/40 via-transparent to-transparent lg:from-transparent lg:to-base/40" />
                 <div className="absolute top-5 left-5">
-                  <span className="chip bg-lime/15 border-lime/40 text-lime">
+                  <span className="chip bg-lime/15 border-lime/40 text-saffron">
                     <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
                     featured
                   </span>
                 </div>
               </div>
               <div className="lg:col-span-5 p-7 lg:p-10 flex flex-col justify-center">
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">
                   / {FEATURED.category}
                 </div>
-                <h2 className="font-display text-floodlight text-3xl lg:text-4xl leading-tight group-hover:text-lime transition-colors">
+                <h2 className="font-display text-floodlight text-3xl lg:text-4xl leading-tight group-hover:text-saffron transition-colors">
                   {FEATURED.title}
                 </h2>
                 <p className="mt-4 text-floodlight/75 text-[15px] leading-relaxed">{FEATURED.excerpt}</p>
@@ -159,7 +159,7 @@ const BlogPage = () => {
                   </div>
                   <div className="text-right">
                     <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">{FEATURED.date}</div>
-                    <div className="font-mono text-[10px] text-lime tnum">{FEATURED.read}</div>
+                    <div className="font-mono text-[10px] text-saffron tnum">{FEATURED.read}</div>
                   </div>
                 </div>
               </div>
@@ -172,7 +172,7 @@ const BlogPage = () => {
       <section className="relative bg-base border-t border-line">
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10 lg:py-12">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime">/ filter</div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron">/ filter</div>
             <div className="flex flex-wrap gap-2">
               {CATEGORIES.map((c) => (
                 <button
@@ -229,7 +229,7 @@ const BlogPage = () => {
                     </div>
                   </div>
                   <div className="p-6 flex-1 flex flex-col">
-                    <h3 className="font-display text-floodlight text-xl leading-tight group-hover:text-lime transition-colors">
+                    <h3 className="font-display text-floodlight text-xl leading-tight group-hover:text-saffron transition-colors">
                       {p.title}
                     </h3>
                     <p className="mt-3 text-floodlight/70 text-sm leading-relaxed line-clamp-3">{p.excerpt}</p>
@@ -240,7 +240,7 @@ const BlogPage = () => {
                       </div>
                       <div className="text-right">
                         <div className="font-mono uppercase tracking-[0.18em] text-muted">{p.date}</div>
-                        <div className="font-mono tnum text-lime">{p.read}</div>
+                        <div className="font-mono tnum text-saffron">{p.read}</div>
                       </div>
                     </div>
                   </div>
@@ -252,11 +252,11 @@ const BlogPage = () => {
           {/* Newsletter strip */}
           <div className="mt-16 card p-7 lg:p-10 grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ subscribe</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ subscribe</div>
               <h3 className="font-display text-floodlight text-3xl lg:text-4xl leading-tight">
                 One long read a week.
                 <br />
-                <span className="text-lime">No fillers.</span>
+                <span className="text-saffron">No fillers.</span>
               </h3>
               <p className="mt-4 text-floodlight/75 text-base leading-relaxed max-w-xl">
                 Saturday mornings, your inbox. Long-form on Indian sport. No promotional emails. Unsubscribe in one tap.

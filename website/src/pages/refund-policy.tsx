@@ -42,7 +42,7 @@ const RefundPolicyPage = () => {
             <h1 className="lg:col-span-8 display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
               Paisa wapas,
               <br />
-              <span className="text-lime">on time.</span>
+              <span className="text-saffron">on time.</span>
             </h1>
             <p className="lg:col-span-4 text-floodlight/80 text-base leading-relaxed">
               We hate refund disputes as much as you do. So we wrote down exactly when each thing gets refunded, in days, on which rail (wallet vs bank), and what triggers a hold.
@@ -50,9 +50,9 @@ const RefundPolicyPage = () => {
           </div>
 
           <div className="mt-12 flex flex-wrap items-center gap-6 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
-            <span><span className="text-lime">effective</span> · {EFFECTIVE_DATE}</span>
+            <span><span className="text-saffron">effective</span> · {EFFECTIVE_DATE}</span>
             <span className="opacity-30">·</span>
-            <span><span className="text-lime">last updated</span> · {LAST_UPDATED}</span>
+            <span><span className="text-saffron">last updated</span> · {LAST_UPDATED}</span>
           </div>
         </div>
       </section>
@@ -63,13 +63,13 @@ const RefundPolicyPage = () => {
           {/* TOC */}
           <aside className="lg:col-span-4">
             <div className="card p-6 lg:sticky lg:top-24">
-              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-4">/ contents</div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-4">/ contents</div>
               <ol className="space-y-2.5">
                 {TOC.map((t) => (
                   <li key={t.id}>
                     <a href={`#${t.id}`} className="flex items-baseline gap-3 group">
-                      <span className="font-display tnum text-muted text-sm group-hover:text-lime transition w-8">{t.n}</span>
-                      <span className="text-floodlight/80 group-hover:text-lime text-sm transition">{t.label}</span>
+                      <span className="font-display tnum text-muted text-sm group-hover:text-saffron transition w-8">{t.n}</span>
+                      <span className="text-floodlight/80 group-hover:text-saffron text-sm transition">{t.label}</span>
                     </a>
                   </li>
                 ))}
@@ -77,7 +77,7 @@ const RefundPolicyPage = () => {
               <div className="mt-6 pt-5 border-t border-line">
                 <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron mb-2">/ in a hurry?</div>
                 <div className="text-floodlight/80 text-sm leading-relaxed">
-                  Most wallet refunds are <span className="text-lime">instant</span>. Bank refunds take 5–7 working days due to NPCI &amp; bank settlement cycles.
+                  Most wallet refunds are <span className="text-saffron">instant</span>. Bank refunds take 5–7 working days due to NPCI &amp; bank settlement cycles.
                 </div>
               </div>
             </div>
@@ -208,8 +208,8 @@ const RefundPolicyPage = () => {
                 / end of policy · v 3.2
               </div>
               <div className="flex flex-wrap gap-3">
-                <Link href="/privacy" className="link-athletic text-lime">Privacy policy →</Link>
-                <Link href="/terms" className="link-athletic text-lime">Terms of service →</Link>
+                <Link href="/privacy" className="link-athletic text-saffron">Privacy policy →</Link>
+                <Link href="/terms" className="link-athletic text-saffron">Terms of service →</Link>
               </div>
             </div>
           </article>
@@ -222,7 +222,7 @@ const RefundPolicyPage = () => {
 const Section: React.FC<{ id: string; n: string; title: string; children: React.ReactNode }> = ({ id, n, title, children }) => (
   <section id={id} className="scroll-mt-24">
     <div className="flex items-baseline gap-5 mb-5">
-      <span className="font-display text-lime text-3xl tnum leading-none">{n}</span>
+      <span className="font-display text-saffron text-3xl tnum leading-none">{n}</span>
       <h2 className="font-display text-floodlight text-3xl lg:text-4xl leading-tight">{title}</h2>
     </div>
     <div className="space-y-4 text-floodlight/80 text-[15px] leading-relaxed pl-0 lg:pl-12">
@@ -248,7 +248,7 @@ const Table: React.FC<{ rows: [string, string][] }> = ({ rows }) => (
   <div className="not-prose mt-2 rounded-xl border border-line overflow-hidden">
     <div className="grid grid-cols-12 bg-surface-2 px-4 py-3">
       <div className="col-span-7 font-mono text-[10px] uppercase tracking-[0.22em] text-muted">scenario</div>
-      <div className="col-span-5 font-mono text-[10px] uppercase tracking-[0.22em] text-lime">refund</div>
+      <div className="col-span-5 font-mono text-[10px] uppercase tracking-[0.22em] text-saffron">refund</div>
     </div>
     <div className="divide-y divide-line">
       {rows.map(([scenario, refund], i) => (
