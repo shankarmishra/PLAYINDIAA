@@ -9,16 +9,22 @@ const {
   deleteTournament,
   registerTeam,
   updateTeamStatus,
-  searchTournaments
+  searchTournaments,
+  getMyTournaments
 } = require('../controllers/tournament.controller');
 
 // Public routes
 router.get('/', getTournaments);
-router.get('/:id', getTournament);
 router.get('/search', searchTournaments);
 
 // Protected routes
 router.use(protect);
+
+// "Mine" — tournaments the signed-in user organises or plays in
+router.get('/my', getMyTournaments);
+
+// Single-tournament route last so it doesn't shadow /search and /my
+router.get('/:id', getTournament);
 
 // Tournament organizer and admin routes
 router.post('/', authorize(['organizer', 'admin']), createTournament);

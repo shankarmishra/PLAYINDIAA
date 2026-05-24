@@ -9,11 +9,13 @@ const {
   deleteTeam,
   addPlayer,
   removePlayer,
-  updatePlayerRole
+  updatePlayerRole,
+  searchTeams
 } = require('../controllers/team.controller');
 
 // Public routes
 router.get('/', getTeams);
+router.get('/search', searchTeams);
 router.get('/:id', getTeam);
 
 // Protected routes

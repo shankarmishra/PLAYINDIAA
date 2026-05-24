@@ -501,4 +501,35 @@ exports.addPlayer = exports.addMember;
 exports.removePlayer = exports.removeMember;
 exports.updatePlayerRole = exports.updateMemberRole;
 
+/**
+ * Search teams by sport / location radius
+ */
+exports.searchTeams = async (req, res) => {
+  try {
+    const { sport, lat, lng, radius = 10 } = req.query;
+    const query = {};
+    if (sport) query.sport = sport;
+
+    if (lat && lng) {
+      query['location.coordinates'] = {
+        $geoWithin: {
+          $centerSphere: [
+            [parseFloat(lng), parseFloat(lat)],
+            parseFloat(radius) / 6378.1, // km → radians
+          ],
+        },
+      };
+    }
+
+    const teams = await Team.find(query)
+      .sort({ createdAt: -1 })
+      .limit(100)
+      .catch(() => []);
+
+    res.json({ success: true, count: teams.length, data: teams });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
 module.exports = exports;

@@ -11,7 +11,8 @@ const {
   getCoachSchedule,
   updateCoachSchedule,
   addCoachReview,
-  getCoachReviews
+  getCoachReviews,
+  getCoachDashboard
 } = require('../controllers/coach.controller');
 
 const router = express.Router();
@@ -22,6 +23,7 @@ router.get('/', getAllCoaches);
 // Protected routes
 router.use(protect);
 router.get('/profile', getMyCoachProfile); // Must come before /:id route
+router.get('/dashboard', authorize('coach'), getCoachDashboard);
 router.post('/', createCoachProfile);
 router.get('/:id', getCoachById);
 router.get('/:id/reviews', getCoachReviews);

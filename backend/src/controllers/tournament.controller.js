@@ -698,4 +698,43 @@ exports.searchTournaments = async (req, res, next) => {
 // Aliases for route compatibility
 exports.registerTeamForTournament = exports.registerTeam;
 
+/**
+ * Tournaments the signed-in user is part of — as organiser or as a member of any registered team
+ */
+exports.getMyTournaments = async (req, res) => {
+  try {
+    const userId = req.user.id;
+
+    // Tournaments the user organises
+    const organising = await Tournament.find({ organizer: userId })
+      .sort({ createdAt: -1 })
+      .limit(50)
+      .catch(() => []);
+
+    // Tournaments where the user is on a registered team
+    const myTeams = await Team.find({
+      $or: [{ captain: userId }, { members: userId }, { 'members.user': userId }],
+    }).select('_id').catch(() => []);
+    const teamIds = myTeams.map(t => t._id);
+
+    const playing = teamIds.length
+      ? await Tournament.find({ 'registeredTeams.team': { $in: teamIds } })
+          .sort({ createdAt: -1 })
+          .limit(50)
+          .catch(() => [])
+      : [];
+
+    res.json({
+      success: true,
+      data: {
+        organising,
+        playing,
+        total: organising.length + playing.length,
+      },
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
 module.exports = exports;

@@ -588,4 +588,48 @@ exports.getCoachReviews = async (req, res, next) => {
   }
 };
 
+/**
+ * Get dashboard summary for the signed-in coach
+ */
+exports.getCoachDashboard = async (req, res) => {
+  try {
+    const coach = await Coach.findOne({ userId: req.user.id }).populate('userId', 'name email');
+    if (!coach) {
+      return res.status(404).json({ success: false, message: 'Coach profile not found for current user' });
+    }
+
+    const [totalBookings, upcomingBookings, completedBookings] = await Promise.all([
+      Booking.countDocuments({ coachId: coach._id }).catch(() => 0),
+      Booking.countDocuments({ coachId: coach._id, status: { $in: ['confirmed', 'pending'] } }).catch(() => 0),
+      Booking.countDocuments({ coachId: coach._id, status: 'completed' }).catch(() => 0),
+    ]);
+
+    const recentBookings = await Booking.find({ coachId: coach._id })
+      .sort({ createdAt: -1 })
+      .limit(5)
+      .catch(() => []);
+
+    res.json({
+      success: true,
+      data: {
+        coach: {
+          _id: coach._id,
+          name: coach.userId?.name,
+          rating: coach.ratings?.average || 0,
+          totalReviews: coach.ratings?.count || 0,
+        },
+        stats: {
+          totalBookings,
+          upcomingBookings,
+          completedBookings,
+          earnings: coach.earnings?.total || 0,
+        },
+        recentBookings,
+      },
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+};
+
 module.exports = exports;
