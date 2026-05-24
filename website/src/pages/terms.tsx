@@ -2,176 +2,266 @@ import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 
+/* =========================================================================
+   /terms — Terms of service.
+   STADIUM-themed legal page. TOC + clear sections.
+   ========================================================================= */
+
+const EFFECTIVE_DATE = '15 January 2026';
+const LAST_UPDATED = '04 May 2026';
+
+const TOC = [
+  { id: 'a1', n: '01', label: 'Acceptance & eligibility' },
+  { id: 'a2', n: '02', label: 'Your account' },
+  { id: 'a3', n: '03', label: 'Roles on the Platform' },
+  { id: 'a4', n: '04', label: 'Acceptable conduct' },
+  { id: 'a5', n: '05', label: 'Bookings & services' },
+  { id: 'a6', n: '06', label: 'Payments, fees & taxes' },
+  { id: 'a7', n: '07', label: 'Cancellations & refunds' },
+  { id: 'a8', n: '08', label: 'Intellectual property' },
+  { id: 'a9', n: '09', label: 'User-generated content' },
+  { id: 'a10', n: '10', label: 'Suspension & termination' },
+  { id: 'a11', n: '11', label: 'Liability & disclaimers' },
+  { id: 'a12', n: '12', label: 'Governing law & jurisdiction' },
+];
+
 const TermsPage = () => {
   return (
-    <div>
+    <div className="bg-base text-floodlight">
       <Head>
-        <title>Terms and Conditions - TeamUp India</title>
-        <meta name="description" content="TeamUp India terms and conditions for using our platform" />
+        <title>Terms of service — PlayIndia</title>
+        <meta name="description" content="The contract between you and PlayIndia. Eligibility, conduct, payments, IP, liability, jurisdiction." />
       </Head>
 
-      {/* Hero Section */}
-      <section className="py-20 px-6 bg-gradient-to-r from-gray-900 to-gray-800 text-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Terms and Conditions</h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Please read these terms and conditions carefully before using TeamUp India platform
-          </p>
-        </div>
-      </section>
+      {/* ── Hero ──────────────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden">
+        <div className="floodlight absolute inset-0" aria-hidden="true" />
+        <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
 
-      {/* Terms Content */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="prose prose-lg max-w-none">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Last updated: January 1, 2026</h2>
-            
-            <p className="text-gray-700 mb-6">
-              Welcome to TeamUp India. These terms and conditions outline the rules and regulations 
-              for the use of TeamUp India's Website and Mobile Application.
+        <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-12 lg:pb-16">
+          <div className="chip mb-7">
+            <span className="chip-dot" />
+            Binding contract · please read
+          </div>
+          <div className="grid lg:grid-cols-12 gap-10 items-end">
+            <h1 className="lg:col-span-8 display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+              Terms
+              <br />
+              of the
+              <br />
+              <span className="text-lime">field.</span>
+            </h1>
+            <p className="lg:col-span-4 text-floodlight/80 text-base leading-relaxed">
+              The contract between you and PlayIndia. We have stripped out the corporate fog where we could; the legal teeth that remain are because Indian regulators need them.
             </p>
-            
-            <p className="text-gray-700 mb-6">
-              By accessing this website and using our mobile application, we assume you accept 
-              these terms and conditions. Do not continue to use TeamUp India if you do not agree 
-              to take all of the terms and conditions stated on this page.
-            </p>
-            
-            <h3 className="text-xl font-bold text-gray-900 mt-8 mb-4">Eligibility</h3>
-            <p className="text-gray-700 mb-6">
-              By agreeing to these Terms, you represent and warrant to us: (i) that you are at least 
-              18 years of age; (ii) that you have not previously been suspended or removed from our 
-              Service; and (iii) that your registration and your use of our Service is in compliance 
-              with any and all applicable laws and regulations.
-            </p>
-            
-            <h3 className="text-xl font-bold text-gray-900 mt-8 mb-4">Account Registration</h3>
-            <p className="text-gray-700 mb-4">
-              When you register for an account with TeamUp India, you agree to:
-            </p>
-            <ul className="list-disc pl-6 mb-6 text-gray-700">
-              <li>Provide accurate, current, and complete information about yourself</li>
-              <li>Maintain and promptly update your account information</li>
-              <li>Maintain the security of your account credentials</li>
-              <li>Accept all risks of unauthorized access to your account and the information you provide to us</li>
-            </ul>
-            
-            <h3 className="text-xl font-bold text-gray-900 mt-8 mb-4">User Conduct</h3>
-            <p className="text-gray-700 mb-4">
-              As a user of the Service, you agree not to:
-            </p>
-            <ul className="list-disc pl-6 mb-6 text-gray-700">
-              <li>Use the Service for any illegal or unauthorized purpose</li>
-              <li>Violate any local, state, national, or international laws</li>
-              <li>Interfere with or disrupt the Service or servers or networks connected to the Service</li>
-              <li>Use the Service in any manner that could disable, overburden, damage, or impair the Service</li>
-              <li>Use any robot, spider, crawler, scraper, or other automated means to access the Service</li>
-              <li>Attempt to gain unauthorized access to any portion of the Service</li>
-              <li>Harass, abuse, or harm another person</li>
-            </ul>
-            
-            <h3 className="text-xl font-bold text-gray-900 mt-8 mb-4">Booking and Payment Terms</h3>
-            <p className="text-gray-700 mb-4">
-              For users booking coaching sessions or purchasing products:
-            </p>
-            <ul className="list-disc pl-6 mb-6 text-gray-700">
-              <li>All bookings are subject to coach availability and confirmation</li>
-              <li>Payment must be made at the time of booking</li>
-              <li>Cancellations must be made at least 24 hours in advance to receive a refund</li>
-              <li>TeamUp India reserves the right to charge cancellation fees</li>
-              <li>Coaches may have their own cancellation policies</li>
-            </ul>
-            
-            <h3 className="text-xl font-bold text-gray-900 mt-8 mb-4">Coach and Store Terms</h3>
-            <p className="text-gray-700 mb-4">
-              For coaches and stores using the platform:
-            </p>
-            <ul className="list-disc pl-6 mb-6 text-gray-700">
-              <li>You must provide accurate and up-to-date information about your services</li>
-              <li>You are responsible for the quality of services you provide</li>
-              <li>You must maintain all required licenses and certifications</li>
-              <li>You agree to honor all bookings and orders made through our platform</li>
-              <li>You are responsible for any issues related to the services you provide</li>
-              <li>TeamUp India is not responsible for the quality of services provided</li>
-            </ul>
-            
-            <h3 className="text-xl font-bold text-gray-900 mt-8 mb-4">Intellectual Property</h3>
-            <p className="text-gray-700 mb-6">
-              The Service and its original content, features, and functionality are and will remain 
-              the exclusive property of TeamUp India and its licensors. The Service is protected by 
-              copyright, trademark, and other laws of both India and foreign countries. Our trademarks 
-              and trade dress may not be used in connection with any product or service without the 
-              prior written consent of TeamUp India.
-            </p>
-            
-            <h3 className="text-xl font-bold text-gray-900 mt-8 mb-4">Limitation of Liability</h3>
-            <p className="text-gray-700 mb-4">
-              In no event shall TeamUp India, nor its directors, employees, partners, agents, suppliers, 
-              or affiliates, be liable for any indirect, incidental, special, consequential or punitive 
-              damages, including without limitation, loss of profits, data, use, goodwill, or other 
-              intangible losses, resulting from your access to or use of or inability to access or use the Service.
-            </p>
-            <p className="text-gray-700 mb-6">
-              TeamUp India shall not be liable for any damages resulting from: (i) your use of or inability 
-              to use the Service; (ii) any unauthorized access to or use of our servers and/or any personal 
-              information stored therein; (iii) any interruption or cessation of transmission to or from the Service.
-            </p>
-            
-            <h3 className="text-xl font-bold text-gray-900 mt-8 mb-4">Dispute Resolution</h3>
-            <p className="text-gray-700 mb-6">
-              Any disputes arising out of or related to these Terms or the Service shall be resolved 
-              through binding arbitration in accordance with the Arbitration and Conciliation Act, 1996. 
-              The seat of arbitration shall be New Delhi, India, and the language of arbitration shall be English.
-            </p>
-            
-            <h3 className="text-xl font-bold text-gray-900 mt-8 mb-4">Governing Law</h3>
-            <p className="text-gray-700 mb-6">
-              These Terms shall be governed and construed in accordance with the laws of India, without 
-              regard to its conflict of law provisions. Our failure to enforce any right or provision of 
-              these Terms will not be considered a waiver of those rights. If any provision of these Terms 
-              is held to be invalid or unenforceable by a court, the remaining provisions of these Terms 
-              will remain in effect.
-            </p>
-            
-            <h3 className="text-xl font-bold text-gray-900 mt-8 mb-4">Changes to Terms</h3>
-            <p className="text-gray-700 mb-6">
-              We reserve the right, at our sole discretion, to modify or replace these Terms at any time. 
-              If a revision is material we will provide at least 30 days' notice prior to any new terms 
-              taking effect. What constitutes a material change will be determined at our sole discretion.
-            </p>
-            
-            <h3 className="text-xl font-bold text-gray-900 mt-8 mb-4">Contact Us</h3>
-            <p className="text-gray-700">
-              If you have any questions about these Terms and Conditions, please contact us:
-            </p>
-            <ul className="list-disc pl-6 mt-4 text-gray-700">
-              <li>By email: legal@teamupindia.com</li>
-              <li>By visiting this page on our website: teamupindia.com/contact</li>
-              <li>By phone number: +91 98765 43210</li>
-            </ul>
+          </div>
+
+          <div className="mt-12 flex flex-wrap items-center gap-6 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
+            <span><span className="text-lime">effective</span> · {EFFECTIVE_DATE}</span>
+            <span className="opacity-30">·</span>
+            <span><span className="text-lime">last updated</span> · {LAST_UPDATED}</span>
+            <span className="opacity-30">·</span>
+            <span>governed by Indian law · Mumbai jurisdiction</span>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 px-6 bg-gray-100">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Have Questions About Our Terms?</h2>
-          <p className="text-lg text-gray-700 mb-8">
-            Our team is here to help you understand our terms and conditions.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/contact" className="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
-              Contact Us
-            </Link>
-            <Link href="/help" className="bg-gray-800 hover:bg-gray-900 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
-              Visit Help Center
-            </Link>
-          </div>
+      {/* ── Body ──────────────────────────────────────────────────────── */}
+      <section className="relative bg-base border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-14 lg:py-20 grid lg:grid-cols-12 gap-10">
+          {/* TOC */}
+          <aside className="lg:col-span-4">
+            <div className="card p-6 lg:sticky lg:top-24">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-4">/ contents</div>
+              <ol className="space-y-2.5">
+                {TOC.map((t) => (
+                  <li key={t.id}>
+                    <a href={`#${t.id}`} className="flex items-baseline gap-3 group">
+                      <span className="font-display tnum text-muted text-sm group-hover:text-lime transition w-8">{t.n}</span>
+                      <span className="text-floodlight/80 group-hover:text-lime text-sm transition">{t.label}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-6 pt-5 border-t border-line text-xs text-muted leading-relaxed">
+                Disputes? Email{' '}
+                <a href="mailto:legal@playindia.com" className="text-lime hover:underline font-mono">legal@playindia.com</a>
+              </div>
+            </div>
+          </aside>
+
+          {/* Sections */}
+          <article className="lg:col-span-8 space-y-14">
+
+            <Section id="a1" n="01" title="Acceptance & eligibility">
+              <P>
+                By creating an account, downloading our app or otherwise using the PlayIndia Platform, you confirm that you have read, understood and agreed to these Terms, our <Link href="/privacy" className="text-lime hover:underline">Privacy Policy</Link> and our <Link href="/refund-policy" className="text-lime hover:underline">Refund Policy</Link>. If you do not agree, please do not use the Platform.
+              </P>
+              <P>
+                You may use the Platform if you are at least 18 years old and competent to contract under Indian law. Minors between 13 and 18 may use the Platform only with verifiable consent from a parent or guardian. Persons below 13 may not use the Platform.
+              </P>
+            </Section>
+
+            <Section id="a2" n="02" title="Your account">
+              <P>
+                Each individual may hold one account. Your account is for your personal, non-transferable use. You are responsible for the confidentiality of your login credentials and for every action taken under your account.
+              </P>
+              <List items={[
+                'You must provide accurate, current information at sign-up and keep it updated.',
+                'You must not share your OTP, password or session token with anyone, including PlayIndia staff.',
+                'You agree to notify us immediately if you suspect unauthorised access.',
+                'Impersonation, multiple sock-puppet accounts and falsified KYC are grounds for immediate termination.',
+              ]} />
+            </Section>
+
+            <Section id="a3" n="03" title="Roles on the Platform">
+              <P>
+                The Platform supports four roles: <strong className="text-floodlight">Player</strong>, <strong className="text-floodlight">Coach</strong>, <strong className="text-floodlight">Store</strong> and <strong className="text-floodlight">Delivery Partner</strong>. A single individual may hold multiple roles under one account. Each role has additional terms (a "Role Annexure") which are presented during onboarding and form part of these Terms.
+              </P>
+              <P>
+                Coaches, Stores and Delivery Partners are independent contractors. PlayIndia is the technology platform that connects them with Players; we are not the employer of any Coach, the seller of any Store’s goods, or the operator of any delivery vehicle.
+              </P>
+            </Section>
+
+            <Section id="a4" n="04" title="Acceptable conduct">
+              <P>The Platform exists for sport. You agree not to:</P>
+              <List items={[
+                'Harass, abuse, threaten, defame, or discriminate against any other user, including on the basis of gender, caste, religion, language, or sexual orientation.',
+                'Post content that is unlawful, obscene, defamatory, infringing, or that promotes match-fixing, doping or other corruption in sport.',
+                'Use the Platform to solicit personal favours, run unauthorised gambling, or transact off-platform to evade fees.',
+                'Attempt to reverse-engineer, scrape, probe or interfere with the Platform or its underlying infrastructure.',
+                'Upload viruses, run automated requests or perform any act intended to compromise the Platform’s availability.',
+                'Misrepresent your identity, KYC documents, qualifications, GSTIN or vehicle details.',
+              ]} />
+              <P>
+                Violations are reviewed by our Trust &amp; Safety team. Penalties range from content removal to permanent termination and, in serious cases, referral to law enforcement.
+              </P>
+            </Section>
+
+            <Section id="a5" n="05" title="Bookings & services">
+              <P>
+                When you book a coach session, a PlayPoint slot, a tournament entry or a store order, you enter into a contract with the relevant counterparty (the Coach, the Venue, the Tournament Organiser, or the Store). PlayIndia is a facilitator of these contracts.
+              </P>
+              <P>
+                We make commercially reasonable efforts to ensure listed availability, pricing and quality are accurate, but we do not warrant outcomes. Concrete issues are governed by the Cancellation &amp; Refund terms below.
+              </P>
+            </Section>
+
+            <Section id="a6" n="06" title="Payments, fees & taxes">
+              <P>
+                All payments on the Platform are denominated in Indian Rupees (₹) and processed through RBI-licensed payment aggregators. PlayIndia charges a platform fee, disclosed transparently at the point of transaction. GST is added where applicable; TDS is deducted from Coach, Store and Delivery payouts in accordance with the Income Tax Act, 1961.
+              </P>
+              <P>
+                Payouts to Coaches, Stores and Delivery Partners follow weekly cycles, with settlement reports available in the dashboard. Wallet balances are non-interest bearing.
+              </P>
+            </Section>
+
+            <Section id="a7" n="07" title="Cancellations & refunds">
+              <P>
+                Cancellation timelines and refund eligibility differ by product (coach session, PlayPoint, tournament entry, store order, wallet credit). The complete schedule is published at <Link href="/refund-policy" className="text-lime hover:underline">/refund-policy</Link> and incorporated by reference into these Terms.
+              </P>
+            </Section>
+
+            <Section id="a8" n="08" title="Intellectual property">
+              <P>
+                All software, design, graphics, trademarks ("PlayIndia", the floodlit-P mark, "PlayPoints", "TeamUp India"), copy and other materials on the Platform are owned by PlayIndia Sports Networks Pvt. Ltd. or licensed to us. No portion of the Platform may be copied, modified, distributed, scraped or reverse-engineered without our prior written consent.
+              </P>
+              <P>
+                You retain ownership of any content you post (reviews, photos, video clips). By posting, you grant PlayIndia a non-exclusive, worldwide, royalty-free, sub-licensable licence to host, display, reproduce and adapt that content for the purpose of operating and promoting the Platform.
+              </P>
+            </Section>
+
+            <Section id="a9" n="09" title="User-generated content">
+              <P>
+                We do not pre-moderate every post. We rely on a combination of automated checks, community reports and human review. Content that violates Section 04 (Acceptable Conduct) is taken down upon valid report; takedown is typically within 36 hours, faster for child-safety reports.
+              </P>
+              <P>
+                Reviews on coaches and stores are tied to verified bookings or orders. We may remove reviews that appear coordinated, off-topic or in violation of Indian defamation law.
+              </P>
+            </Section>
+
+            <Section id="a10" n="10" title="Suspension & termination">
+              <P>
+                You may close your account from Settings → Account at any time. KYC and transaction records are retained for the statutory period (see Privacy Policy, Section 06).
+              </P>
+              <P>
+                We may suspend or terminate your account, with or without notice, if you breach these Terms, if your account is implicated in fraud, or if we are required to do so by a regulator or court order. Pending payouts and wallet balances are settled within 30 days of termination, subject to any open disputes.
+              </P>
+            </Section>
+
+            <Section id="a11" n="11" title="Liability & disclaimers">
+              <P>
+                The Platform is provided "as is" and "as available". To the maximum extent permitted by law, PlayIndia disclaims all warranties — express or implied — including merchantability, fitness for a particular purpose, and non-infringement.
+              </P>
+              <P>
+                Sport carries inherent physical risk. You participate at your own risk and are responsible for your own medical fitness, equipment safety and adherence to venue rules. PlayIndia is not liable for injuries sustained during play except where directly caused by our gross negligence.
+              </P>
+              <P>
+                In no event shall PlayIndia’s aggregate liability to you exceed the higher of (a) ₹10,000, or (b) the amount you have paid to PlayIndia as platform fees in the 90 days preceding the event giving rise to the claim.
+              </P>
+            </Section>
+
+            <Section id="a12" n="12" title="Governing law & jurisdiction">
+              <P>
+                These Terms are governed by the laws of the Republic of India. Any dispute arising out of or in connection with these Terms is subject to the exclusive jurisdiction of the courts at <strong className="text-floodlight">Mumbai, Maharashtra</strong>.
+              </P>
+              <P>
+                Before approaching a court, the parties agree to attempt resolution through the grievance channel set out in our Privacy Policy and, failing that, through arbitration by a sole arbitrator under the Arbitration and Conciliation Act, 1996. The seat of arbitration shall be Mumbai; the language shall be English.
+              </P>
+
+              <div className="mt-6 card p-5 lg:p-6 not-prose">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ registered office</div>
+                <div className="font-display text-floodlight text-lg">PlayIndia Sports Networks Pvt. Ltd.</div>
+                <div className="mt-3 space-y-1 text-floodlight/80 text-sm">
+                  <div>3rd Floor, Sundar Chambers, Marine Lines</div>
+                  <div>Mumbai 400002, Maharashtra, India</div>
+                  <div>CIN · U74999MH2025PTC123456</div>
+                  <div className="pt-2">
+                    <a href="mailto:legal@playindia.com" className="text-lime hover:underline font-mono">legal@playindia.com</a>
+                  </div>
+                </div>
+              </div>
+            </Section>
+
+            <div className="mt-10 pt-8 border-t border-line flex flex-wrap items-center justify-between gap-4">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+                / end of terms · v 3.2
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/privacy" className="link-athletic text-lime">Privacy policy →</Link>
+                <Link href="/refund-policy" className="link-athletic text-lime">Refund policy →</Link>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
     </div>
   );
 };
+
+const Section: React.FC<{ id: string; n: string; title: string; children: React.ReactNode }> = ({ id, n, title, children }) => (
+  <section id={id} className="scroll-mt-24">
+    <div className="flex items-baseline gap-5 mb-5">
+      <span className="font-display text-lime text-3xl tnum leading-none">{n}</span>
+      <h2 className="font-display text-floodlight text-3xl lg:text-4xl leading-tight">{title}</h2>
+    </div>
+    <div className="space-y-4 text-floodlight/80 text-[15px] leading-relaxed pl-0 lg:pl-12">
+      {children}
+    </div>
+  </section>
+);
+
+const P: React.FC<{ children: React.ReactNode }> = ({ children }) => <p>{children}</p>;
+
+const List: React.FC<{ items: React.ReactNode[] }> = ({ items }) => (
+  <ul className="space-y-2.5">
+    {items.map((it, i) => (
+      <li key={i} className="flex items-start gap-3">
+        <span className="mt-2 inline-block w-1.5 h-1.5 rounded-full bg-lime shrink-0" />
+        <span>{it}</span>
+      </li>
+    ))}
+  </ul>
+);
 
 export default TermsPage;
