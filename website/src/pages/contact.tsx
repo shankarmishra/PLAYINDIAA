@@ -1,221 +1,161 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 
-const ContactPage = () => {
+/* =========================================================================
+   /contact — split layout. Left: channels block. Right: message form.
+   ========================================================================= */
+
+const CHANNELS = [
+  {
+    code: 'C1',
+    label: 'Players & coaches',
+    contact: 'help@playindia.com',
+    note: 'Account, bookings, payouts, KYC. Response within 24h.',
+  },
+  {
+    code: 'C2',
+    label: 'Stores & delivery',
+    contact: 'partners@playindia.com',
+    note: 'Onboarding, inventory, settlements, ad campaigns.',
+  },
+  {
+    code: 'C3',
+    label: 'Press & partnerships',
+    contact: 'press@playindia.com',
+    note: 'Media kit, leadership interviews, league tie-ups.',
+  },
+];
+
+const ContactPage: React.FC = () => {
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [sent, setSent] = useState(false);
+
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // No backend route yet — just log and confirm
+    if (typeof window !== 'undefined') console.info('Contact form submission', form);
+    setSent(true);
+  };
+
   return (
-    <div>
+    <div className="bg-base text-floodlight">
       <Head>
-        <title>Contact Us - TeamUp India</title>
-        <meta name="description" content="Get in touch with TeamUp India for any queries or support" />
+        <title>Contact — PlayIndia</title>
+        <meta name="description" content="Get in touch with the PlayIndia team." />
       </Head>
 
-      {/* Hero Section */}
-      <section className="py-20 px-6 bg-gradient-to-r from-gray-900 to-gray-800 text-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Contact Us</h1>
-          <p className="text-xl text-gray-200 max-w-3xl mx-auto">
-            Have questions? We're here to help. Reach out to us for support or partnership inquiries.
-          </p>
+      <section className="relative overflow-hidden">
+        <div className="floodlight absolute inset-0" aria-hidden="true" />
+        <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
+
+        <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-16 lg:pb-24">
+          <div className="chip mb-7">
+            <span className="chip-dot" />
+            We answer fast
+          </div>
+          <h1 className="display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+            Talk
+            <br />
+            to the
+            <br />
+            <span className="text-lime">team.</span>
+          </h1>
         </div>
       </section>
 
-      {/* Contact Information */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Get in Touch</h2>
-              <p className="text-gray-700 mb-8">
-                We'd love to hear from you! Whether you have questions about our platform, need technical support, 
-                or want to explore partnership opportunities, our team is ready to assist you.
-              </p>
-              
-              <div className="space-y-6">
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 bg-red-100 p-3 rounded-lg">
-                    <svg className="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+      <section className="relative bg-base border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-20 grid lg:grid-cols-12 gap-10">
+          {/* Channels */}
+          <div className="lg:col-span-5">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ channels</div>
+            <h2 className="display text-floodlight text-3xl lg:text-4xl mb-8">Three doors. Pick the right one.</h2>
+
+            <div className="space-y-3">
+              {CHANNELS.map((c) => (
+                <a key={c.code} href={`mailto:${c.contact}`} className="block card p-5 group">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{c.code} · channel</span>
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 text-lime opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
                     </svg>
                   </div>
-                  <div className="ml-4">
-                    <h3 className="text-lg font-bold text-gray-900">Phone</h3>
-                    <p className="text-gray-600">+91 98765 43210</p>
-                    <p className="text-gray-600">Mon-Fri from 9:00 AM to 6:00 PM</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 bg-red-100 p-3 rounded-lg">
-                    <svg className="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <div className="ml-4">
-                    <h3 className="text-lg font-bold text-gray-900">Email</h3>
-                    <p className="text-gray-600">support@teamupindia.com</p>
-                    <p className="text-gray-600">partnerships@teamupindia.com</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start">
-                  <div className="flex-shrink-0 bg-red-100 p-3 rounded-lg">
-                    <svg className="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <div className="ml-4">
-                    <h3 className="text-lg font-bold text-gray-900">Office</h3>
-                    <p className="text-gray-600">123, Sports Complex Road</p>
-                    <p className="text-gray-600">Connaught Place, New Delhi - 110001</p>
-                  </div>
-                </div>
-              </div>
+                  <h3 className="mt-2 font-display text-floodlight text-xl">{c.label}</h3>
+                  <div className="mt-1.5 font-mono text-sm text-lime">{c.contact}</div>
+                  <p className="mt-2 text-floodlight/70 text-sm">{c.note}</p>
+                </a>
+              ))}
             </div>
-            
-            <div>
-              <div className="bg-white p-8 rounded-lg shadow-md">
-                <h2 className="text-2xl font-bold text-gray-900 mb-6">Send us a Message</h2>
-                <form className="space-y-6">
-                  <div>
-                    <label htmlFor="name" className="block text-gray-700 mb-2">Full Name</label>
-                    <input
-                      type="text"
-                      id="name"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-                      placeholder="Enter your name"
-                    />
+
+            <div className="mt-10 card p-5">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ desk · in-person</div>
+              <h3 className="mt-2 font-display text-floodlight text-xl">Bengaluru HQ</h3>
+              <p className="mt-2 text-floodlight/75 text-sm leading-relaxed">
+                14th Cross, Indiranagar
+                <br />
+                Bengaluru 560038
+                <br />
+                <span className="text-muted">By appointment only · Mon–Fri 10:00–18:00 IST</span>
+              </p>
+            </div>
+          </div>
+
+          {/* Form */}
+          <div className="lg:col-span-7">
+            <div className="card p-7 lg:p-10">
+              {sent ? (
+                <div className="text-center py-8">
+                  <div className="w-14 h-14 rounded-full bg-lime/15 border border-lime/40 flex items-center justify-center mx-auto mb-5">
+                    <svg viewBox="0 0 24 24" className="w-7 h-7 text-lime" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
+                    </svg>
                   </div>
-                  
-                  <div>
-                    <label htmlFor="email" className="block text-gray-700 mb-2">Email Address</label>
-                    <input
-                      type="email"
-                      id="email"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-                      placeholder="Enter your email"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="subject" className="block text-gray-700 mb-2">Subject</label>
-                    <input
-                      type="text"
-                      id="subject"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-                      placeholder="What is this regarding?"
-                    />
-                  </div>
-                  
-                  <div>
-                    <label htmlFor="message" className="block text-gray-700 mb-2">Message</label>
-                    <textarea
-                      id="message"
-                      rows={5}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-                      placeholder="How can we help you?"
-                    ></textarea>
-                  </div>
-                  
-                  <button
-                    type="submit"
-                    className="w-full bg-red-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-red-700 transition duration-300"
-                  >
-                    Send Message
+                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime mb-2">/ sent</div>
+                  <h2 className="font-display text-floodlight text-2xl mb-3">Message away.</h2>
+                  <p className="text-floodlight/70 text-sm max-w-md mx-auto">
+                    Someone will reply within one business day. Watch <span className="text-floodlight font-mono">{form.email || 'your inbox'}</span>.
+                  </p>
+                  <button onClick={() => { setSent(false); setForm({ name: '', email: '', subject: '', message: '' }); }} className="mt-6 link-athletic text-lime">
+                    Send another →
                   </button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Frequently Asked Questions</h2>
-          <div className="space-y-6">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-lg font-bold text-gray-900 mb-2">How do I register as a coach on TeamUp India?</h3>
-              <p className="text-gray-600">
-                You can register as a coach by visiting our registration page and completing the multi-step form. 
-                You'll need to provide personal details, professional information, upload documents, and set your 
-                coaching preferences. Our team will verify your credentials before approving your profile.
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-lg font-bold text-gray-900 mb-2">How do players find coaches on the platform?</h3>
-              <p className="text-gray-600">
-                Players can search for coaches based on location, sport, experience, and ratings. 
-                They can view coach profiles, check availability, read reviews, and book sessions directly through the platform.
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-lg font-bold text-gray-900 mb-2">How do stores list their products?</h3>
-              <p className="text-gray-600">
-                Stores can log in to their dashboard and navigate to the product management section. 
-                They can add product details, images, pricing, and inventory information. 
-                Our platform supports various sports equipment categories.
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-lg font-bold text-gray-900 mb-2">How do delivery partners get paid?</h3>
-              <p className="text-gray-600">
-                Delivery partners earn for each successful delivery completed through our platform. 
-                Payments are processed regularly, and earnings can be tracked in the delivery partner dashboard. 
-                Payment details are linked to your bank account during registration.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Support Options */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Support Options</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold mb-3">Live Chat Support</h3>
-              <p className="text-gray-600 mb-4">
-                Connect with our support team in real-time for immediate assistance.
-              </p>
-              <button className="text-red-600 font-semibold hover:underline">Start Chat</button>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold mb-3">Phone Support</h3>
-              <p className="text-gray-600 mb-4">
-                Call our support team for detailed assistance with your queries.
-              </p>
-              <p className="text-gray-900 font-semibold">+91 98765 43210</p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md text-center">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="h-8 w-8 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold mb-3">Email Support</h3>
-              <p className="text-gray-600 mb-4">
-                Send us an email and we'll respond within 24 hours.
-              </p>
-              <p className="text-gray-900 font-semibold">support@teamupindia.com</p>
+                </div>
+              ) : (
+                <>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-1">/ message</div>
+                  <h2 className="font-display text-floodlight text-3xl mb-6">Send a note</h2>
+                  <form onSubmit={onSubmit} className="space-y-5">
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <Field id="c-name"    label="Your name" value={form.name}    onChange={(v) => setForm({ ...form, name: v })} />
+                      <Field id="c-email"   label="Email"     type="email" value={form.email} onChange={(v) => setForm({ ...form, email: v })} />
+                    </div>
+                    <Field id="c-subject" label="Subject" value={form.subject} onChange={(v) => setForm({ ...form, subject: v })} />
+                    <div>
+                      <label htmlFor="c-message" className="block mb-2 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
+                        Message
+                      </label>
+                      <textarea
+                        id="c-message"
+                        rows={6}
+                        required
+                        value={form.message}
+                        onChange={(e) => setForm({ ...form, message: e.target.value })}
+                        placeholder="Tell us what you’re after…"
+                        className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition resize-none"
+                      />
+                    </div>
+                    <button type="submit" className="btn-lime !py-3.5">
+                      Send message
+                      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+                        <path d="M5 12h14m-6-6 6 6-6 6" />
+                      </svg>
+                    </button>
+                  </form>
+                  <div className="mt-7 pt-5 border-t border-line text-sm text-muted">
+                    Looking for the help centre instead?{' '}
+                    <Link href="/help" className="text-lime hover:underline">Try our docs →</Link>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -223,5 +163,27 @@ const ContactPage = () => {
     </div>
   );
 };
+
+const Field: React.FC<{
+  id: string;
+  label: string;
+  type?: string;
+  value: string;
+  onChange: (v: string) => void;
+}> = ({ id, label, type = 'text', value, onChange }) => (
+  <div>
+    <label htmlFor={id} className="block mb-2 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
+      {label}
+    </label>
+    <input
+      id={id}
+      type={type}
+      required
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+    />
+  </div>
+);
 
 export default ContactPage;
