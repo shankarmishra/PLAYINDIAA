@@ -24,7 +24,10 @@
     "create-admin": "node create-admin.js",
     "check-admin": "node check-admin.js",
     "reset-admin": "node reset-admin-password.js",
-    "create-test-store": "node create-test-store.js"
+    "create-test-store": "node create-test-store.js",
+    "seed": "node scripts/seed.js",
+    "seed:reset": "node scripts/seed.js --reset",
+    "seed:atlas": "node scripts/seed.js --target=atlas"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.996.0",
