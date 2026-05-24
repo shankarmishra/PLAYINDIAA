@@ -85,28 +85,6 @@ const CoachDashboard = () => {
     router.push('/login');
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mb-4"></div>
-          <p className="text-gray-600">Loading dashboard...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <p className="text-red-600 mb-4">{error}</p>
-          <Link href="/login" className="text-red-600 hover:underline">Go to Login</Link>
-        </div>
-      </div>
-    );
-  }
-
   const stats = dashboardData?.stats || {
     totalSessions: 0,
     completedSessions: 0,
@@ -120,167 +98,257 @@ const CoachDashboard = () => {
   const recentBookings = dashboardData?.sections?.recentBookings || [];
   const upcomingBookings = dashboardData?.sections?.upcomingBookings || [];
 
-  return (
-    <div className="min-h-screen bg-gray-50">
+  const NAV_LINKS = [
+    { href: '/coach', label: 'Dashboard' },
+    { href: '/coach/availability', label: 'Availability' },
+    { href: '/coach/bookings', label: 'Bookings' },
+    { href: '/coach/tournaments', label: 'Tournaments' },
+    { href: '/coach/profile', label: 'Profile' },
+    { href: '/coach/earnings', label: 'Earnings' },
+    { href: '/coach/settings', label: 'Settings' },
+  ];
+
+  const CoachShell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+    <div className="min-h-screen bg-base text-floodlight">
       <Head>
         <title>Coach Dashboard - TeamUp India</title>
         <meta name="description" content="Manage your coaching business on TeamUp India" />
       </Head>
 
-      {/* Coach Navigation */}
-      <nav className="bg-gray-900 text-white py-4 px-6 flex justify-between items-center">
-        <div className="text-xl font-bold text-red-400">TeamUp India Coach</div>
-        <div className="flex space-x-6">
-          <Link href="/coach" className="hover:text-red-400">Dashboard</Link>
-          <Link href="/coach/availability" className="hover:text-red-400">Availability</Link>
-          <Link href="/coach/bookings" className="hover:text-red-400">Bookings</Link>
-          <Link href="/coach/tournaments" className="hover:text-red-400">Tournaments</Link>
-          <Link href="/coach/profile" className="hover:text-red-400">Profile</Link>
-          <Link href="/coach/earnings" className="hover:text-red-400">Earnings</Link>
-          <Link href="/coach/settings" className="hover:text-red-400">Settings</Link>
-          <button onClick={handleLogout} className="hover:text-red-400">Logout</button>
+      <header className="sticky top-0 z-40 border-b border-line bg-base/85 backdrop-blur-md">
+        <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-3.5 flex items-center gap-6">
+          <Link href="/coach" className="flex items-center gap-2.5">
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">/ coach</span>
+            <span className="font-display text-floodlight text-lg leading-none">PlayIndia</span>
+          </Link>
+          <nav className="hidden lg:flex items-center gap-1 ml-4 flex-1">
+            {NAV_LINKS.map((l) => {
+              const active = l.href === '/coach' ? router.pathname === '/coach' : router.pathname === l.href || router.pathname.startsWith(l.href + '/');
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={`px-3 py-2 text-xs font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
+                    active ? 'text-base bg-lime' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              );
+            })}
+          </nav>
+          <nav className="lg:hidden flex items-center gap-1 overflow-x-auto flex-1 -mx-1 px-1">
+            {NAV_LINKS.map((l) => {
+              const active = l.href === '/coach' ? router.pathname === '/coach' : router.pathname === l.href || router.pathname.startsWith(l.href + '/');
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={`flex-shrink-0 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
+                    active ? 'text-base bg-lime' : 'text-floodlight/70 bg-surface-2/40'
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              );
+            })}
+          </nav>
+          <button
+            onClick={handleLogout}
+            className="hidden md:inline-flex items-center gap-2 px-3 py-2 rounded-full border border-line text-xs font-mono uppercase tracking-[0.18em] text-floodlight/80 hover:border-lime hover:text-lime transition-colors"
+          >
+            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+            </svg>
+            Logout
+          </button>
         </div>
-      </nav>
+      </header>
+      <main>{children}</main>
+    </div>
+  );
 
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">
-            Hi {user?.name || 'Coach'}, Welcome Back!
+  if (loading) {
+    return (
+      <CoachShell>
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
+          <div className="border border-line rounded-2xl py-20 text-center">
+            <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+            <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Spinning up your coaching desk…</p>
+          </div>
+        </div>
+      </CoachShell>
+    );
+  }
+
+  if (error) {
+    return (
+      <CoachShell>
+        <div className="max-w-3xl mx-auto px-5 lg:px-8 py-16">
+          <div className="card p-8 lg:p-10">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ coach · error</div>
+            <h2 className="display text-floodlight text-3xl mb-4">Couldn’t load the dashboard.</h2>
+            <p className="mb-6 text-floodlight/70 text-sm">{error}</p>
+            <Link href="/login" className="btn-lime">Go to login</Link>
+          </div>
+        </div>
+      </CoachShell>
+    );
+  }
+
+  return (
+    <CoachShell>
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
+        {/* Header */}
+        <div className="mb-10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ coach · dashboard</div>
+          <h1 className="display text-floodlight text-5xl lg:text-6xl">
+            Welcome back, {user?.name?.split(' ')[0] || 'Coach'}.
           </h1>
-          <p className="text-gray-600">Manage your coaching business and track your performance</p>
+          <p className="mt-3 text-floodlight/70 max-w-2xl">
+            Sessions, payouts, and the players in your roster — all in one floodlit view.
+          </p>
         </div>
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-700 mb-2">Total Sessions</h3>
-            <p className="text-3xl font-bold text-red-600">{stats.totalSessions}</p>
-            <p className="text-sm text-gray-500 mt-1">Completed: {stats.completedSessions}</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-700 mb-2">Total Earnings</h3>
-            <p className="text-3xl font-bold text-green-600">₹{stats.totalEarnings.toLocaleString()}</p>
-            <p className="text-sm text-gray-500 mt-1">Available: ₹{stats.availableEarnings.toLocaleString()}</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-700 mb-2">Rating</h3>
-            <p className="text-3xl font-bold text-yellow-600">
-              {stats.rating > 0 ? `${stats.rating.toFixed(1)} ⭐` : 'N/A'}
-            </p>
-            <p className="text-sm text-gray-500 mt-1">{stats.totalRatings} reviews</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-            <h3 className="text-lg font-semibold text-gray-700 mb-2">Pending Requests</h3>
-            <p className="text-3xl font-bold text-blue-600">{upcomingBookings.length}</p>
-            <p className="text-sm text-gray-500 mt-1">Awaiting response</p>
+        {/* Scoreboard */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden mb-10">
+          {[
+            { idx: 'S01', label: 'Total sessions', sub: `${stats.completedSessions} completed`, value: stats.totalSessions.toString(), tone: 'floodlight' },
+            { idx: 'S02', label: 'Total earnings', sub: `₹${stats.availableEarnings.toLocaleString()} available`, value: `₹${stats.totalEarnings.toLocaleString()}`, tone: 'lime' },
+            { idx: 'S03', label: 'Rating', sub: `${stats.totalRatings} reviews`, value: stats.rating > 0 ? stats.rating.toFixed(1) : '—', tone: 'floodlight' },
+            { idx: 'S04', label: 'Pending requests', sub: 'Awaiting response', value: upcomingBookings.length.toString(), tone: upcomingBookings.length > 0 ? 'lime' : 'floodlight' },
+          ].map((s) => (
+            <div key={s.idx} className="relative bg-base p-6 lg:p-7 group hover:bg-surface/30 transition-colors">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+                {s.idx} · {s.sub}
+              </div>
+              <div className={`mt-4 font-display tnum text-4xl lg:text-5xl leading-none ${s.tone === 'lime' ? 'text-lime' : 'text-floodlight'}`}>
+                {s.value}
+              </div>
+              <div className="mt-3 text-floodlight/75 text-sm">{s.label}</div>
+              <div className={`mt-5 h-px bg-line transition-colors ${s.tone === 'lime' ? 'group-hover:bg-lime' : 'group-hover:bg-lime'}`} />
+            </div>
+          ))}
+        </div>
+
+        {/* Quick actions */}
+        <div className="mb-10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-4">/ quick actions</div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            {[
+              { href: '/coach/availability', label: 'Set availability', icon: 'M3 7h18M3 12h18M3 17h18M7 3v4M17 3v4' },
+              { href: '/coach/tournaments/create', label: 'Create tournament', icon: 'M6 9h12l-2 11H8L6 9ZM9 9V5a3 3 0 0 1 6 0v4' },
+              { href: '/coach/earnings', label: 'Withdraw earnings', icon: 'M12 1v22M5 8h11.5a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h12' },
+            ].map((a) => (
+              <Link key={a.href} href={a.href} className="card p-5 group">
+                <svg viewBox="0 0 24 24" className="w-6 h-6 text-lime group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <path d={a.icon} />
+                </svg>
+                <div className="mt-3 font-display text-floodlight text-base">{a.label}</div>
+                <div className="mt-1 font-mono text-[10px] text-muted uppercase tracking-[0.18em]">Open →</div>
+              </Link>
+            ))}
           </div>
         </div>
 
-        {/* Quick Actions */}
-        <div className="mb-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Link href="/coach/availability" className="bg-white hover:bg-gray-50 p-4 rounded-lg shadow-md border border-gray-200 text-center transition duration-300">
-              <div className="text-2xl mb-2">📅</div>
-              <h3 className="font-semibold text-gray-900">Set Availability</h3>
-            </Link>
-            <Link href="/coach/tournaments/create" className="bg-white hover:bg-gray-50 p-4 rounded-lg shadow-md border border-gray-200 text-center transition duration-300">
-              <div className="text-2xl mb-2">🏆</div>
-              <h3 className="font-semibold text-gray-900">Create Tournament</h3>
-            </Link>
-            <Link href="/coach/earnings" className="bg-white hover:bg-gray-50 p-4 rounded-lg shadow-md border border-gray-200 text-center transition duration-300">
-              <div className="text-2xl mb-2">💰</div>
-              <h3 className="font-semibold text-gray-900">Withdraw Earnings</h3>
-            </Link>
+        {/* Recent bookings */}
+        <div className="mb-10">
+          <div className="flex items-end justify-between mb-4">
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ live bookings</div>
+              <h2 className="mt-1 font-display text-floodlight text-2xl">Recent bookings</h2>
+            </div>
+            <Link href="/coach/bookings" className="link-athletic text-lime">View all →</Link>
           </div>
-        </div>
-
-        {/* Recent Bookings */}
-        <div className="mb-8">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="text-xl font-bold text-gray-900">Recent Bookings</h2>
-            <Link href="/coach/bookings" className="text-red-600 hover:underline font-medium">View All</Link>
-          </div>
-          <div className="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200">
+          <div className="card overflow-hidden">
             {recentBookings.length > 0 ? (
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Player</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sport</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date & Time</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  {recentBookings.slice(0, 5).map((booking: any) => (
-                    <tr key={booking._id}>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                        {booking.userId?.name || 'Unknown Player'}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                        {booking.sport || 'N/A'}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
-                        {booking.schedule?.date ? new Date(booking.schedule.date).toLocaleDateString() : 'N/A'}
-                        {booking.schedule?.time && ` - ${booking.schedule.time}`}
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                          booking.status === 'confirmed' ? 'bg-green-100 text-green-800' :
-                          booking.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                          booking.status === 'completed' ? 'bg-blue-100 text-blue-800' :
-                          'bg-gray-100 text-gray-800'
-                        }`}>
-                          {booking.status || 'Pending'}
-                        </span>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                        <Link href={`/coach/bookings/${booking._id}`} className="text-red-600 hover:underline">View</Link>
-                      </td>
+              <div className="overflow-x-auto">
+                <table className="min-w-full">
+                  <thead>
+                    <tr className="border-b border-line">
+                      {['Player', 'Sport', 'Date & Time', 'Status', ''].map((h) => (
+                        <th key={h} className="px-5 py-3 text-left text-[10px] font-mono uppercase tracking-[0.22em] text-muted">{h}</th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {recentBookings.slice(0, 5).map((booking: any) => (
+                      <tr key={booking._id} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
+                        <td className="px-5 py-3.5 text-sm text-floodlight">{booking.userId?.name || 'Unknown player'}</td>
+                        <td className="px-5 py-3.5 text-sm text-floodlight">{booking.sport || 'N/A'}</td>
+                        <td className="px-5 py-3.5 text-xs font-mono text-muted whitespace-nowrap">
+                          {booking.schedule?.date ? new Date(booking.schedule.date).toLocaleDateString() : 'N/A'}
+                          {booking.schedule?.time && ` · ${booking.schedule.time}`}
+                        </td>
+                        <td className="px-5 py-3.5">
+                          <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
+                            booking.status === 'confirmed' ? 'border-lime/40 text-lime bg-lime/10' :
+                            booking.status === 'pending' ? 'border-saffron/40 text-saffron bg-saffron/10' :
+                            booking.status === 'completed' ? 'border-lime/30 text-lime bg-lime/5' :
+                            'border-line text-floodlight bg-surface-2/40'
+                          }`}>
+                            <span className="w-1 h-1 rounded-full bg-current" />
+                            {booking.status || 'Pending'}
+                          </span>
+                        </td>
+                        <td className="px-5 py-3.5 text-right">
+                          <Link href={`/coach/bookings/${booking._id}`} className="link-athletic text-lime">Open →</Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             ) : (
-              <div className="p-8 text-center text-gray-500">
-                <p>No bookings yet. Start by setting your availability!</p>
-                <Link href="/coach/availability" className="text-red-600 hover:underline mt-2 inline-block">Set Availability</Link>
+              <div className="px-5 py-14 text-center">
+                <div className="text-muted font-mono text-xs uppercase tracking-[0.22em]">No bookings yet</div>
+                <p className="mt-2 text-floodlight/60 text-sm">Open your availability and the requests roll in.</p>
+                <Link href="/coach/availability" className="mt-5 inline-flex link-athletic text-lime">
+                  Set availability →
+                </Link>
               </div>
             )}
           </div>
         </div>
 
-        {/* Upcoming Bookings */}
+        {/* Upcoming bookings */}
         {upcomingBookings.length > 0 && (
-          <div className="mb-8">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-gray-900">Upcoming Bookings</h2>
-              <Link href="/coach/bookings" className="text-red-600 hover:underline font-medium">View All</Link>
+          <div>
+            <div className="flex items-end justify-between mb-4">
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ next up</div>
+                <h2 className="mt-1 font-display text-floodlight text-2xl">Upcoming bookings</h2>
+              </div>
+              <Link href="/coach/bookings" className="link-athletic text-lime">View all →</Link>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {upcomingBookings.slice(0, 3).map((booking: any) => (
-                <div key={booking._id} className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-                  <h3 className="font-bold text-lg mb-2 text-gray-900">
-                    {booking.userId?.name || 'Unknown Player'}
-                  </h3>
-                  <p className="text-gray-600 mb-2">Sport: {booking.sport || 'N/A'}</p>
-                  <p className="text-gray-600 mb-2">
-                    Date: {booking.schedule?.date ? new Date(booking.schedule.date).toLocaleDateString() : 'N/A'}
-                  </p>
-                  <p className="text-gray-600 mb-4">
-                    Time: {booking.schedule?.time || 'N/A'}
-                  </p>
-                  <div className="flex justify-between items-center">
-                    <span className={`text-sm px-2 py-1 rounded-full ${
-                      booking.status === 'confirmed' ? 'bg-green-100 text-green-800' :
-                      booking.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                      'bg-gray-100 text-gray-800'
+                <div key={booking._id} className="card p-6">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">/ session</div>
+                  <h3 className="mt-2 font-display text-floodlight text-xl">{booking.userId?.name || 'Unknown player'}</h3>
+                  <p className="mt-1 text-sm text-floodlight/70">{booking.sport || 'N/A'}</p>
+                  <div className="mt-4 space-y-1 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-floodlight/60">Date</span>
+                      <span className="font-mono text-floodlight">
+                        {booking.schedule?.date ? new Date(booking.schedule.date).toLocaleDateString() : 'N/A'}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-floodlight/60">Time</span>
+                      <span className="font-mono text-floodlight">{booking.schedule?.time || 'N/A'}</span>
+                    </div>
+                  </div>
+                  <div className="mt-5 flex justify-between items-center">
+                    <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
+                      booking.status === 'confirmed' ? 'border-lime/40 text-lime bg-lime/10' :
+                      booking.status === 'pending' ? 'border-saffron/40 text-saffron bg-saffron/10' :
+                      'border-line text-floodlight bg-surface-2/40'
                     }`}>
+                      <span className="w-1 h-1 rounded-full bg-current" />
                       {booking.status || 'Pending'}
                     </span>
-                    <Link href={`/coach/bookings/${booking._id}`} className="text-red-600 hover:underline text-sm">Manage</Link>
+                    <Link href={`/coach/bookings/${booking._id}`} className="link-athletic text-lime">Manage →</Link>
                   </div>
                 </div>
               ))}
@@ -288,7 +356,7 @@ const CoachDashboard = () => {
           </div>
         )}
       </div>
-    </div>
+    </CoachShell>
   );
 };
 

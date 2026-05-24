@@ -2,6 +2,20 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '@/components/Layout';
 
+const TABS = ['New', 'Upcoming', 'Completed', 'Cancelled'];
+
+const SAMPLE = [
+  { name: 'Rahul Sharma', email: 'rahul.s@example.com', sport: 'Cricket', when: 'Jan 10, 2026 · 3:00 PM', duration: '1h', status: 'Pending' },
+  { name: 'Priya Patel', email: 'priya.p@example.com', sport: 'Tennis', when: 'Jan 12, 2026 · 10:00 AM', duration: '1.5h', status: 'Confirmed' },
+  { name: 'Amit Kumar', email: 'amit.k@example.com', sport: 'Badminton', when: 'Jan 15, 2026 · 4:30 PM', duration: '1h', status: 'Confirmed' },
+];
+
+const statusClass = (s: string) => {
+  if (s === 'Confirmed' || s === 'Completed') return 'border-lime/40 text-lime bg-lime/10';
+  if (s === 'Pending') return 'border-saffron/40 text-saffron bg-saffron/10';
+  return 'border-line text-floodlight bg-surface-2/40';
+};
+
 export default function CoachBookings() {
   return (
     <Layout title="Coach Bookings - TeamUp India" description="Manage your coaching bookings and sessions">
@@ -10,175 +24,137 @@ export default function CoachBookings() {
         <meta name="description" content="Manage your coaching bookings and sessions" />
       </Head>
 
-      {/* Coach Bookings Hero */}
-      <section className="py-20 px-6 bg-gradient-to-r from-gray-900 to-gray-800 text-white">
-        <div className="max-w-7xl mx-auto">
-          <h1 className="text-4xl font-bold mb-6">Manage Bookings</h1>
-          <p className="text-xl text-gray-300">View and manage your coaching sessions and bookings</p>
-        </div>
-      </section>
-
-      {/* Booking Tabs */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex border-b border-gray-200 mb-8">
-            <button className="py-4 px-6 text-center border-b-2 border-green-500 text-green-600 font-semibold">New</button>
-            <button className="py-4 px-6 text-center text-gray-500 hover:text-gray-700">Upcoming</button>
-            <button className="py-4 px-6 text-center text-gray-500 hover:text-gray-700">Completed</button>
-            <button className="py-4 px-6 text-center text-gray-500 hover:text-gray-700">Cancelled</button>
+      <div className="min-h-screen bg-base text-floodlight">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
+          {/* Header */}
+          <div className="mb-10">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ coach · bookings</div>
+            <h1 className="display text-floodlight text-5xl lg:text-6xl">Bookings desk.</h1>
+            <p className="mt-3 text-floodlight/70 max-w-xl">
+              Accept, reschedule, and track every coaching slot on your calendar.
+            </p>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
-                <tr>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Player</th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sport</th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date & Time</th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duration</th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                  <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
-                <tr>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-center">
-                      <div className="flex-shrink-0 h-10 w-10">
-                        <div className="bg-gray-200 border-2 border-dashed rounded-xl w-10 h-10" />
-                      </div>
-                      <div className="ml-4">
-                        <div className="text-sm font-medium text-gray-900">Rahul Sharma</div>
-                        <div className="text-sm text-gray-500">rahul.s@example.com</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-gray-900">Cricket</div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    Jan 10, 2026 at 3:00 PM
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    1 hour
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pending</span>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                    <button className="text-green-600 hover:text-green-900 mr-3">Accept</button>
-                    <button className="text-red-600 hover:text-red-900">Reject</button>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-center">
-                      <div className="flex-shrink-0 h-10 w-10">
-                        <div className="bg-gray-200 border-2 border-dashed rounded-xl w-10 h-10" />
-                      </div>
-                      <div className="ml-4">
-                        <div className="text-sm font-medium text-gray-900">Priya Patel</div>
-                        <div className="text-sm text-gray-500">priya.p@example.com</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-gray-900">Tennis</div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    Jan 12, 2026 at 10:00 AM
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    1.5 hours
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Confirmed</span>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                    <button className="text-blue-600 hover:text-blue-900 mr-3">View</button>
-                    <button className="text-yellow-600 hover:text-yellow-900">Reschedule</button>
-                  </td>
-                </tr>
-                <tr>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-center">
-                      <div className="flex-shrink-0 h-10 w-10">
-                        <div className="bg-gray-200 border-2 border-dashed rounded-xl w-10 h-10" />
-                      </div>
-                      <div className="ml-4">
-                        <div className="text-sm font-medium text-gray-900">Amit Kumar</div>
-                        <div className="text-sm text-gray-500">amit.k@example.com</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="text-sm text-gray-900">Badminton</div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    Jan 15, 2026 at 4:30 PM
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    1 hour
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Confirmed</span>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                    <button className="text-blue-600 hover:text-blue-900 mr-3">View</button>
-                    <button className="text-yellow-600 hover:text-yellow-900">Reschedule</button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* Quick Actions */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">Booking Actions</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-xl shadow-sm">
-              <h3 className="text-xl font-semibold mb-4 text-gray-800">Accept New Bookings</h3>
-              <p className="text-gray-600 mb-4">Review and accept new booking requests from players.</p>
-              <button className="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg transition duration-300">
-                Review Pending
+          {/* Tab strip */}
+          <div className="mb-6 flex gap-2 overflow-x-auto -mx-1 px-1 border-b border-line pb-3">
+            {TABS.map((tab, idx) => (
+              <button
+                key={tab}
+                className={`flex-shrink-0 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] transition-colors border ${
+                  idx === 0
+                    ? 'bg-lime text-base border-lime'
+                    : 'bg-base text-floodlight/80 border-line hover:border-lime/60'
+                }`}
+              >
+                {tab}
               </button>
-            </div>
-            <div className="bg-white p-6 rounded-xl shadow-sm">
-              <h3 className="text-xl font-semibold mb-4 text-gray-800">Schedule Sessions</h3>
-              <p className="text-gray-600 mb-4">Plan and schedule your coaching sessions in advance.</p>
-              <button className="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg transition duration-300">
-                Add Session
-              </button>
-            </div>
-            <div className="bg-white p-6 rounded-xl shadow-sm">
-              <h3 className="text-xl font-semibold mb-4 text-gray-800">Manage Calendar</h3>
-              <p className="text-gray-600 mb-4">View and manage your availability and schedule.</p>
-              <Link href="/coach/availability" className="w-full block text-center bg-purple-500 hover:bg-purple-600 text-white py-2 px-4 rounded-lg transition duration-300">
-                Open Calendar
-              </Link>
-            </div>
+            ))}
           </div>
-        </div>
-      </section>
 
-      {/* CTA */}
-      <section className="py-16 px-6 bg-gradient-to-r from-green-500 to-blue-500 text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6">Optimize Your Booking Management</h2>
-          <p className="text-xl mb-8">Set your availability and preferences to get more bookings.</p>
-          <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-            <Link href="/coach/availability" className="bg-white text-green-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold transition duration-300">
-              Set Availability
-            </Link>
-            <Link href="/coach/settings" className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-lg font-semibold transition duration-300">
-              Settings
-            </Link>
+          {/* Bookings table */}
+          <div className="card overflow-hidden mb-10">
+            <div className="overflow-x-auto">
+              <table className="min-w-full">
+                <thead>
+                  <tr className="border-b border-line">
+                    {['Player', 'Sport', 'Date & Time', 'Duration', 'Status', 'Actions'].map((h) => (
+                      <th key={h} className="px-5 py-3 text-left text-[10px] font-mono uppercase tracking-[0.22em] text-muted">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {SAMPLE.map((row) => (
+                    <tr key={row.email} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
+                      <td className="px-5 py-3.5">
+                        <div className="flex items-center gap-3">
+                          <div className="w-9 h-9 rounded-full bg-surface-2 border border-line flex items-center justify-center font-display text-floodlight text-sm">
+                            {row.name.charAt(0)}
+                          </div>
+                          <div>
+                            <div className="text-sm text-floodlight">{row.name}</div>
+                            <div className="text-xs font-mono text-muted">{row.email}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-5 py-3.5 text-sm text-floodlight">{row.sport}</td>
+                      <td className="px-5 py-3.5 text-xs font-mono text-muted whitespace-nowrap">{row.when}</td>
+                      <td className="px-5 py-3.5 text-xs font-mono text-muted">{row.duration}</td>
+                      <td className="px-5 py-3.5">
+                        <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${statusClass(row.status)}`}>
+                          <span className="w-1 h-1 rounded-full bg-current" />
+                          {row.status}
+                        </span>
+                      </td>
+                      <td className="px-5 py-3.5 whitespace-nowrap">
+                        {row.status === 'Pending' ? (
+                          <>
+                            <button className="link-athletic text-lime mr-4">Accept →</button>
+                            <button className="link-athletic text-saffron">Reject →</button>
+                          </>
+                        ) : (
+                          <>
+                            <button className="link-athletic text-lime mr-4">View →</button>
+                            <button className="link-athletic text-floodlight/70">Reschedule →</button>
+                          </>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Booking actions */}
+          <div className="mb-10">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-4">/ booking actions</div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {[
+                { title: 'Review pending', body: 'Triage incoming requests and lock them in.', cta: 'Review pending', icon: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11' },
+                { title: 'Schedule sessions', body: 'Block time in advance for repeat students.', cta: 'Add session', icon: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z' },
+                { title: 'Calendar', body: 'See the week, drag to adjust, or open new slots.', cta: 'Open calendar', href: '/coach/availability', icon: 'M3 12h18M12 3v18' },
+              ].map((c) => (
+                <div key={c.title} className="card p-6">
+                  <svg viewBox="0 0 24 24" className="w-6 h-6 text-lime" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <path d={c.icon} />
+                  </svg>
+                  <h3 className="mt-4 font-display text-floodlight text-lg">{c.title}</h3>
+                  <p className="mt-2 text-sm text-floodlight/70">{c.body}</p>
+                  {c.href ? (
+                    <Link href={c.href} className="mt-5 inline-flex link-athletic text-lime">
+                      {c.cta} →
+                    </Link>
+                  ) : (
+                    <button className="mt-5 link-athletic text-lime">
+                      {c.cta} →
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* CTA card */}
+          <div className="card p-8 lg:p-10 relative overflow-hidden">
+            <div className="floodlight absolute inset-0 pointer-events-none opacity-50" />
+            <div className="relative flex flex-col md:flex-row md:items-center gap-6">
+              <div className="flex-1">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime">/ optimize</div>
+                <h2 className="mt-2 display text-floodlight text-3xl">Get more bookings.</h2>
+                <p className="mt-2 text-floodlight/70 max-w-xl">
+                  Open up your availability and pricing — players see live slots and book in seconds.
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <Link href="/coach/availability" className="btn-lime">Set availability</Link>
+                <Link href="/coach/settings" className="btn-ghost">Settings</Link>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
     </Layout>
   );
 }

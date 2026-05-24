@@ -7,6 +7,21 @@ const CoachEarningsPage = () => {
   const [activeTab, setActiveTab] = useState('overview');
   const [dateRange, setDateRange] = useState('this-month');
 
+  const TABS = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'payouts', label: 'Payouts' },
+    { id: 'analytics', label: 'Analytics' },
+  ];
+
+  const NAV_LINKS = [
+    { href: '/coach', label: 'Dashboard' },
+    { href: '/coach/bookings', label: 'Bookings' },
+    { href: '/coach/tournaments', label: 'Tournaments' },
+    { href: '/coach/earnings', label: 'Earnings', active: true },
+    { href: '/profile', label: 'Profile' },
+    { href: '/logout', label: 'Logout' },
+  ];
+
   return (
     <Layout title="Coach Earnings Dashboard - TeamUp India" description="Track your earnings and payouts as a coach">
       <Head>
@@ -14,314 +29,271 @@ const CoachEarningsPage = () => {
         <meta name="description" content="Track your earnings and payouts as a coach" />
       </Head>
 
-      {/* Coach Navigation */}
-      <nav className="bg-gray-900 text-white py-4 px-6 flex justify-between items-center">
-        <div className="text-xl font-bold text-red-400">TeamUp India Coach Portal</div>
-        <div className="flex space-x-6">
-          <Link href="/coach" className="hover:text-red-400">Dashboard</Link>
-          <Link href="/coach/bookings" className="hover:text-red-400">Bookings</Link>
-          <Link href="/coach/tournaments" className="hover:text-red-400">Tournaments</Link>
-          <Link href="/coach/earnings" className="hover:text-red-400 font-medium underline">Earnings</Link>
-          <Link href="/profile" className="hover:text-red-400">Profile</Link>
-          <Link href="/logout" className="hover:text-red-400">Logout</Link>
-        </div>
-      </nav>
-
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Earnings Dashboard</h1>
-          <p className="text-gray-600">Track your earnings, payouts, and financial performance</p>
-        </div>
-
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-gray-700">Total Earnings</h3>
-            <p className="text-3xl font-bold text-green-600">₹2,45,000</p>
-            <p className="text-sm text-gray-500 mt-1">This year</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-gray-700">This Month</h3>
-            <p className="text-3xl font-bold text-blue-600">₹32,500</p>
-            <p className="text-sm text-green-500 mt-1">↑ 12% from last month</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-gray-700">Pending Payout</h3>
-            <p className="text-3xl font-bold text-yellow-600">₹8,750</p>
-            <p className="text-sm text-gray-500 mt-1">Next payout: May 5</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-gray-700">Avg. Per Session</h3>
-            <p className="text-3xl font-bold text-purple-600">₹1,250</p>
-            <p className="text-sm text-gray-500 mt-1">Average rate</p>
-          </div>
-        </div>
-
-        {/* Filters and Tabs */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
-          <div className="border-b border-gray-200">
-            <nav className="flex space-x-8">
-              <button
-                onClick={() => setActiveTab('overview')}
-                className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                  activeTab === 'overview'
-                    ? 'border-red-500 text-red-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }`}
-              >
-                Overview
-              </button>
-              <button
-                onClick={() => setActiveTab('payouts')}
-                className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                  activeTab === 'payouts'
-                    ? 'border-red-500 text-red-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }`}
-              >
-                Payouts
-              </button>
-              <button
-                onClick={() => setActiveTab('analytics')}
-                className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                  activeTab === 'analytics'
-                    ? 'border-red-500 text-red-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }`}
-              >
-                Analytics
-              </button>
+      <div className="min-h-screen bg-base text-floodlight">
+        {/* Coach top bar */}
+        <header className="sticky top-0 z-40 border-b border-line bg-base/85 backdrop-blur-md">
+          <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-3.5 flex items-center gap-6">
+            <Link href="/coach" className="flex items-center gap-2.5">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">/ coach</span>
+              <span className="font-display text-floodlight text-lg leading-none">PlayIndia</span>
+            </Link>
+            <nav className="flex items-center gap-1 ml-4 flex-1 overflow-x-auto -mx-1 px-1">
+              {NAV_LINKS.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={`flex-shrink-0 px-3 py-2 text-xs font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
+                    l.active
+                      ? 'text-base bg-lime'
+                      : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              ))}
             </nav>
           </div>
-          
-          <div>
-            <select 
+        </header>
+
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
+          {/* Header */}
+          <div className="mb-10">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ coach · earnings</div>
+            <h1 className="display text-floodlight text-5xl lg:text-6xl">Money in.</h1>
+            <p className="mt-3 text-floodlight/70 max-w-xl">
+              Track payouts, sessions, and the channels paying you the most.
+            </p>
+          </div>
+
+          {/* Scoreboard */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden mb-10">
+            {[
+              { idx: 'S01', label: 'Total earnings', sub: 'This year', value: '₹2,45,000', tone: 'lime' },
+              { idx: 'S02', label: 'This month', sub: '↑ 12% MoM', value: '₹32,500', tone: 'floodlight' },
+              { idx: 'S03', label: 'Pending payout', sub: 'Next · May 5', value: '₹8,750', tone: 'saffron' },
+              { idx: 'S04', label: 'Avg per session', sub: 'Rate', value: '₹1,250', tone: 'floodlight' },
+            ].map((s) => (
+              <div key={s.idx} className="relative bg-base p-6 lg:p-7 group hover:bg-surface/30 transition-colors">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+                  {s.idx} · {s.sub}
+                </div>
+                <div className={`mt-4 font-display tnum text-4xl lg:text-5xl leading-none ${
+                  s.tone === 'lime' ? 'text-lime' : s.tone === 'saffron' ? 'text-saffron' : 'text-floodlight'
+                }`}>
+                  {s.value}
+                </div>
+                <div className="mt-3 text-floodlight/75 text-sm">{s.label}</div>
+                <div className="mt-5 h-px bg-line group-hover:bg-lime transition-colors" />
+              </div>
+            ))}
+          </div>
+
+          {/* Tabs + date range */}
+          <div className="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="flex gap-2 overflow-x-auto -mx-1 px-1">
+              {TABS.map((t) => (
+                <button
+                  key={t.id}
+                  onClick={() => setActiveTab(t.id)}
+                  className={`flex-shrink-0 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] transition-colors border ${
+                    activeTab === t.id
+                      ? 'bg-lime text-base border-lime'
+                      : 'bg-base text-floodlight/80 border-line hover:border-lime/60'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <select
               value={dateRange}
               onChange={(e) => setDateRange(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
+              className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors"
             >
               <option value="today">Today</option>
-              <option value="this-week">This Week</option>
-              <option value="this-month">This Month</option>
-              <option value="last-3-months">Last 3 Months</option>
-              <option value="this-year">This Year</option>
+              <option value="this-week">This week</option>
+              <option value="this-month">This month</option>
+              <option value="last-3-months">Last 3 months</option>
+              <option value="this-year">This year</option>
             </select>
           </div>
+
+          {/* Tab content */}
+          {activeTab === 'overview' && (
+            <div className="space-y-5">
+              <div className="card p-6 lg:p-8">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ trend</div>
+                <h2 className="mt-1 font-display text-floodlight text-2xl mb-5">Earnings overview</h2>
+                <div className="h-64 rounded-xl pitch-grid border border-line flex items-center justify-center">
+                  <div className="text-center">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">Chart</div>
+                    <p className="mt-2 text-sm text-floodlight/60">Earnings chart visualization</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div className="card p-6 lg:p-8">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ top performers</div>
+                  <h2 className="mt-1 font-display text-floodlight text-2xl mb-5">Top performing sessions</h2>
+                  <div className="space-y-1">
+                    {[
+                      { label: 'Cricket Coaching', sub: 'Mon, Wed, Fri · 6PM', value: '₹12,500' },
+                      { label: 'Tennis Training', sub: 'Tue, Thu · 7PM', value: '₹9,800' },
+                      { label: 'Badminton Clinic', sub: 'Sat · 10AM', value: '₹7,200' },
+                      { label: 'Football Skills', sub: 'Sun · 4PM', value: '₹5,400' },
+                    ].map((row) => (
+                      <div key={row.label} className="flex items-center justify-between py-3 border-b border-line last:border-0">
+                        <div>
+                          <div className="text-sm text-floodlight">{row.label}</div>
+                          <div className="text-xs font-mono text-muted mt-0.5">{row.sub}</div>
+                        </div>
+                        <div className="font-display tnum text-lime text-lg">{row.value}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="card p-6 lg:p-8">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ monthly</div>
+                  <h2 className="mt-1 font-display text-floodlight text-2xl mb-5">Monthly breakdown</h2>
+                  <div className="space-y-4">
+                    {[
+                      { label: 'April 2024', value: '₹28,500', pct: 90 },
+                      { label: 'March 2024', value: '₹25,200', pct: 80 },
+                      { label: 'February 2024', value: '₹22,800', pct: 72 },
+                      { label: 'January 2024', value: '₹20,500', pct: 65 },
+                    ].map((row) => (
+                      <div key={row.label}>
+                        <div className="flex items-baseline justify-between mb-1.5">
+                          <span className="text-sm text-floodlight">{row.label}</span>
+                          <span className="font-display tnum text-floodlight">{row.value}</span>
+                        </div>
+                        <div className="h-1.5 bg-line rounded-full overflow-hidden">
+                          <div
+                            className="h-full rounded-full transition-all duration-500"
+                            style={{ width: `${row.pct}%`, background: 'var(--color-lime)' }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'payouts' && (
+            <div className="space-y-5">
+              <div className="flex items-end justify-between mb-2">
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ payouts</div>
+                  <h2 className="mt-1 font-display text-floodlight text-2xl">Payout history</h2>
+                </div>
+                <button className="btn-lime">Request payout</button>
+              </div>
+
+              <div className="card overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="min-w-full">
+                    <thead>
+                      <tr className="border-b border-line">
+                        {['Date', 'Amount', 'Method', 'Status', 'Reference'].map((h) => (
+                          <th key={h} className="px-5 py-3 text-left text-[10px] font-mono uppercase tracking-[0.22em] text-muted">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[
+                        { date: 'Apr 25, 2024', amt: '₹25,400', method: 'Bank Transfer', ref: 'TXN-2024-001234' },
+                        { date: 'Mar 25, 2024', amt: '₹28,750', method: 'Bank Transfer', ref: 'TXN-2024-001122' },
+                        { date: 'Feb 25, 2024', amt: '₹22,300', method: 'Bank Transfer', ref: 'TXN-2024-001010' },
+                        { date: 'Jan 25, 2024', amt: '₹19,800', method: 'Bank Transfer', ref: 'TXN-2024-000987' },
+                      ].map((row) => (
+                        <tr key={row.ref} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
+                          <td className="px-5 py-3.5 text-xs font-mono text-muted whitespace-nowrap">{row.date}</td>
+                          <td className="px-5 py-3.5 text-sm font-display tnum text-floodlight">{row.amt}</td>
+                          <td className="px-5 py-3.5 text-sm text-floodlight">{row.method}</td>
+                          <td className="px-5 py-3.5">
+                            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border border-lime/40 text-lime bg-lime/10">
+                              <span className="w-1 h-1 rounded-full bg-current" />
+                              Completed
+                            </span>
+                          </td>
+                          <td className="px-5 py-3.5 text-xs font-mono text-muted">{row.ref}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="card p-6 lg:p-8">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ account</div>
+                  <h3 className="mt-1 font-display text-floodlight text-xl mb-4">Account details</h3>
+                  <dl className="text-sm space-y-2">
+                    <div className="flex justify-between py-2 border-b border-line"><dt className="text-floodlight/60">Holder</dt><dd className="text-floodlight">Rahul Sharma</dd></div>
+                    <div className="flex justify-between py-2 border-b border-line"><dt className="text-floodlight/60">Bank</dt><dd className="text-floodlight">ICICI Bank</dd></div>
+                    <div className="flex justify-between py-2"><dt className="text-floodlight/60">Account</dt><dd className="font-mono text-floodlight">XXXXXX4567</dd></div>
+                  </dl>
+                </div>
+                <div className="card p-6 lg:p-8">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ schedule</div>
+                  <h3 className="mt-1 font-display text-floodlight text-xl mb-4">Payout schedule</h3>
+                  <dl className="text-sm space-y-2">
+                    <div className="flex justify-between py-2 border-b border-line"><dt className="text-floodlight/60">Cycle</dt><dd className="text-floodlight">Monthly · 25th</dd></div>
+                    <div className="flex justify-between py-2 border-b border-line"><dt className="text-floodlight/60">Minimum</dt><dd className="font-display tnum text-floodlight">₹1,000</dd></div>
+                    <div className="flex justify-between py-2"><dt className="text-floodlight/60">Processing</dt><dd className="text-floodlight">3–5 business days</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'analytics' && (
+            <div className="space-y-5">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div className="card p-6 lg:p-8">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ by sport</div>
+                  <h3 className="mt-1 font-display text-floodlight text-xl mb-5">Earnings by sport</h3>
+                  <div className="h-64 rounded-xl pitch-grid border border-line flex items-center justify-center">
+                    <p className="text-sm text-floodlight/60">Sport distribution chart</p>
+                  </div>
+                </div>
+                <div className="card p-6 lg:p-8">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ attendance</div>
+                  <h3 className="mt-1 font-display text-floodlight text-xl mb-5">Session attendance</h3>
+                  <div className="h-64 rounded-xl pitch-grid border border-line flex items-center justify-center">
+                    <p className="text-sm text-floodlight/60">Attendance trend chart</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="card p-6 lg:p-8">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ performance</div>
+                <h3 className="mt-1 font-display text-floodlight text-xl mb-5">Performance metrics</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-line border border-line rounded-2xl overflow-hidden">
+                  {[
+                    { idx: 'M01', label: 'Avg rating', value: '4.8', tone: 'lime' },
+                    { idx: 'M02', label: 'Attendance rate', value: '87%', tone: 'floodlight' },
+                    { idx: 'M03', label: 'Total students', value: '124', tone: 'floodlight' },
+                  ].map((m) => (
+                    <div key={m.idx} className="bg-base p-6 text-center">
+                      <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{m.idx}</div>
+                      <div className={`mt-3 font-display tnum text-4xl ${m.tone === 'lime' ? 'text-lime' : 'text-floodlight'}`}>
+                        {m.value}
+                      </div>
+                      <div className="mt-2 text-floodlight/70 text-sm">{m.label}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-
-        {/* Tab Content */}
-        {activeTab === 'overview' && (
-          <div className="space-y-6">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Earnings Overview</h2>
-              <div className="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
-                <div className="text-center">
-                  <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                  <p className="text-gray-500">Earnings chart visualization</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Top Performing Sessions</h2>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <p className="font-medium">Cricket Coaching</p>
-                      <p className="text-sm text-gray-500">Mon, Wed, Fri - 6PM</p>
-                    </div>
-                    <p className="font-bold text-green-600">₹12,500</p>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <p className="font-medium">Tennis Training</p>
-                      <p className="text-sm text-gray-500">Tue, Thu - 7PM</p>
-                    </div>
-                    <p className="font-bold text-green-600">₹9,800</p>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <p className="font-medium">Badminton Clinic</p>
-                      <p className="text-sm text-gray-500">Sat - 10AM</p>
-                    </div>
-                    <p className="font-bold text-green-600">₹7,200</p>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <p className="font-medium">Football Skills</p>
-                      <p className="text-sm text-gray-500">Sun - 4PM</p>
-                    </div>
-                    <p className="font-bold text-green-600">₹5,400</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Monthly Breakdown</h2>
-                <div className="space-y-4">
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span>April 2024</span>
-                      <span>₹28,500</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div className="bg-green-600 h-2 rounded-full" style={{ width: '90%' }}></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span>March 2024</span>
-                      <span>₹25,200</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div className="bg-blue-600 h-2 rounded-full" style={{ width: '80%' }}></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span>February 2024</span>
-                      <span>₹22,800</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div className="bg-purple-600 h-2 rounded-full" style={{ width: '72%' }}></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span>January 2024</span>
-                      <span>₹20,500</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div className="bg-yellow-600 h-2 rounded-full" style={{ width: '65%' }}></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'payouts' && (
-          <div className="space-y-6">
-            <div className="flex justify-between items-center">
-              <h2 className="text-xl font-bold text-gray-900">Payout History</h2>
-              <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700">
-                Request Payout
-              </button>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200">
-                  <thead className="bg-gray-50">
-                    <tr>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Method</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Reference</th>
-                    </tr>
-                  </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
-                    <tr>
-                      <td className="px-6 py-4 whitespace-nowrap">Apr 25, 2024</td>
-                      <td className="px-6 py-4 whitespace-nowrap font-bold">₹25,400</td>
-                      <td className="px-6 py-4 whitespace-nowrap">Bank Transfer</td>
-                      <td className="px-6 py-4 whitespace-nowrap"><span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span></td>
-                      <td className="px-6 py-4 whitespace-nowrap">TXN-2024-001234</td>
-                    </tr>
-                    <tr>
-                      <td className="px-6 py-4 whitespace-nowrap">Mar 25, 2024</td>
-                      <td className="px-6 py-4 whitespace-nowrap font-bold">₹28,750</td>
-                      <td className="px-6 py-4 whitespace-nowrap">Bank Transfer</td>
-                      <td className="px-6 py-4 whitespace-nowrap"><span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span></td>
-                      <td className="px-6 py-4 whitespace-nowrap">TXN-2024-001122</td>
-                    </tr>
-                    <tr>
-                      <td className="px-6 py-4 whitespace-nowrap">Feb 25, 2024</td>
-                      <td className="px-6 py-4 whitespace-nowrap font-bold">₹22,300</td>
-                      <td className="px-6 py-4 whitespace-nowrap">Bank Transfer</td>
-                      <td className="px-6 py-4 whitespace-nowrap"><span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span></td>
-                      <td className="px-6 py-4 whitespace-nowrap">TXN-2024-001010</td>
-                    </tr>
-                    <tr>
-                      <td className="px-6 py-4 whitespace-nowrap">Jan 25, 2024</td>
-                      <td className="px-6 py-4 whitespace-nowrap font-bold">₹19,800</td>
-                      <td className="px-6 py-4 whitespace-nowrap">Bank Transfer</td>
-                      <td className="px-6 py-4 whitespace-nowrap"><span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span></td>
-                      <td className="px-6 py-4 whitespace-nowrap">TXN-2024-000987</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Payout Information</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <h3 className="font-bold text-gray-900 mb-2">Account Details</h3>
-                  <p className="text-gray-700">Rahul Sharma</p>
-                  <p className="text-gray-700">ICICI Bank</p>
-                  <p className="text-gray-700">XXXXXX4567</p>
-                </div>
-                <div>
-                  <h3 className="font-bold text-gray-900 mb-2">Payout Schedule</h3>
-                  <p className="text-gray-700">Monthly on 25th</p>
-                  <p className="text-gray-700">Minimum payout: ₹1,000</p>
-                  <p className="text-gray-700">Processing time: 3-5 business days</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'analytics' && (
-          <div className="space-y-6">
-            <h2 className="text-xl font-bold text-gray-900">Earnings Analytics</h2>
-            
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-bold text-gray-900 mb-4">Earnings by Sport</h3>
-                <div className="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                    <p className="text-gray-500">Sport distribution chart</p>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-bold text-gray-900 mb-4">Session Attendance</h3>
-                <div className="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                    <p className="text-gray-500">Attendance trend chart</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="font-bold text-gray-900 mb-4">Performance Metrics</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="text-center">
-                  <div className="text-4xl font-bold text-red-600 mb-2">4.8</div>
-                  <p className="text-gray-600">Avg. Rating</p>
-                </div>
-                <div className="text-center">
-                  <div className="text-4xl font-bold text-green-600 mb-2">87%</div>
-                  <p className="text-gray-600">Attendance Rate</p>
-                </div>
-                <div className="text-center">
-                  <div className="text-4xl font-bold text-blue-600 mb-2">124</div>
-                  <p className="text-gray-600">Total Students</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </Layout>
   );
