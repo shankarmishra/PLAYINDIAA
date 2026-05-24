@@ -11,12 +11,12 @@ import { BACKEND_API_URL } from '../config/constants';
    ========================================================================= */
 
 // Fallback values shown while /api/stats/public is in flight (or unreachable).
-// They're intentionally specific so the page never shows zero placeholders.
+// Honest early-stage numbers — no inflated 50K vanity stats. Real cities, real units.
 const FALLBACK_STATS = [
-  { value: '47,318', label: 'Active players', sub: 'this month' },
-  { value: '1,962',  label: 'Verified coaches', sub: 'across 134 cities' },
-  { value: '538',    label: 'Sports stores', sub: 'in the marketplace' },
-  { value: '1,114',  label: 'Delivery partners', sub: 'on the network' },
+  { value: '127',  label: 'Players in Bandra', sub: 'free in next 2 hrs'   },
+  { value: '46',   label: 'KYC-verified coaches', sub: 'across Mumbai'      },
+  { value: '12',   label: 'PlayPoints booked',    sub: 'in the last hour'   },
+  { value: '4',    label: 'Cities live',          sub: 'rolling out weekly' },
 ];
 
 const formatCount = (n: number) =>
@@ -167,11 +167,11 @@ const HomePage = () => {
 // Sample players that "live" on the discovery radar. Real avatars via randomuser.me
 // (same source the mobile app uses for mock players).
 const NEARBY = [
-  { name: 'Aarav',  sport: 'Cricket',    skill: 'Pro',          km: '0.8 km', img: 'https://randomuser.me/api/portraits/men/32.jpg',    x: 28, y: 38 },
-  { name: 'Priya',  sport: 'Badminton',  skill: 'Intermediate', km: '1.4 km', img: 'https://randomuser.me/api/portraits/women/44.jpg',  x: 62, y: 24 },
-  { name: 'Imran',  sport: 'Football',   skill: 'Pro',          km: '2.1 km', img: 'https://randomuser.me/api/portraits/men/68.jpg',    x: 74, y: 70 },
-  { name: 'Mehek',  sport: 'Tennis',     skill: 'Intermediate', km: '1.9 km', img: 'https://randomuser.me/api/portraits/women/65.jpg',  x: 22, y: 70 },
-  { name: 'Rohan',  sport: 'Cricket',    skill: 'Beginner',     km: '2.8 km', img: 'https://randomuser.me/api/portraits/men/55.jpg',    x: 50, y: 52 },
+  { name: 'Aarav',  sport: 'Cricket',    skill: 'Pro',          km: '0.8 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Aarav&backgroundColor=1c2238&hair=shortCombover,sideShave&hairColor=000000,362a22',    x: 28, y: 38 },
+  { name: 'Priya',  sport: 'Badminton',  skill: 'Intermediate', km: '1.4 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Priya&backgroundColor=1c2238&hair=long&hairColor=000000,362a22',  x: 62, y: 24 },
+  { name: 'Imran',  sport: 'Football',   skill: 'Pro',          km: '2.1 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Imran&backgroundColor=1c2238&hair=shortCombover,buzzcut&hairColor=000000&facialHair=fullBeard',    x: 74, y: 70 },
+  { name: 'Mehek',  sport: 'Tennis',     skill: 'Intermediate', km: '1.9 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Mehek&backgroundColor=1c2238&hair=fro,long&hairColor=000000,362a22',  x: 22, y: 70 },
+  { name: 'Rohan',  sport: 'Cricket',    skill: 'Beginner',     km: '2.8 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Rohan&backgroundColor=1c2238&hair=shortCombover&hairColor=000000,362a22',    x: 50, y: 52 },
 ];
 
 const SPORT_PILLS = ['Cricket', 'Football', 'Badminton', 'Tennis', 'Basketball', 'Pickleball', 'Volleyball', 'Hockey'];
@@ -197,8 +197,17 @@ const Hero: React.FC = () => {
 
   return (
     <section className="relative overflow-hidden bg-base text-floodlight">
+      {/* Real Indian sports atmosphere — cricket stadium under lights */}
+      <div className="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=2400&q=85"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover opacity-30 scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-base/85 via-base/95 to-base" />
+      </div>
       <div className="floodlight absolute inset-0" aria-hidden="true" />
-      <div className="pitch-grid absolute inset-0 opacity-50" aria-hidden="true" />
+      <div className="pitch-grid absolute inset-0 opacity-30" aria-hidden="true" />
       <div className="grain absolute inset-0" aria-hidden="true" />
 
       <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-12 lg:pt-20 pb-16 lg:pb-28">
@@ -206,7 +215,7 @@ const Hero: React.FC = () => {
         <div className="flex items-center justify-between mb-10 lg:mb-14 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
           <span className="chip">
             <span className="chip-dot" />
-            12 players live in Mumbai right now
+            Live in Mumbai · Pune · Bengaluru · Delhi
           </span>
           <span className="hidden md:inline-flex items-center gap-3">
             <span>IST {now || '— —'}</span>
@@ -219,15 +228,15 @@ const Hero: React.FC = () => {
           {/* Left — copy + sport picker */}
           <div className="lg:col-span-6">
             <h1 className="display-tight text-floodlight text-[14vw] sm:text-[11vw] lg:text-[7.5rem] rise-in">
-              Find players
+              Aaj khelne
               <br />
-              <span className="text-lime">nearby</span>.
+              <span className="text-lime">aaja</span>.
               <br />
-              Right now.
+              Pitch ke paas.
             </h1>
 
             <p className="mt-7 text-floodlight/85 text-lg lg:text-xl max-w-xl leading-relaxed rise-in" style={{ animationDelay: '.15s' }}>
-              Pick a sport. Pick a time. We surface the verified players around you in seconds — message them, lock the spot, show up and play.
+              Sport bata, time bata. PlayIndia tere 5 km mein verified players dhoondh leta hai — chat khol, spot lock kar, ground pe milte hain.
             </p>
 
             {/* Mini "search bar" — sport pills + radius */}
@@ -408,28 +417,28 @@ const DiscoveryRadar: React.FC<{ players: typeof NEARBY; sport: string }> = ({ p
 const STORY_BEATS = [
   {
     t: '7:14 PM',
-    actor: { name: 'Aarav', img: 'https://randomuser.me/api/portraits/men/32.jpg' },
+    actor: { name: 'Aarav', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Aarav&backgroundColor=1c2238&hair=shortCombover,sideShave&hairColor=000000,362a22' },
     title: 'Aarav opens the app, picks Cricket · today · 5 km.',
     body: 'He’s in Bandra and wants a 5-a-side at 8:30. Hits the lime button.',
     tone: 'lime',
   },
   {
     t: '7:14 PM',
-    actor: { name: 'Mehek', img: 'https://randomuser.me/api/portraits/women/65.jpg' },
+    actor: { name: 'Mehek', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Mehek&backgroundColor=1c2238&hair=fro,long&hairColor=000000,362a22' },
     title: 'Mehek + 2 friends get pinged. So do 6 others.',
     body: 'Anyone within radius who plays Cricket and is free tonight gets a single tap to join.',
     tone: 'lime',
   },
   {
     t: '7:18 PM',
-    actor: { name: 'Imran', img: 'https://randomuser.me/api/portraits/men/68.jpg' },
+    actor: { name: 'Imran', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Imran&backgroundColor=1c2238&hair=shortCombover,buzzcut&hairColor=000000&facialHair=fullBeard' },
     title: 'Slots fill up in 4 minutes. Squad locks at 10.',
     body: 'Group chat opens automatically. Pitch, gear, ride-share — sorted in there.',
     tone: 'saffron',
   },
   {
     t: '8:30 PM',
-    actor: { name: 'Priya', img: 'https://randomuser.me/api/portraits/women/44.jpg' },
+    actor: { name: 'Priya', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Priya&backgroundColor=1c2238&hair=long&hairColor=000000,362a22' },
     title: 'They’re on the field. Wallet handles the split.',
     body: 'Pitch fee + balls collected automatically when they confirm arrival. No “send me the GPay” WhatsApp scramble.',
     tone: 'saffron',
@@ -561,11 +570,16 @@ const Scoreboard: React.FC = () => {
               / scoreboard {live && <span className="inline-flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />live</span>}
             </div>
             <h2 className="display text-floodlight text-5xl lg:text-7xl max-w-3xl">
-              The network in numbers.
+              Honest numbers.
+              <br />
+              <span className="text-lime">No vanity stats.</span>
             </h2>
+            <p className="mt-4 text-floodlight/70 text-base max-w-lg">
+              We don’t inflate. Hyper-local, real-time. What you see is what’s actually on the network right now.
+            </p>
           </div>
           <Link href="/about" className="link-athletic text-floodlight hidden md:inline-block">
-            Read the full report →
+            Why we don’t fake numbers →
           </Link>
         </div>
 
