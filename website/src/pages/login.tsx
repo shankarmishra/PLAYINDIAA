@@ -166,177 +166,212 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    <div className="relative min-h-[calc(100vh-4rem)] bg-base text-floodlight overflow-hidden">
       <Head>
-        <title>Login - TeamUp India Sports Platform</title>
-        <meta name="description" content="Login to your TeamUp India account as player, coach, store, or delivery partner" />
+        <title>Sign in — PlayIndia</title>
+        <meta name="description" content="Sign in to PlayIndia as player, coach, store, or delivery partner" />
       </Head>
 
-      <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full space-y-8">
-          {/* Header */}
-          <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">Welcome Back</h1>
-            <p className="text-lg text-gray-600">Login to your TeamUp India account</p>
-          </div>
+      <div className="floodlight absolute inset-0" aria-hidden="true" />
+      <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
 
-          {/* Login Form Card */}
-          <div className="bg-white rounded-xl shadow-2xl p-8 border border-gray-200">
+      <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        {/* ── Left: brand panel ───────────────────────────────────────── */}
+        <div className="lg:col-span-6 lg:sticky lg:top-24">
+          <div className="chip mb-8">
+            <span className="chip-dot" />
+            Back on the network
+          </div>
+          <h1 className="display-tight text-floodlight text-6xl lg:text-8xl leading-[0.86]">
+            Welcome
+            <br />
+            back to the
+            <br />
+            <span className="text-lime">floodlights.</span>
+          </h1>
+          <p className="mt-6 text-floodlight/70 text-lg leading-relaxed max-w-md">
+            Sign in to your PlayIndia account. The same email gets you onto the player, coach, store or delivery rail — we route you to the right place.
+          </p>
+
+          {/* Mini scoreboard, just for vibe */}
+          <div className="mt-10 grid grid-cols-3 gap-2 max-w-md">
+            {[
+              { v: '47K', l: 'Players online' },
+              { v: '1.9K', l: 'Coaches active' },
+              { v: '134', l: 'Cities live' },
+            ].map((s) => (
+              <div key={s.l} className="rounded-md border border-line bg-surface px-3 py-3">
+                <div className="font-display tnum text-floodlight text-2xl leading-none">{s.v}</div>
+                <div className="mt-1 text-[10px] font-mono uppercase tracking-[0.18em] text-muted">{s.l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ── Right: form card ────────────────────────────────────────── */}
+        <div className="lg:col-span-6">
+          <div className="relative card p-7 lg:p-10 max-w-md lg:ml-auto">
+            <div className="flex items-center justify-between mb-7">
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">/ sign-in</div>
+                <h2 className="mt-2 font-display text-floodlight text-3xl">Step onto the pitch</h2>
+              </div>
+            </div>
+
             {error && (
-              <div className="bg-red-50 border-l-4 border-red-500 text-red-700 px-4 py-3 rounded mb-6" role="alert">
-                <div className="flex">
-                  <div className="flex-shrink-0">
-                    <svg className="h-5 w-5 text-red-500" viewBox="0 0 20 20" fill="currentColor">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-                    </svg>
-                  </div>
-                  <div className="ml-3">
-                    <p className="text-sm font-medium">{error}</p>
-                  </div>
-                </div>
+              <div
+                role="alert"
+                className="mb-5 flex gap-3 rounded-lg border border-saffron/40 bg-saffron/10 px-4 py-3 text-sm text-floodlight"
+              >
+                <svg viewBox="0 0 20 20" className="w-5 h-5 mt-0.5 flex-shrink-0 text-saffron" fill="currentColor">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.7 7.3a1 1 0 00-1.4 1.4L8.6 10l-1.3 1.3a1 1 0 101.4 1.4L10 11.4l1.3 1.3a1 1 0 001.4-1.4L11.4 10l1.3-1.3a1 1 0 00-1.4-1.4L10 8.6 8.7 7.3z" clipRule="evenodd" />
+                </svg>
+                <span>{error}</span>
               </div>
             )}
-            
-            <form onSubmit={handleLogin} className="space-y-6">
+
+            <form onSubmit={handleLogin} className="space-y-5">
+              <Field
+                id="email"
+                label="Email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={setEmail}
+                placeholder="you@example.com"
+              />
+
               <div>
-                <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
-                  Email Address *
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="appearance-none relative block w-full px-4 py-3 border-2 border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 focus:z-10 transition"
-                  placeholder="your.email@example.com"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">
-                  Password *
+                <label htmlFor="password" className="flex items-center justify-between mb-2">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-muted">Password</span>
+                  <Link href="/forgot-password" className="text-[11px] font-mono uppercase tracking-[0.18em] text-lime hover:underline">
+                    Forgot?
+                  </Link>
                 </label>
                 <div className="relative">
                   <input
                     id="password"
                     name="password"
-                    type={passwordVisible ? "text" : "password"}
+                    type={passwordVisible ? 'text' : 'password'}
                     autoComplete="current-password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
-                    className="appearance-none relative block w-full px-4 py-3 pr-12 border-2 border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 focus:z-10 transition"
-                    placeholder="Enter your password"
+                    placeholder="••••••••"
+                    className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 pr-12 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
                   />
                   <button
                     type="button"
-                    className="absolute inset-y-0 right-0 pr-3 flex items-center"
                     onClick={() => setPasswordVisible(!passwordVisible)}
-                    aria-label={passwordVisible ? "Hide password" : "Show password"}
+                    aria-label={passwordVisible ? 'Hide password' : 'Show password'}
+                    className="absolute inset-y-0 right-3 flex items-center text-muted hover:text-lime transition-colors"
                   >
                     {passwordVisible ? (
-                      <svg className="h-5 w-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.5 12C3.7 7.9 7.5 5 12 5s8.3 2.9 9.5 7c-1.2 4.1-5 7-9.5 7s-8.3-2.9-9.5-7z" />
                       </svg>
                     ) : (
-                      <svg className="h-5 w-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.9 18.8A10 10 0 0112 19c-4.5 0-8.3-2.9-9.5-7a10 10 0 011.6-3M9.9 9.9a3 3 0 114.2 4.2M9.9 9.9l4.2 4.2M9.9 9.9 6.6 6.6m7.5 7.5 3.3 3.3M3 3l3.6 3.6m0 0A10 10 0 0112 5c4.5 0 8.3 2.9 9.5 7a10 10 0 01-4.1 5.4M3 3l18 18" />
                       </svg>
                     )}
                   </button>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between">
-                <div className="flex items-center">
-                  <input
-                    id="remember-me"
-                    name="remember-me"
-                    type="checkbox"
-                    className="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded"
-                  />
-                  <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-700">
-                    Remember me
-                  </label>
-                </div>
+              <label className="flex items-center gap-2.5 text-sm text-floodlight/80 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  className="appearance-none w-4 h-4 rounded border border-line bg-base checked:bg-lime checked:border-lime transition"
+                />
+                Stay signed in on this device
+              </label>
 
-                <div className="text-sm">
-                  <Link href="/forgot-password" className="font-medium text-red-600 hover:text-red-500 transition">
-                    Forgot password?
-                  </Link>
-                </div>
-              </div>
-              
               <button
                 type="submit"
                 disabled={loading}
-                className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-bold rounded-lg text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 disabled:opacity-50 disabled:cursor-not-allowed transition duration-300 shadow-lg"
+                className="btn-lime w-full justify-center !py-3.5 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? (
-                  <span className="flex items-center">
-                    <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  <>
+                    <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-30" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
+                      <path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.4 0 0 5.4 0 12h4z" />
                     </svg>
-                    Logging in...
-                  </span>
+                    Stepping in…
+                  </>
                 ) : (
-                  'Login'
+                  <>
+                    Sign in
+                    <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </>
                 )}
               </button>
             </form>
-            
-            <div className="mt-6">
-              <div className="relative">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-gray-300"></div>
-                </div>
-                <div className="relative flex justify-center text-sm">
-                  <span className="px-2 bg-white text-gray-500">Or</span>
-                </div>
-              </div>
 
-              <div className="mt-6 text-center space-y-3">
-                <p className="text-sm text-gray-600">
-                  Don't have an account?{' '}
-                  <Link href="/register" className="font-semibold text-red-600 hover:text-red-500 transition">
-                    Register here
-                  </Link>
-                </p>
-                <p className="text-sm text-gray-600">
-                  Admin?{' '}
-                  <Link href="/admin/login" className="font-semibold text-red-600 hover:text-red-500 transition">
-                    Login as Admin
-                  </Link>
-                </p>
-              </div>
+            <div className="mt-8 pt-6 border-t border-line">
+              <p className="text-sm text-muted">
+                New here?{' '}
+                <Link href="/register" className="text-lime hover:underline">
+                  Pick your role and join →
+                </Link>
+              </p>
+              <p className="mt-2 text-sm text-muted">
+                Platform admin?{' '}
+                <Link href="/admin/login" className="text-saffron hover:underline">
+                  Sign in to the admin console →
+                </Link>
+              </p>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="text-center">
-            <div className="flex justify-center space-x-6 text-sm">
-              <Link href="/register/coach" className="text-gray-600 hover:text-red-600 transition">
-                Register as Coach
+          {/* Quick-route chips below the card */}
+          <div className="mt-6 flex flex-wrap gap-2 max-w-md lg:ml-auto justify-end">
+            {[
+              { href: '/register/player', label: 'Player' },
+              { href: '/register/coach', label: 'Coach' },
+              { href: '/register/store', label: 'Store' },
+              { href: '/register/delivery', label: 'Delivery' },
+            ].map((r) => (
+              <Link key={r.href} href={r.href} className="chip hover:border-lime transition-colors">
+                Join as {r.label}
               </Link>
-              <span className="text-gray-300">|</span>
-              <Link href="/register/store" className="text-gray-600 hover:text-red-600 transition">
-                Register as Store
-              </Link>
-              <span className="text-gray-300">|</span>
-              <Link href="/register/delivery" className="text-gray-600 hover:text-red-600 transition">
-                Register as Delivery
-              </Link>
-            </div>
+            ))}
           </div>
         </div>
       </div>
     </div>
   );
 };
+
+const Field: React.FC<{
+  id: string;
+  label: string;
+  type?: string;
+  autoComplete?: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+}> = ({ id, label, type = 'text', autoComplete, value, onChange, placeholder }) => (
+  <div>
+    <label htmlFor={id} className="block mb-2 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
+      {label}
+    </label>
+    <input
+      id={id}
+      name={id}
+      type={type}
+      autoComplete={autoComplete}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      required
+      placeholder={placeholder}
+      className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+    />
+  </div>
+);
 
 export default Login;

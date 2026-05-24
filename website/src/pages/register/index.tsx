@@ -1,111 +1,183 @@
 import Head from 'next/head';
 import Link from 'next/link';
 
+const ROLES = [
+  {
+    id: '01',
+    title: 'Player',
+    href: '/register/player',
+    accent: 'lime' as const,
+    blurb: 'Find a coach, book a pitch, join a tournament, build your squad. Free to join.',
+    points: ['Skill-matched coaches', 'Pitch booking by the hour', 'Tournament entry', 'PlayPoints wallet'],
+    time: '~ 60 seconds',
+  },
+  {
+    id: '02',
+    title: 'Coach',
+    href: '/register/coach',
+    accent: 'lime' as const,
+    blurb: 'Run your sessions and academy on autopilot. Auto-scheduling, payouts, parent updates.',
+    points: ['Verified coach profile', 'Academy mode', 'Direct payouts', 'Performance ledger'],
+    time: '~ 8 minutes',
+    badge: 'KYC required',
+  },
+  {
+    id: '03',
+    title: 'Store',
+    href: '/register/store',
+    accent: 'saffron' as const,
+    blurb: 'List your inventory, take orders, run flash sales, ship same-day in your city.',
+    points: ['Multi-vendor catalog', 'Live inventory', 'Sponsored placements', 'Same-day delivery'],
+    time: '~ 10 minutes',
+    badge: 'GST required',
+  },
+  {
+    id: '04',
+    title: 'Delivery',
+    href: '/register/delivery',
+    accent: 'saffron' as const,
+    blurb: 'Pick orders nearby, set your own hours, earn per drop. Weekly settlement.',
+    points: ['Self-scheduling', 'Live route', 'Weekly payouts', 'Insurance covered'],
+    time: '~ 5 minutes',
+    badge: 'Vehicle KYC',
+  },
+];
+
 export default function Register() {
   return (
-    <div>
+    <div className="relative bg-base text-floodlight overflow-hidden">
       <Head>
-        <title>Register - TeamUp India Sports Platform</title>
-        <meta name="description" content="Register as player, coach, store, or delivery partner on TeamUp India" />
+        <title>Pick your role — PlayIndia</title>
+        <meta name="description" content="Join PlayIndia as a player, coach, store, or delivery partner. India’s sports network." />
       </Head>
 
-      {/* Register Hero */}
-      <section className="py-20 px-6 bg-gradient-to-r from-gray-900 to-gray-800 text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl font-bold mb-6">Join TeamUp India</h1>
-          <p className="text-xl text-gray-300">Register as a coach, store, delivery partner, or player</p>
+      {/* Hero */}
+      <section className="relative">
+        <div className="floodlight absolute inset-0" aria-hidden="true" />
+        <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
+
+        <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 pb-10 lg:pt-20 lg:pb-12">
+          <div className="chip mb-7">
+            <span className="chip-dot" />
+            New player check-in
+          </div>
+          <div className="grid lg:grid-cols-12 gap-10 items-end">
+            <h1 className="lg:col-span-8 display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+              Pick your
+              <br />
+              <span className="text-lime">role</span>. Pick
+              <br />
+              your team.
+            </h1>
+            <p className="lg:col-span-4 text-floodlight/75 text-lg leading-relaxed">
+              One account. Four ways to use the network. Whatever you pick now, you can join the others later from your profile.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Registration Options */}
-      <section className="py-16 px-6 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">Choose Your Role</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <Link href="/register/coach" className="block bg-blue-50 hover:bg-blue-100 p-8 rounded-xl border border-blue-200 transition duration-300">
-              <div className="text-5xl mb-4 text-center">👨‍🏫</div>
-              <h3 className="text-2xl font-bold text-center mb-4 text-blue-700">Register as Coach</h3>
-              <p className="text-gray-600 text-center mb-4">Are you a certified coach looking to grow your business? Register to connect with players and manage bookings.</p>
-              <div className="text-center">
-                <button className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg transition duration-300">
-                  Register as Coach
-                </button>
-              </div>
-            </Link>
-            
-            <Link href="/register/store" className="block bg-orange-50 hover:bg-orange-100 p-8 rounded-xl border border-orange-200 transition duration-300">
-              <div className="text-5xl mb-4 text-center">🏪</div>
-              <h3 className="text-2xl font-bold text-center mb-4 text-orange-700">Register as Store</h3>
-              <p className="text-gray-600 text-center mb-4">Are you a sports equipment store? Register to reach more customers and grow your business.</p>
-              <div className="text-center">
-                <button className="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-6 rounded-lg transition duration-300">
-                  Register as Store
-                </button>
-              </div>
-            </Link>
-            
-            <Link href="/register/delivery" className="block bg-purple-50 hover:bg-purple-100 p-8 rounded-xl border border-purple-200 transition duration-300">
-              <div className="text-5xl mb-4 text-center">🚴</div>
-              <h3 className="text-2xl font-bold text-center mb-4 text-purple-700">Register as Delivery</h3>
-              <p className="text-gray-600 text-center mb-4">Earn by delivering sports equipment and connecting with customers. Register as a delivery partner.</p>
-              <div className="text-center">
-                <button className="bg-purple-500 hover:bg-purple-600 text-white font-semibold py-2 px-6 rounded-lg transition duration-300">
-                  Register as Delivery
-                </button>
-              </div>
-            </Link>
-            
-            <Link href="/register/player" className="block bg-green-50 hover:bg-green-100 p-8 rounded-xl border border-green-200 transition duration-300">
-              <div className="text-5xl mb-4 text-center">⚽</div>
-              <h3 className="text-2xl font-bold text-center mb-4 text-green-700">Register as Player</h3>
-              <p className="text-gray-600 text-center mb-4">Join as a player to find coaches, book sessions, join tournaments, and connect with other players.</p>
-              <div className="text-center">
-                <button className="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-6 rounded-lg transition duration-300">
-                  Register as Player
-                </button>
-              </div>
+      {/* Role cards */}
+      <section className="relative bg-base border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-14 lg:py-20">
+          <div className="grid md:grid-cols-2 gap-5">
+            {ROLES.map((role) => (
+              <Link
+                key={role.id}
+                href={role.href}
+                className="card relative p-7 lg:p-9 group overflow-hidden"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+                      {role.id} / role · {role.time}
+                    </div>
+                    <h2 className="font-display text-floodlight text-5xl mt-2 leading-none">
+                      Join as {role.title}
+                    </h2>
+                  </div>
+                  <span
+                    className="font-display text-7xl lg:text-8xl leading-none select-none transition-transform group-hover:translate-x-1"
+                    style={{
+                      color: role.accent === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)',
+                      opacity: 0.16,
+                    }}
+                  >
+                    {role.id}
+                  </span>
+                </div>
+
+                <p className="mt-5 text-floodlight/80 text-[15px] leading-relaxed max-w-md">
+                  {role.blurb}
+                </p>
+
+                <ul className="mt-6 grid grid-cols-2 gap-2">
+                  {role.points.map((p) => (
+                    <li key={p} className="flex items-center gap-2 text-sm text-floodlight">
+                      <span
+                        className="inline-block w-1.5 h-1.5 rounded-full"
+                        style={{ background: role.accent === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)' }}
+                      />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-8 flex items-center justify-between">
+                  <span className="link-athletic text-floodlight">
+                    Start onboarding
+                    <svg viewBox="0 0 24 24" className="inline w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </span>
+                  {role.badge && (
+                    <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-muted px-2 py-1 border border-line rounded-full">
+                      {role.badge}
+                    </span>
+                  )}
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-8 border-t border-line">
+            <p className="text-floodlight/70 text-sm">
+              Already on the network?
+            </p>
+            <Link href="/login" className="btn-ghost">
+              Sign in instead
+              <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Registration Benefits */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">Why Register with TeamUp India?</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="text-xl font-semibold mb-3 text-green-600">Verified Platform</h3>
-              <p className="text-gray-600">All coaches and service providers are verified to ensure quality and safety.</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="text-xl font-semibold mb-3 text-green-600">Earning Opportunities</h3>
-              <p className="text-gray-600">Coaches and delivery partners can earn through bookings and deliveries.</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="text-xl font-semibold mb-3 text-green-600">Growth & Support</h3>
-              <p className="text-gray-600">Access to analytics, marketing support, and business growth tools.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Why join */}
+      <section className="relative bg-surface border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ why we exist</div>
+          <h2 className="display text-floodlight text-4xl lg:text-6xl max-w-3xl">
+            Built so the
+            <br />
+            <span className="text-lime">small</span> guys win.
+          </h2>
 
-      {/* CTA */}
-      <section className="py-16 px-6 bg-gradient-to-r from-green-500 to-blue-500 text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold mb-6">Ready to Join Our Ecosystem?</h2>
-          <p className="text-xl mb-8">Register today and become part of India's largest sports community.</p>
-          <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-            <button className="bg-white text-green-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold transition duration-300">
-              Download App
-            </button>
-            <Link href="/login" className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 rounded-lg font-semibold transition duration-300">
-              Login
-            </Link>
+          <div className="mt-12 grid md:grid-cols-3 gap-6">
+            {[
+              { k: 'B1', t: 'Verified, every time', b: 'Players see KYC-checked coaches. Stores get GST-verified vendors. Reviews are linked to real bookings.' },
+              { k: 'B2', t: 'Local-first economics', b: 'Lower take rates than the global platforms. The corner store competes with the chain.' },
+              { k: 'B3', t: 'One profile, all roles', b: 'Today’s player can be tomorrow’s tournament organiser. Switch hats from the same account.' },
+            ].map((b) => (
+              <div key={b.k} className="border border-line rounded-2xl p-7 bg-base">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-3">{b.k} / promise</div>
+                <h3 className="font-display text-floodlight text-2xl leading-tight">{b.t}</h3>
+                <p className="mt-3 text-floodlight/70 text-[15px] leading-relaxed">{b.b}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
-      </div>
+    </div>
   );
 }
