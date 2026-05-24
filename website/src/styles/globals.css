@@ -1,26 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
+/* ========================================================================
+   STADIUM — design system for PlayIndia / TeamUp India
+   A floodlit, athletic, urban Indian sports-tech aesthetic.
+   ======================================================================== */
+
+@theme {
+  /* Palette — stadium night */
+  --color-base: #0a0e1a;
+  --color-surface: #131829;
+  --color-surface-2: #1c2238;
+  --color-line: #2a3050;
+  --color-floodlight: #f8f8f0;
+  --color-muted: #9aa3bd;
+
+  /* Energy accents */
+  --color-lime: #caff33;
+  --color-lime-dim: #9bc424;
+  --color-saffron: #ff6b35;
+  --color-saffron-dim: #cc4d1f;
+  --color-pitch: #22c55e;
+
+  /* Typography */
+  --font-display: "Archivo Black", "Impact", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radii & motion */
+  --radius-card: 18px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body {
+  background: var(--color-base);
+  color: var(--color-floodlight);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+::selection {
+  background: var(--color-lime);
+  color: var(--color-base);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Tabular numerals for stat blocks and timestamps */
+.tnum, .font-mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
+
+/* Display heading utility */
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+.display-tight {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+/* ── Atmosphere ─────────────────────────────────────────────────────────── */
+
+/* Subtle film grain — applied as overlay */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+}
+
+/* Stadium pitch line grid — used as section backgrounds */
+.pitch-grid {
+  background-image:
+    linear-gradient(to right, rgba(202, 255, 51, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(202, 255, 51, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Hot floodlight radial glow */
+.floodlight {
+  background:
+    radial-gradient(ellipse 100% 60% at 50% -10%, rgba(202, 255, 51, 0.14), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 80% 100%, rgba(255, 107, 53, 0.10), transparent 70%);
+}
+
+/* Diagonal section divider */
+.cut-top {
+  clip-path: polygon(0 0, 100% 6%, 100% 100%, 0 100%);
+}
+.cut-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 0 100%);
+}
+
+/* ── Components ─────────────────────────────────────────────────────────── */
+
+/* Primary CTA — lime, athletic, snappy */
+.btn-lime {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.95rem 1.5rem;
+  background: var(--color-lime);
+  color: var(--color-base);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  transition: transform .18s cubic-bezier(.2,.7,.3,1.4), box-shadow .25s ease, background .25s ease;
+  box-shadow: 0 0 0 0 rgba(202, 255, 51, 0.55);
+}
+.btn-lime:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px -10px rgba(202, 255, 51, 0.6), 0 0 0 4px rgba(202, 255, 51, 0.18);
+}
+.btn-lime:active { transform: translateY(0); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.95rem 1.5rem;
+  background: transparent;
+  color: var(--color-floodlight);
+  border: 1.5px solid var(--color-line);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  transition: border-color .25s ease, background .25s ease, transform .18s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--color-lime);
+  background: rgba(202, 255, 51, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Pill / chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-line);
+  border-radius: 9999px;
+  background: rgba(202, 255, 51, 0.04);
+  color: var(--color-floodlight);
+}
+.chip-dot {
+  width: 6px; height: 6px; border-radius: 9999px;
+  background: var(--color-lime);
+  box-shadow: 0 0 10px var(--color-lime);
+  animation: chip-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes chip-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.4); }
+}
+
+/* Card surface */
+.card {
+  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-2) 100%);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  transition: transform .35s cubic-bezier(.2,.7,.3,1), border-color .35s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(202, 255, 51, 0.4);
+}
+
+/* Link underline athletic */
+.link-athletic {
+  position: relative;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+}
+.link-athletic::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 2px;
+  background: var(--color-lime);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform .35s cubic-bezier(.7,0,.3,1);
+}
+.link-athletic:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────── */
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: inline-flex;
+  animation: marquee 38s linear infinite;
+  will-change: transform;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise-in {
+  opacity: 0;
+  animation: rise-in .9s cubic-bezier(.16,.84,.3,1) forwards;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(202, 255, 51, 0.0); }
+  50%      { box-shadow: 0 0 60px -10px rgba(202, 255, 51, 0.4); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-base); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--color-lime-dim); }
