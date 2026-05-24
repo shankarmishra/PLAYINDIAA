@@ -1,179 +1,275 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 
+/* =========================================================================
+   /help — Help centre.
+   Search bar (cosmetic), categorised topic grid, top FAQs, contact channels.
+   ========================================================================= */
+
+const CATEGORIES = [
+  {
+    code: 'H-01',
+    title: 'Account',
+    blurb: 'Sign-up, login, OTP, password resets, profile photo, deletion requests.',
+    topics: ['Reset password', 'Change mobile number', 'Delete account', 'Profile photo upload'],
+    accent: 'lime',
+  },
+  {
+    code: 'H-02',
+    title: 'Bookings',
+    blurb: 'PlayPoints, pitch slots, coach sessions, cancellation rules, reschedules.',
+    topics: ['Reschedule a slot', 'No-show policy', 'Group bookings', 'Coach availability'],
+    accent: 'lime',
+  },
+  {
+    code: 'H-03',
+    title: 'Payouts',
+    blurb: 'Wallet ledger, weekly settlements, bank linking, GST invoices, hold flags.',
+    topics: ['Add bank account', 'Settlement schedule', 'Download invoice', 'Withdrawal limits'],
+    accent: 'saffron',
+  },
+  {
+    code: 'H-04',
+    title: 'KYC',
+    blurb: 'Aadhaar verification, face match, GSTIN proof, store license uploads.',
+    topics: ['Re-submit Aadhaar', 'GST verification failed', 'Re-do face match', 'Document formats'],
+    accent: 'saffron',
+  },
+  {
+    code: 'H-05',
+    title: 'Tournaments',
+    blurb: 'Entry fees, bracket rules, walkovers, certificates, prize disbursement.',
+    topics: ['Walkover rules', 'Prize money timeline', 'Certificate download', 'Bracket disputes'],
+    accent: 'lime',
+  },
+  {
+    code: 'H-06',
+    title: 'Store & orders',
+    blurb: 'Listings, stock sync, returns, refunds, delivery handoff, sponsored ads.',
+    topics: ['Return window', 'Cancel an order', 'Sponsored placement', 'GST invoice download'],
+    accent: 'lime',
+  },
+  {
+    code: 'H-07',
+    title: 'Delivery',
+    blurb: 'Route assignment, weekly earnings, insurance claims, vehicle RC.',
+    topics: ['Earnings dispute', 'Insurance claim', 'Update vehicle', 'Active hours'],
+    accent: 'saffron',
+  },
+  {
+    code: 'H-08',
+    title: 'Safety & trust',
+    blurb: 'Report a player, blocked accounts, fake review takedowns, child safety.',
+    topics: ['Block someone', 'Report fake review', 'Child safety norms', 'Coach misconduct'],
+    accent: 'saffron',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'My booking was cancelled by the coach — when do I get my refund?',
+    a: 'Refunds land back in your PlayIndia wallet within 4 hours of a coach-side cancellation. If you want it back in your bank account, head to Wallet → Withdraw — it settles in 1-2 working days via UPI.',
+  },
+  {
+    q: 'How long does KYC verification actually take?',
+    a: 'Aadhaar + face match is instant for 92% of users. GSTIN and shop-license checks for stores take 1-3 working days because we cross-check with the actual GST portal. Delivery vehicle RC reviews are usually under 24 hours.',
+  },
+  {
+    q: 'Can I book a pitch without creating an account?',
+    a: 'Browsing PlayPoints is open to everyone — you can see live availability and pricing without signing in. But to actually lock a slot, you need a verified mobile number so the venue knows who turned up.',
+  },
+  {
+    q: 'Why was my coach booking flagged as “held for review”?',
+    a: 'A hold usually means the coach hasn’t completed their weekly attendance ledger, or a parent has raised an open complaint. We hold the payout — not the session — until the coach clears the flag. Email help@playindia.com if you’re the player affected.',
+  },
+  {
+    q: 'Do you charge a commission on tournament entry fees?',
+    a: 'Yes — 2.5% platform fee + payment gateway costs (around 1.8%). That’s it. No “convenience fee”, no “service charge”, no hidden line items. Organisers see the exact split before they publish.',
+  },
+  {
+    q: 'I’m a store owner — when does my weekly settlement land?',
+    a: 'Every Tuesday by 4pm IST, for the previous Mon–Sun cycle. If Tuesday is a bank holiday, it shifts to Wednesday. The settlement report is downloadable as a CSV from your dashboard with GST and TDS already split out.',
+  },
+];
+
 const HelpPage = () => {
+  const [query, setQuery] = useState('');
+
   return (
-    <div>
+    <div className="bg-base text-floodlight">
       <Head>
-        <title>Help Center - TeamUp India</title>
-        <meta name="description" content="Get help and support for TeamUp India platform" />
+        <title>Help centre — PlayIndia</title>
+        <meta name="description" content="Search topics, browse categories, read the most common questions. Reach the PlayIndia team if you’re stuck." />
       </Head>
 
-      {/* Hero Section */}
-      <section className="py-20 px-6 bg-gradient-to-r from-gray-900 to-gray-800 text-white">
-        <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Help Center</h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Find answers to your questions or get in touch with our support team
-          </p>
+      {/* ── Hero ──────────────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1486286701208-1d58e9338013?auto=format&fit=crop&w=2400&q=85"
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover opacity-20 scale-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-base/85 via-base/95 to-base" />
         </div>
-      </section>
+        <div className="floodlight absolute inset-0" aria-hidden="true" />
+        <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
 
-      {/* Search Bar */}
-      <section className="py-8 px-6 bg-white">
-        <div className="max-w-3xl mx-auto">
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Search for help topics..."
-              className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-            />
-            <div className="absolute left-4 top-3.5">
-              <svg className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-12 lg:pb-16">
+          <div className="chip mb-7">
+            <span className="chip-dot" />
+            Average reply 3h 22m · 6 days a week
+          </div>
+          <div className="grid lg:grid-cols-12 gap-10 items-end">
+            <h1 className="lg:col-span-8 display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+              Stuck?
+              <br />
+              <span className="text-lime">Pakad lo</span>
+              <br />
+              the answer.
+            </h1>
+            <p className="lg:col-span-4 text-floodlight/80 text-lg leading-relaxed">
+              Search a topic, browse a category, or just yell at the team. We answer in your inbox the same working day — promise made on the pitch.
+            </p>
+          </div>
+
+          {/* Search bar (cosmetic) */}
+          <div className="mt-12 card p-3 lg:p-4 max-w-3xl">
+            <div className="flex items-center gap-3 px-3 lg:px-4">
+              <svg viewBox="0 0 24 24" className="w-5 h-5 lg:w-6 lg:h-6 text-lime" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
               </svg>
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="‘refund my PlayPoints booking’, ‘update Aadhaar’, ‘store payouts’…"
+                className="flex-1 bg-transparent text-floodlight placeholder:text-muted py-3 lg:py-3.5 focus:outline-none text-base lg:text-lg"
+              />
+              <button className="btn-lime !py-2.5 !px-4 !text-xs hidden sm:inline-flex">
+                Search
+                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+            <div className="mt-3 px-3 lg:px-4 flex flex-wrap gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-muted">
+              <span>/ try:</span>
+              {['cancellation', 'kyc stuck', 'wallet withdraw', 'change mobile'].map((t) => (
+                <button
+                  key={t}
+                  onClick={() => setQuery(t)}
+                  className="px-2 py-0.5 rounded-full border border-line hover:border-lime hover:text-lime transition"
+                >
+                  {t}
+                </button>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Help Categories */}
-      <section className="py-16 bg-white px-6">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">How can we help you?</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Link href="/help/account" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-              <div className="text-4xl mb-4 text-red-500">👤</div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Account Help</h3>
-              <p className="text-gray-600">
-                Registration, login, profile management, and account security
-              </p>
-            </Link>
-            
-            <Link href="/help/coach" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-              <div className="text-4xl mb-4 text-green-500">👨‍🏫</div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Coach Support</h3>
-              <p className="text-gray-600">
-                Booking management, earnings, profile setup, and coaching tools
-              </p>
-            </Link>
-            
-            <Link href="/help/store" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-              <div className="text-4xl mb-4 text-blue-500">🏪</div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Store Support</h3>
-              <p className="text-gray-600">
-                Product listings, orders, inventory, and sales management
-              </p>
-            </Link>
-            
-            <Link href="/help/delivery" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-              <div className="text-4xl mb-4 text-purple-500">🚚</div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Delivery Support</h3>
-              <p className="text-gray-600">
-                Delivery assignments, earnings, and route optimization
-              </p>
-            </Link>
-            
-            <Link href="/help/payment" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-              <div className="text-4xl mb-4 text-yellow-500">💳</div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Payment Issues</h3>
-              <p className="text-gray-600">
-                Payment methods, refunds, billing, and transaction history
-              </p>
-            </Link>
-            
-            <Link href="/help/technical" className="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300">
-              <div className="text-4xl mb-4 text-indigo-500">💻</div>
-              <h3 className="text-xl font-bold mb-3 text-gray-900">Technical Support</h3>
-              <p className="text-gray-600">
-                App issues, website problems, and technical troubleshooting
-              </p>
-            </Link>
+      {/* ── Categories ────────────────────────────────────────────────── */}
+      <section className="relative bg-base border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
+          <div className="grid lg:grid-cols-12 gap-10 items-end mb-12">
+            <div className="lg:col-span-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ topics</div>
+              <h2 className="display text-floodlight text-4xl lg:text-6xl">
+                Pick a
+                <br />
+                category.
+              </h2>
+            </div>
+            <p className="lg:col-span-5 text-floodlight/75 text-base leading-relaxed">
+              Eight rooms in the help centre. Each one has the four most asked questions surfaced up top.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden">
+            {CATEGORIES.map((c) => (
+              <article key={c.code} className="bg-base p-6 lg:p-7 hover:bg-surface/40 transition-colors group">
+                <div className="flex items-start justify-between">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{c.code}</span>
+                  <span
+                    className="inline-block w-1.5 h-1.5 rounded-full"
+                    style={{ background: c.accent === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)' }}
+                  />
+                </div>
+                <h3 className="mt-3 font-display text-floodlight text-2xl">{c.title}</h3>
+                <p className="mt-2 text-floodlight/70 text-sm leading-relaxed">{c.blurb}</p>
+                <ul className="mt-5 space-y-2">
+                  {c.topics.map((t) => (
+                    <li key={t} className="flex items-center gap-2 text-sm text-floodlight/85 group/topic">
+                      <svg viewBox="0 0 24 24" className="w-3 h-3 text-muted group-hover/topic:text-lime transition" fill="none" stroke="currentColor" strokeWidth="2.5">
+                        <path d="M5 12h14m-6-6 6 6-6 6" />
+                      </svg>
+                      <span className="hover:text-lime cursor-pointer transition">{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Popular Help Topics */}
-      <section className="py-16 bg-white px-6">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Popular Help Topics</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-lg font-bold text-gray-900 mb-3">How do I update my profile information?</h3>
-              <p className="text-gray-600 mb-4">
-                Learn how to update your personal information, profile picture, and preferences.
+      {/* ── Top FAQs ──────────────────────────────────────────────────── */}
+      <section className="relative bg-surface border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
+          <div className="grid lg:grid-cols-12 gap-10 mb-12">
+            <div className="lg:col-span-5">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ asked every week</div>
+              <h2 className="display text-floodlight text-4xl lg:text-6xl leading-[0.9]">
+                Top
+                <br />
+                <span className="text-lime">FAQs</span>.
+              </h2>
+              <p className="mt-5 text-floodlight/70 text-base leading-relaxed">
+                The six we field in support tickets, group chats and at MIG Club tea-breaks more than any others.
               </p>
-              <Link href="/help/profile-update" className="text-red-600 font-medium hover:underline">Learn more →</Link>
             </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-lg font-bold text-gray-900 mb-3">How do I reset my password?</h3>
-              <p className="text-gray-600 mb-4">
-                Step-by-step guide to reset your password if you've forgotten it.
-              </p>
-              <Link href="/help/password-reset" className="text-red-600 font-medium hover:underline">Learn more →</Link>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-lg font-bold text-gray-900 mb-3">How do I cancel a booking?</h3>
-              <p className="text-gray-600 mb-4">
-                Information about canceling bookings and understanding cancellation policies.
-              </p>
-              <Link href="/help/booking-cancel" className="text-red-600 font-medium hover:underline">Learn more →</Link>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-lg font-bold text-gray-900 mb-3">How do I track my order?</h3>
-              <p className="text-gray-600 mb-4">
-                Learn how to track your sports equipment orders from purchase to delivery.
-              </p>
-              <Link href="/help/order-tracking" className="text-red-600 font-medium hover:underline">Learn more →</Link>
+
+            <div className="lg:col-span-7 space-y-3">
+              {FAQS.map((f, i) => (
+                <FaqRow key={i} idx={i} q={f.q} a={f.a} />
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Contact Support */}
-      <section className="py-16 bg-white px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Still need help?</h2>
-          <p className="text-lg text-gray-700 mb-8">
-            Our support team is here to assist you. Contact us through your preferred channel.
-          </p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
+      {/* ── Still stuck — contact ─────────────────────────────────────── */}
+      <section className="relative bg-base border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
+          <div className="card p-7 lg:p-12 grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ nothing fits?</div>
+              <h2 className="display text-floodlight text-4xl lg:text-5xl leading-[0.9]">
+                Bhej do email,
+                <br />
+                hum jawab denge.
+              </h2>
+              <p className="mt-5 text-floodlight/75 text-base leading-relaxed max-w-xl">
+                If the centre doesn’t have what you need, raise a support ticket. Players, coaches and store owners go to different queues so you don’t wait behind irrelevant tickets.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link href="/support" className="btn-lime">
+                  Raise a ticket
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </Link>
+                <Link href="/contact" className="btn-ghost">
+                  Or write to us
+                </Link>
               </div>
-              <h3 className="text-lg font-bold mb-2">Phone Support</h3>
-              <p className="text-gray-600">+91 98765 43210</p>
-              <p className="text-gray-500 text-sm">Mon-Fri, 9AM-6PM</p>
             </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-bold mb-2">Live Chat</h3>
-              <p className="text-gray-600">Chat with our support team</p>
-              <button className="mt-2 text-red-600 font-medium hover:underline">Start Chat</button>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-bold mb-2">Email Support</h3>
-              <p className="text-gray-600">support@teamupindia.com</p>
-              <p className="text-gray-500 text-sm">Response within 24 hours</p>
+
+            <div className="lg:col-span-5 grid gap-3">
+              <ContactStrip code="K1" tone="lime" head="help@playindia.com" sub="Players · coaches · KYC" />
+              <ContactStrip code="K2" tone="saffron" head="partners@playindia.com" sub="Stores · delivery · settlements" />
+              <ContactStrip code="K3" tone="floodlight" head="+91 80 4000 1100" sub="Mon-Sat · 10:00–19:00 IST" />
             </div>
           </div>
         </div>
@@ -181,5 +277,41 @@ const HelpPage = () => {
     </div>
   );
 };
+
+const FaqRow: React.FC<{ idx: number; q: string; a: string }> = ({ idx, q, a }) => {
+  const [open, setOpen] = useState(idx === 0);
+  return (
+    <div className="card p-5 lg:p-6 cursor-pointer" onClick={() => setOpen(!open)}>
+      <div className="flex items-start justify-between gap-5">
+        <div className="flex items-start gap-4">
+          <span className="font-display text-lime text-2xl tnum leading-none mt-0.5">{String(idx + 1).padStart(2, '0')}</span>
+          <h3 className="font-display text-floodlight text-lg lg:text-xl leading-tight">{q}</h3>
+        </div>
+        <span className={`shrink-0 mt-1 w-7 h-7 rounded-full border border-line flex items-center justify-center transition-transform ${open ? 'rotate-45 border-lime bg-lime/10' : ''}`}>
+          <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-lime" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </span>
+      </div>
+      {open && (
+        <p className="mt-4 text-floodlight/75 text-[15px] leading-relaxed pl-9">{a}</p>
+      )}
+    </div>
+  );
+};
+
+const ContactStrip: React.FC<{ code: string; tone: 'lime' | 'saffron' | 'floodlight'; head: string; sub: string }> = ({ code, tone, head, sub }) => (
+  <div className="border border-line rounded-xl p-4 bg-base/40 hover:border-lime transition-colors">
+    <div className="flex items-center justify-between">
+      <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{code} / channel</span>
+      <span
+        className="inline-block w-1.5 h-1.5 rounded-full"
+        style={{ background: tone === 'lime' ? 'var(--color-lime)' : tone === 'saffron' ? 'var(--color-saffron)' : 'var(--color-floodlight)' }}
+      />
+    </div>
+    <div className="mt-2 font-display text-floodlight text-lg break-all">{head}</div>
+    <div className="mt-1 text-floodlight/70 text-xs">{sub}</div>
+  </div>
+);
 
 export default HelpPage;

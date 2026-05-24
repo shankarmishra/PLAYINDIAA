@@ -31,7 +31,7 @@ const RegistrationStatusPage = () => {
       try {
         setLoading(true);
         setError(null);
-        
+
         const token = typeof window !== 'undefined' ? localStorage.getItem('userToken') : null;
         const pendingEmail = typeof window !== 'undefined' ? localStorage.getItem('pendingUserEmail') : null;
         const storedUser = typeof window !== 'undefined' ? localStorage.getItem('user') : null;
@@ -40,9 +40,8 @@ const RegistrationStatusPage = () => {
 
         // If user has pending email from login attempt, try to get user data
         if (pendingEmail && statusParam === 'pending') {
-          // Try to get user data from pendingUserData first, then stored user
           const pendingUserData = typeof window !== 'undefined' ? localStorage.getItem('pendingUserData') : null;
-          
+
           if (pendingUserData) {
             try {
               const userData = JSON.parse(pendingUserData);
@@ -55,7 +54,7 @@ const RegistrationStatusPage = () => {
                 status: userData.status || 'pending',
                 profileComplete: userData.profileComplete || false,
                 createdAt: userData.createdAt || new Date().toISOString(),
-                roleData: userData.roleData || null
+                roleData: userData.roleData || null,
               });
               setLoading(false);
               return;
@@ -63,8 +62,7 @@ const RegistrationStatusPage = () => {
               console.error('Error parsing pending user data:', e);
             }
           }
-          
-          // Try to get user data from stored user
+
           if (storedUser) {
             try {
               const userData = JSON.parse(storedUser);
@@ -77,7 +75,7 @@ const RegistrationStatusPage = () => {
                 status: userData.status || 'pending',
                 profileComplete: userData.profileComplete || false,
                 createdAt: userData.createdAt || new Date().toISOString(),
-                roleData: userData.roleData || null
+                roleData: userData.roleData || null,
               });
               setLoading(false);
               return;
@@ -85,8 +83,7 @@ const RegistrationStatusPage = () => {
               console.error('Error parsing stored user:', e);
             }
           }
-          
-          // If no stored user, show basic pending status
+
           setUserStatus({
             id: '',
             name: 'User',
@@ -96,13 +93,12 @@ const RegistrationStatusPage = () => {
             status: 'pending',
             profileComplete: false,
             createdAt: new Date().toISOString(),
-            roleData: null
+            roleData: null,
           });
           setLoading(false);
           return;
         }
 
-        // If user is logged in, fetch their current status
         if (token) {
           try {
             const response: any = await ApiService.auth.me();
@@ -117,13 +113,12 @@ const RegistrationStatusPage = () => {
                 status: user.status || 'pending',
                 profileComplete: user.profileComplete || false,
                 createdAt: user.createdAt || new Date().toISOString(),
-                roleData: user.roleData || null
+                roleData: user.roleData || null,
               });
             }
           } catch (err: any) {
             console.error('Error fetching user status:', err);
             if (err.response?.status === 401) {
-              // Token expired, clear it
               if (typeof window !== 'undefined') {
                 localStorage.removeItem('userToken');
                 localStorage.removeItem('user');
@@ -145,14 +140,12 @@ const RegistrationStatusPage = () => {
 
     fetchUserStatus();
 
-    // Auto-refresh every 60 seconds to check for status updates (reduced frequency to avoid rate limiting)
     const refreshInterval = setInterval(() => {
-      // Only refresh if user is logged in and status is pending
       const token = typeof window !== 'undefined' ? localStorage.getItem('userToken') : null;
       if (token && userStatus?.status === 'pending') {
         fetchUserStatus();
       }
-    }, 60000); // Increased to 60 seconds to reduce API calls
+    }, 60000);
 
     return () => clearInterval(refreshInterval);
   }, []);
@@ -168,12 +161,9 @@ const RegistrationStatusPage = () => {
     setError(null);
 
     try {
-      const backendUrl = BACKEND_API_URL;
       const token = typeof window !== 'undefined' ? localStorage.getItem('userToken') : null;
-      
-      // Try to fetch user by email using admin API (if admin) or check logged-in user
+
       if (token) {
-        // First check if logged-in user matches
         try {
           const response: any = await ApiService.auth.me();
           if (response.data && response.data.success && response.data.user) {
@@ -188,7 +178,7 @@ const RegistrationStatusPage = () => {
                 status: user.status || 'pending',
                 profileComplete: user.profileComplete || false,
                 createdAt: user.createdAt || new Date().toISOString(),
-                roleData: user.roleData || null
+                roleData: user.roleData || null,
               });
               setSearching(false);
               return;
@@ -203,10 +193,9 @@ const RegistrationStatusPage = () => {
           }
         }
 
-        // If email doesn't match, show error
-        setError('No registration found with this email address. Please make sure you are logged in with the correct account.');
+        setError('No registration found with this email. Make sure you’re logged in with the right account.');
       } else {
-        setError('Please login first to check your registration status');
+        setError('Please log in first to check your registration status.');
       }
     } catch (err: any) {
       console.error('Search error:', err);
@@ -216,412 +205,456 @@ const RegistrationStatusPage = () => {
     }
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'active':
-        return 'bg-green-100 text-green-800';
-      case 'pending':
-        return 'bg-yellow-100 text-yellow-800';
-      case 'rejected':
-        return 'bg-red-100 text-red-800';
-      case 'suspended':
-        return 'bg-orange-100 text-orange-800';
-      case 'inactive':
-        return 'bg-gray-100 text-gray-800';
-      default:
-        return 'bg-gray-100 text-gray-800';
-    }
+  const handleRefresh = () => {
+    setLoading(true);
+    (async () => {
+      try {
+        const token = typeof window !== 'undefined' ? localStorage.getItem('userToken') : null;
+        if (token) {
+          const response: any = await ApiService.auth.me();
+          if (response.data && response.data.success && response.data.user) {
+            const user = response.data.user;
+            setUserStatus({
+              id: user.id || user._id || '',
+              name: user.name || 'User',
+              email: user.email || '',
+              mobile: user.mobile || '',
+              role: user.role || 'user',
+              status: user.status || 'pending',
+              profileComplete: user.profileComplete || false,
+              createdAt: user.createdAt || new Date().toISOString(),
+              roleData: user.roleData || null,
+            });
+          }
+        }
+      } catch (err: any) {
+        console.error('Error refreshing status:', err);
+        if (err.response?.status === 429 || err.isRateLimit) {
+          setError(err.message || 'Too many requests, please try again later.');
+        }
+      } finally {
+        setLoading(false);
+      }
+    })();
   };
 
-  const getStatusLabel = (status: string) => {
+  // Status presentation helpers, redesigned with STADIUM accents
+  const statusMeta = (status: string) => {
     switch (status) {
       case 'active':
-        return 'Approved';
+        return { label: 'Approved', tone: 'lime' as const, headline: 'You’re in. Step on the pitch.' };
       case 'pending':
-        return 'Under Review';      case 'rejected':
-        return 'Rejected';
+        return { label: 'Under review', tone: 'saffron' as const, headline: 'Hold tight — review in progress.' };
+      case 'rejected':
+        return { label: 'Rejected', tone: 'saffron' as const, headline: 'Couldn’t clear it. Read on for next steps.' };
       case 'suspended':
-        return 'Suspended';
+        return { label: 'Suspended', tone: 'saffron' as const, headline: 'Account on pause — see email for context.' };
       case 'inactive':
-        return 'Inactive';
+        return { label: 'Inactive', tone: 'muted' as const, headline: 'Not active yet. Resubmit to revive.' };
       default:
-        return status;
+        return { label: status, tone: 'muted' as const, headline: 'Status unavailable.' };
     }
   };
 
   const getRoleLabel = (role: string) => {
     switch (role) {
-      case 'user':
-        return 'Player';
-      case 'coach':
-        return 'Coach';
-      case 'seller':
-        return 'Store Owner';
-      case 'delivery':
-        return 'Delivery Partner';
-      default:
-        return role.charAt(0).toUpperCase() + role.slice(1);
+      case 'user': return 'Player';
+      case 'coach': return 'Coach';
+      case 'seller': return 'Store owner';
+      case 'delivery': return 'Delivery partner';
+      default: return role.charAt(0).toUpperCase() + role.slice(1);
     }
   };
 
-  const getProgressSteps = (status: string) => {
-    const steps = [
-      { label: 'Submitted', completed: true, active: false },
-      { label: 'Under Review', completed: status === 'active' || status === 'rejected', active: status === 'pending' },
-      { label: 'Approved', completed: status === 'active', active: false }
-    ];
-    return steps;
-  };
+  const progressSteps = (status: string) => [
+    { label: 'Submitted', completed: true, active: false },
+    { label: 'Under review', completed: status === 'active' || status === 'rejected', active: status === 'pending' },
+    { label: 'Approved', completed: status === 'active', active: false },
+  ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="bg-base text-floodlight">
       <Head>
-        <title>Registration Status - TeamUp India</title>
-        <meta name="description" content="Track your registration status for coach, store, or delivery partner on TeamUp India" />
+        <title>Registration status — PlayIndia</title>
+        <meta name="description" content="Track your PlayIndia coach, store or delivery partner registration. Real-time status, auto-refresh." />
       </Head>
 
-      {/* Hero Section */}
-        <section className="py-20 px-6 bg-gray-900 text-white" style={{ background: 'linear-gradient(to right, #111827, #1f2937)' }}>
-        <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Registration Status</h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Track your application status for coach, store, or delivery partner registration
-          </p>
+      {/* ── Hero ──────────────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden">
+        <div className="floodlight absolute inset-0" aria-hidden="true" />
+        <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
+
+        <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-12 lg:pb-16">
+          <div className="chip mb-7">
+            <span className="chip-dot" />
+            Auto-refreshes every 60s
+          </div>
+          <div className="grid lg:grid-cols-12 gap-10 items-end">
+            <h1 className="lg:col-span-8 display-tight text-floodlight text-6xl lg:text-9xl leading-[0.85]">
+              Where’s
+              <br />
+              <span className="text-lime">my</span>
+              <br />
+              application?
+            </h1>
+            <p className="lg:col-span-4 text-floodlight/80 text-lg leading-relaxed">
+              Coaches, stores and delivery partners — see exactly which stage you’re at. Every change here is mirrored in your inbox.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Status Tracking */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-white rounded-lg shadow-lg p-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Track Your Application</h2>
-            
-            {!userStatus && (
-              <div className="mb-8">
-                <label className="block text-gray-700 mb-2 font-semibold">Enter Your Email Address</label>
-                <form onSubmit={handleSearch} className="flex gap-2">
-                  <input
-                    type="email"
-                    value={searchEmail}
-                    onChange={(e) => setSearchEmail(e.target.value)}
-                    placeholder="Enter your email address"
-                    className="grow px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none"
-                    required
-                  />
-                  <button 
-                    type="submit"
-                    disabled={searching}
-                    className="bg-red-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
-                  >
-                    {searching ? 'Searching...' : 'Track'}
-                  </button>
-                </form>
-                <p className="text-sm text-gray-600 mt-2">
-                  Or <Link href="/login" className="text-red-600 hover:underline font-medium">login</Link> to view your status automatically
-                </p>
-              </div>
-            )}
+      {/* ── Tracker ───────────────────────────────────────────────────── */}
+      <section className="relative bg-base border-t border-line">
+        <div className="max-w-5xl mx-auto px-5 lg:px-8 py-14 lg:py-20">
 
-            {error && (
-              <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
-                <span className="block sm:inline">{error}</span>
-              </div>
-            )}
+          {/* Email lookup — only when no userStatus yet */}
+          {!userStatus && !loading && (
+            <div className="card p-7 lg:p-10 mb-8">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-2">/ lookup</div>
+              <h2 className="font-display text-floodlight text-3xl mb-2">Track an application</h2>
+              <p className="text-floodlight/70 text-sm mb-6">
+                Drop the email you registered with — or just{' '}
+                <Link href="/login" className="text-lime hover:underline">log in</Link>{' '}
+                to see your status automatically.
+              </p>
+              <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
+                <input
+                  type="email"
+                  required
+                  value={searchEmail}
+                  onChange={(e) => setSearchEmail(e.target.value)}
+                  placeholder="you@playindia.com"
+                  className="flex-1 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+                />
+                <button type="submit" disabled={searching} className="btn-lime !py-3.5 justify-center disabled:opacity-50 disabled:cursor-not-allowed">
+                  {searching ? 'Looking…' : 'Track status'}
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          )}
 
-            {loading && (
-              <div className="text-center py-12">
-                <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
-                <p className="mt-4 text-gray-600">Loading your registration status...</p>
+          {/* Error */}
+          {error && (
+            <div className="card p-5 mb-6 border-saffron/40" style={{ borderColor: 'rgba(255,107,53,0.4)' }}>
+              <div className="flex items-start gap-3">
+                <span className="mt-1 w-2 h-2 rounded-full bg-saffron animate-pulse shrink-0" />
+                <div className="flex-1">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-1">/ error</div>
+                  <p className="text-floodlight/85 text-sm">{error}</p>
+                </div>
               </div>
-            )}
+            </div>
+          )}
 
-            {userStatus && !loading && (
-              <>
-                {/* Application Status */}
-                <div className="border-2 border-gray-200 rounded-xl p-6 mb-8 bg-white shadow-md">
-                  <div className="flex flex-col md:flex-row justify-between items-start mb-6 gap-4">
-                    <div className="flex-1">
-                      <h3 className="text-2xl font-bold text-gray-900 mb-2">{userStatus.name || 'User'}</h3>
-                      <div className="space-y-2">
-                        <p className="text-gray-700 font-semibold">
-                          <span className="text-gray-600">Email:</span> {userStatus.email || 'N/A'}
-                        </p>
-                        {userStatus.mobile && (
-                          <p className="text-gray-700 font-semibold">
-                            <span className="text-gray-600">Mobile:</span> {userStatus.mobile}
-                          </p>
-                        )}
-                        <p className="text-gray-700 font-semibold">
-                          <span className="text-gray-600">Registration Type:</span> {getRoleLabel(userStatus.role)}
-                        </p>
-                        {userStatus.createdAt && (
-                          <p className="text-gray-600 text-sm mt-2">
-                            <span className="font-semibold">Registered on:</span> {new Date(userStatus.createdAt).toLocaleDateString('en-US', { 
-                              year: 'numeric', 
-                              month: 'long', 
-                              day: 'numeric',
-                              hour: '2-digit',
-                              minute: '2-digit'
-                            })}
-                          </p>
-                        )}
-                      </div>
+          {/* Loading */}
+          {loading && (
+            <div className="card p-12 text-center">
+              <div className="inline-block w-10 h-10 border-2 border-line border-t-lime rounded-full animate-spin" />
+              <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ syncing with the network</div>
+            </div>
+          )}
+
+          {/* Status card */}
+          {userStatus && !loading && (() => {
+            const meta = statusMeta(userStatus.status);
+            const accentColor = meta.tone === 'lime' ? 'var(--color-lime)' : meta.tone === 'saffron' ? 'var(--color-saffron)' : 'var(--color-muted)';
+            return (
+              <div className="card p-7 lg:p-10 relative overflow-hidden">
+                <div className="absolute inset-x-0 top-0 h-1" style={{ background: accentColor }} />
+
+                {/* Header */}
+                <div className="grid md:grid-cols-12 gap-6 items-start mb-8">
+                  <div className="md:col-span-7">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-2">
+                      / {getRoleLabel(userStatus.role)} · application #{(userStatus.id || 'PI-NEW').slice(-6).toUpperCase()}
                     </div>
-                    <div className="shrink-0">
-                      <span className={`px-4 py-2 ${getStatusColor(userStatus.status)} text-sm font-bold rounded-full border-2 ${
-                        userStatus.status === 'active' ? 'border-green-300' :
-                        userStatus.status === 'pending' ? 'border-yellow-300' :
-                        userStatus.status === 'rejected' ? 'border-red-300' :
-                        'border-gray-300'
-                      }`}>
-                        {getStatusLabel(userStatus.status)}
-                      </span>
-                    </div>
+                    <h2 className="font-display text-floodlight text-4xl lg:text-5xl leading-[0.95]" style={{ color: meta.tone === 'muted' ? undefined : accentColor }}>
+                      {meta.headline}
+                    </h2>
                   </div>
-                  
-                  <div className="mb-6">
-                    <h4 className="font-bold text-gray-900 mb-3">Application Progress</h4>
-                    <div className="flex items-center">
-                      {getProgressSteps(userStatus.status).map((step, index) => (
-                        <React.Fragment key={index}>
-                          <div className="flex flex-col items-center">
-                            <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${
-                              step.completed ? 'bg-green-500' : step.active ? 'bg-yellow-500' : 'bg-gray-300'
-                            }`}>
-                              {step.completed ? '✓' : index + 1}
-                            </div>
-                            <span className="mt-2 text-sm text-gray-700 font-medium">{step.label}</span>
-                          </div>
-                          {index < getProgressSteps(userStatus.status).length - 1 && (
-                            <div className={`h-1 w-16 ${step.completed ? 'bg-green-500' : 'bg-gray-300'}`}></div>
-                          )}
-                        </React.Fragment>
-                      ))}
-                    </div>
-                  </div>
-
-                  {userStatus.status === 'pending' && (
-                    <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-lg mb-4">
-                      <p className="text-yellow-800 font-medium">
-                        Your application is currently under review. Our team will verify your documents and credentials.
-                        You will receive an email notification once your application status changes.
-                      </p>
-                      <p className="text-sm text-yellow-700 mt-2 font-semibold">
-                        Expected review time: 3-5 business days
-                      </p>
-                    </div>
-                  )}
-
-                  {userStatus.status === 'active' && (
-                    <div className="bg-green-50 border border-green-200 p-4 rounded-lg mb-4">
-                      <p className="text-green-800 font-medium">
-                        🎉 Congratulations! Your application has been approved. You can now access your dashboard and start using our platform.
-                      </p>
-                      <div className="mt-4">
-                        <Link 
-                          href={`/${userStatus.role === 'user' ? '' : userStatus.role === 'seller' ? 'store' : userStatus.role}`}
-                          className="inline-block bg-green-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-green-700 transition"
-                        >
-                          Go to Dashboard
-                        </Link>
-                      </div>
-                    </div>
-                  )}
-
-                  {userStatus.status === 'rejected' && (
-                    <div className="bg-red-50 border border-red-200 p-4 rounded-lg mb-4">
-                      <p className="text-red-800 font-medium">
-                        Your application has been rejected. Please check your email for details about the rejection reason.
-                        You may reapply after addressing the issues mentioned.
-                      </p>
-                      <div className="mt-4">
-                        <Link 
-                          href="/register"
-                          className="inline-block bg-red-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-red-700 transition"
-                        >
-                          Reapply
-                        </Link>
-                      </div>
-                    </div>
-                  )}
-
-                  {userStatus.roleData && Object.keys(userStatus.roleData).length > 0 && (
-                    <div className="bg-linear-to-br from-gray-50 to-gray-100 p-5 rounded-lg mt-4 border border-gray-200">
-                      <h4 className="font-bold text-gray-900 mb-3 text-lg">Additional Profile Information</h4>
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-                        {userStatus.role === 'coach' && userStatus.roleData && (
-                          <>
-                            {userStatus.roleData.experience?.years && (
-                              <p className="text-gray-700">
-                                <span className="font-semibold text-gray-900">Experience:</span> {userStatus.roleData.experience.years} years
-                              </p>
-                            )}
-                            {userStatus.roleData.sports && userStatus.roleData.sports.length > 0 && (
-                              <p className="text-gray-700">
-                                <span className="font-semibold text-gray-900">Sports:</span> {Array.isArray(userStatus.roleData.sports) ? userStatus.roleData.sports.join(', ') : userStatus.roleData.sports}
-                              </p>
-                            )}
-                            <p className="text-gray-700">
-                              <span className="font-semibold text-gray-900">Verified:</span> 
-                              <span className={userStatus.roleData.verified ? 'text-green-600 font-bold ml-1' : 'text-red-600 font-bold ml-1'}>
-                                {userStatus.roleData.verified ? 'Yes ✓' : 'No ✗'}
-                              </span>
-                            </p>
-                          </>
-                        )}
-                        {(userStatus.role === 'seller' || userStatus.role === 'store') && userStatus.roleData && (
-                          <>
-                            {userStatus.roleData.storeName && (
-                              <p className="text-gray-700">
-                                <span className="font-semibold text-gray-900">Store Name:</span> {userStatus.roleData.storeName}
-                              </p>
-                            )}
-                            <p className="text-gray-700">
-                              <span className="font-semibold text-gray-900">Verified:</span> 
-                              <span className={userStatus.roleData.verified ? 'text-green-600 font-bold ml-1' : 'text-red-600 font-bold ml-1'}>
-                                {userStatus.roleData.verified ? 'Yes ✓' : 'No ✗'}
-                              </span>
-                            </p>
-                          </>
-                        )}
-                        {userStatus.role === 'delivery' && userStatus.roleData && (
-                          <>
-                            {userStatus.roleData.vehicle?.type && (
-                              <p className="text-gray-700">
-                                <span className="font-semibold text-gray-900">Vehicle Type:</span> {userStatus.roleData.vehicle.type}
-                              </p>
-                            )}
-                            <p className="text-gray-700">
-                              <span className="font-semibold text-gray-900">Verified:</span> 
-                              <span className={userStatus.roleData.verified ? 'text-green-600 font-bold ml-1' : 'text-red-600 font-bold ml-1'}>
-                                {userStatus.roleData.verified ? 'Yes ✓' : 'No ✗'}
-                              </span>
-                            </p>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                  
-                  {/* Refresh Button */}
-                  <div className="mt-4 flex justify-end">
-                    <button
-                      onClick={() => {
-                        setLoading(true);
-                        const fetchUserStatus = async () => {
-                          try {
-                            const token = typeof window !== 'undefined' ? localStorage.getItem('userToken') : null;
-                            if (token) {
-                              const response: any = await ApiService.auth.me();
-                              if (response.data && response.data.success && response.data.user) {
-                                const user = response.data.user;
-                                setUserStatus({
-                                  id: user.id || user._id || '',
-                                  name: user.name || 'User',
-                                  email: user.email || '',
-                                  mobile: user.mobile || '',
-                                  role: user.role || 'user',
-                                  status: user.status || 'pending',
-                                  profileComplete: user.profileComplete || false,
-                                  createdAt: user.createdAt || new Date().toISOString(),
-                                  roleData: user.roleData || null
-                                });
-                              }
-                            }
-                          } catch (err: any) {
-                            console.error('Error refreshing status:', err);
-                            if (err.response?.status === 429 || err.isRateLimit) {
-                              setError(err.message || 'Too many requests, please try again later.');
-                            }
-                          } finally {
-                            setLoading(false);
-                          }
-                        };
-                        fetchUserStatus();
-                      }}
-                      disabled={loading}
-                      className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
+                  <div className="md:col-span-5 md:text-right">
+                    <span
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full font-mono text-[11px] uppercase tracking-[0.22em] border"
+                      style={{ background: `${accentColor}1f`, borderColor: `${accentColor}55`, color: accentColor }}
                     >
-                      <svg className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                      </svg>
-                      <span>{loading ? 'Refreshing...' : 'Refresh Status'}</span>
-                    </button>
+                      <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: accentColor }} />
+                      {meta.label}
+                    </span>
+                    {userStatus.createdAt && (
+                      <div className="mt-3 font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+                        submitted ·{' '}
+                        {new Date(userStatus.createdAt).toLocaleDateString('en-IN', {
+                          day: '2-digit',
+                          month: 'short',
+                          year: 'numeric',
+                          timeZone: 'Asia/Kolkata',
+                        })}
+                      </div>
+                    )}
                   </div>
                 </div>
-              </>
-            )}
+
+                {/* Identity strip */}
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-line border border-line rounded-xl overflow-hidden mb-8">
+                  <Cell label="name" value={userStatus.name} />
+                  <Cell label="email" value={userStatus.email || '—'} />
+                  <Cell label="mobile" value={userStatus.mobile || '—'} />
+                </div>
+
+                {/* Progress */}
+                <div className="mb-8">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-4">/ progress</div>
+                  <div className="flex items-center">
+                    {progressSteps(userStatus.status).map((step, idx, arr) => {
+                      const dotBg = step.completed
+                        ? 'var(--color-lime)'
+                        : step.active
+                        ? 'var(--color-saffron)'
+                        : 'var(--color-line)';
+                      const textColor = step.completed || step.active ? 'text-floodlight' : 'text-muted';
+                      return (
+                        <React.Fragment key={step.label}>
+                          <div className="flex flex-col items-center">
+                            <div
+                              className="w-11 h-11 rounded-full flex items-center justify-center font-display tnum text-base"
+                              style={{
+                                background: dotBg,
+                                color: step.completed || step.active ? 'var(--color-base)' : 'var(--color-floodlight)',
+                                boxShadow: step.active ? '0 0 24px -4px var(--color-saffron)' : step.completed ? '0 0 18px -6px var(--color-lime)' : 'none',
+                              }}
+                            >
+                              {step.completed ? '✓' : idx + 1}
+                            </div>
+                            <span className={`mt-2 font-mono text-[10px] uppercase tracking-[0.22em] ${textColor}`}>
+                              {step.label}
+                            </span>
+                          </div>
+                          {idx < arr.length - 1 && (
+                            <div className="flex-1 h-px mx-3" style={{ background: step.completed ? 'var(--color-lime)' : 'var(--color-line)' }} />
+                          )}
+                        </React.Fragment>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Status-specific guidance */}
+                {userStatus.status === 'pending' && (
+                  <StatusBlock
+                    tone="saffron"
+                    title="Review in flight"
+                    body="Our verification team is checking your documents and credentials. You’ll get a mail the moment status flips. We aim for 3-5 working days, often faster."
+                    note="Auto-refreshes every 60 seconds while you’re here"
+                  />
+                )}
+                {userStatus.status === 'active' && (
+                  <StatusBlock
+                    tone="lime"
+                    title="Cleared. Welcome aboard."
+                    body="Your account is live. Open the dashboard to set up your first listing, batch or route."
+                    cta={{
+                      label: 'Open dashboard',
+                      href: `/${userStatus.role === 'user' ? '' : userStatus.role === 'seller' ? 'store' : userStatus.role}`,
+                    }}
+                  />
+                )}
+                {userStatus.status === 'rejected' && (
+                  <StatusBlock
+                    tone="saffron"
+                    title="Couldn’t clear this round"
+                    body="We sent the reason to your email. Most rejections are document quality — re-submit with a clearer scan and you’re usually approved within a day."
+                    cta={{ label: 'Re-apply', href: '/register' }}
+                  />
+                )}
+
+                {/* Role-specific extras */}
+                {userStatus.roleData && Object.keys(userStatus.roleData).length > 0 && (
+                  <div className="mt-8 pt-7 border-t border-line">
+                    <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-4">/ on file</div>
+                    <div className="grid sm:grid-cols-2 gap-px bg-line border border-line rounded-xl overflow-hidden">
+                      {userStatus.role === 'coach' && (
+                        <>
+                          {userStatus.roleData.experience?.years && (
+                            <Cell label="experience" value={`${userStatus.roleData.experience.years} years`} />
+                          )}
+                          {userStatus.roleData.sports?.length > 0 && (
+                            <Cell label="sports" value={Array.isArray(userStatus.roleData.sports) ? userStatus.roleData.sports.join(', ') : userStatus.roleData.sports} />
+                          )}
+                          <Cell label="kyc" value={userStatus.roleData.verified ? 'Verified' : 'Pending'} tone={userStatus.roleData.verified ? 'lime' : 'saffron'} />
+                        </>
+                      )}
+                      {(userStatus.role === 'seller' || userStatus.role === 'store') && (
+                        <>
+                          {userStatus.roleData.storeName && <Cell label="store name" value={userStatus.roleData.storeName} />}
+                          <Cell label="gst" value={userStatus.roleData.verified ? 'Verified' : 'Pending'} tone={userStatus.roleData.verified ? 'lime' : 'saffron'} />
+                        </>
+                      )}
+                      {userStatus.role === 'delivery' && (
+                        <>
+                          {userStatus.roleData.vehicle?.type && <Cell label="vehicle" value={userStatus.roleData.vehicle.type} />}
+                          <Cell label="rc + insurance" value={userStatus.roleData.verified ? 'Verified' : 'Pending'} tone={userStatus.roleData.verified ? 'lime' : 'saffron'} />
+                        </>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* Refresh */}
+                <div className="mt-8 pt-6 border-t border-line flex flex-wrap items-center justify-between gap-3">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+                    last sync ·{' '}
+                    {new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' })} IST
+                  </div>
+                  <button
+                    onClick={handleRefresh}
+                    disabled={loading}
+                    className="btn-ghost !py-2.5 !px-4 !text-xs disabled:opacity-50"
+                  >
+                    <svg viewBox="0 0 24 24" className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5" />
+                    </svg>
+                    {loading ? 'Refreshing…' : 'Refresh now'}
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+      </section>
+
+      {/* ── Status guide ──────────────────────────────────────────────── */}
+      <section className="relative bg-surface border-t border-line">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-20">
+          <div className="grid lg:grid-cols-12 gap-8 items-end mb-10">
+            <div className="lg:col-span-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ what these statuses mean</div>
+              <h2 className="display text-floodlight text-4xl lg:text-5xl leading-[0.95]">
+                Three lights.
+                <br />
+                Plain English.
+              </h2>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-px bg-line border border-line rounded-2xl overflow-hidden">
+            <GuideCard
+              code="G1"
+              tone="saffron"
+              title="Pending"
+              body="Your application is in the queue. KYC team reviews docs in the order they arrive. Most are decided in 3-5 working days."
+            />
+            <GuideCard
+              code="G2"
+              tone="lime"
+              title="Approved"
+              body="Cleared all checks. Your dashboard is open. Coaches can publish batches, stores can list inventory, delivery partners can go online."
+            />
+            <GuideCard
+              code="G3"
+              tone="saffron"
+              title="Rejected"
+              body="A check didn’t clear — usually document quality or mismatched details. The reason is in your email; re-apply once fixed."
+            />
           </div>
         </div>
       </section>
 
-      {/* Application Status Guide */}
-      <section className="py-16 bg-gray-100 px-6">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Application Status Guide</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-              <div className="text-4xl mb-4 text-center">📝</div>
-              <h3 className="text-xl font-bold text-center mb-3 text-gray-900">Pending / Under Review</h3>
-              <p className="text-gray-700 text-center leading-relaxed">
-                Your application has been received and is currently being reviewed by our team. 
-                Please allow 3-5 business days for the review process.
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-              <div className="text-4xl mb-4 text-center">✅</div>
-              <h3 className="text-xl font-bold text-center mb-3 text-gray-900">Approved</h3>
-              <p className="text-gray-700 text-center leading-relaxed">
-                Your application has been approved. You can access your dashboard 
-                and start using our platform immediately.
-              </p>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-              <div className="text-4xl mb-4 text-center">❌</div>
-              <h3 className="text-xl font-bold text-center mb-3 text-gray-900">Rejected</h3>
-              <p className="text-gray-700 text-center leading-relaxed">
-                Your application has been rejected. You will receive an email explaining the reason 
-                and steps to reapply if applicable.
-              </p>
-            </div>
-          </div>
+      {/* ── Support CTA ──────────────────────────────────────────────── */}
+      <section className="relative bg-base border-t border-line">
+        <div className="max-w-5xl mx-auto px-5 lg:px-8 py-16 lg:py-20 grid md:grid-cols-2 gap-5">
+          <Link href="/support" className="card p-7 lg:p-8 group">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-2">/ stuck</div>
+            <h3 className="font-display text-floodlight text-2xl mb-2">Raise a ticket</h3>
+            <p className="text-floodlight/70 text-sm leading-relaxed mb-4">
+              If your status is wedged or the email never came, our verification desk can poke the queue.
+            </p>
+            <span className="inline-flex items-center gap-2 link-athletic text-lime">
+              Open support
+              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </span>
+          </Link>
+          <Link href="/help" className="card p-7 lg:p-8 group">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-2">/ self-serve</div>
+            <h3 className="font-display text-floodlight text-2xl mb-2">Browse the help centre</h3>
+            <p className="text-floodlight/70 text-sm leading-relaxed mb-4">
+              KYC re-submission, document formats, mobile number changes — 94 articles, indexed by role.
+            </p>
+            <span className="inline-flex items-center gap-2 link-athletic text-lime">
+              Open help centre
+              <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </span>
+          </Link>
         </div>
       </section>
+    </div>
+  );
+};
 
-      {/* Support Section */}
-      <section className="py-16 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Need Help with Your Application?</h2>
-          <p className="text-lg text-gray-800 mb-8 font-medium">
-            Our support team is ready to assist you with any questions about your registration status.
-          </p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Contact Support</h3>
-              <p className="text-gray-700 mb-4 font-medium">
-                Have questions about your application status?
-              </p>
-              <Link href="/contact" className="inline-block bg-red-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-red-700 transition duration-300">
-                Contact Us
-              </Link>
-            </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md border border-gray-200">
-              <h3 className="text-xl font-bold text-gray-900 mb-3">FAQ</h3>
-              <p className="text-gray-700 mb-4 font-medium">
-                Find answers to common questions about registration.
-              </p>
-              <Link href="/help" className="inline-block bg-gray-800 text-white font-bold py-2 px-6 rounded-lg hover:bg-gray-900 transition duration-300">
-                Visit Help Center
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+const Cell: React.FC<{ label: string; value: string; tone?: 'lime' | 'saffron' }> = ({ label, value, tone }) => (
+  <div className="bg-base p-4">
+    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">{label}</div>
+    <div
+      className="mt-1 text-floodlight text-sm break-words"
+      style={tone ? { color: tone === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)' } : undefined}
+    >
+      {value}
+    </div>
+  </div>
+);
+
+const StatusBlock: React.FC<{
+  tone: 'lime' | 'saffron';
+  title: string;
+  body: string;
+  note?: string;
+  cta?: { label: string; href: string };
+}> = ({ tone, title, body, note, cta }) => {
+  const c = tone === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)';
+  return (
+    <div
+      className="rounded-xl p-5 lg:p-6 border"
+      style={{ background: `${c}10`, borderColor: `${c}40` }}
+    >
+      <div className="font-mono text-[11px] uppercase tracking-[0.22em] mb-2" style={{ color: c }}>
+        / next
+      </div>
+      <h3 className="font-display text-floodlight text-xl mb-2">{title}</h3>
+      <p className="text-floodlight/80 text-sm leading-relaxed">{body}</p>
+      {note && <div className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{note}</div>}
+      {cta && (
+        <Link
+          href={cta.href}
+          className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-display text-[13px] uppercase tracking-wider transition"
+          style={{ background: c, color: 'var(--color-base)' }}
+        >
+          {cta.label}
+          <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </Link>
+      )}
+    </div>
+  );
+};
+
+const GuideCard: React.FC<{ code: string; tone: 'lime' | 'saffron'; title: string; body: string }> = ({ code, tone, title, body }) => {
+  const c = tone === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)';
+  return (
+    <div className="bg-surface p-7 hover:bg-surface-2 transition-colors group">
+      <div className="flex items-center justify-between">
+        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{code}</span>
+        <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: c }} />
+      </div>
+      <h3 className="mt-3 font-display text-2xl" style={{ color: c }}>{title}</h3>
+      <p className="mt-3 text-floodlight/75 text-[15px] leading-relaxed">{body}</p>
     </div>
   );
 };
