@@ -24,4 +24,14 @@ router.put('/bookings/:bookingId', admin.updateBooking);
 // Delivery roster (mirror at /api/delivery/available — frontend convenience)
 router.get('/delivery/available', admin.getAvailableDeliveryPartners);
 
+// Platform config — commissions, settings, security panels
+router.get('/config/:key', admin.getConfig);
+router.put('/config/:key', admin.updateConfig);
+
+// Reports — read-only aggregation
+router.get('/reports/generate', admin.generateReport);
+
+// Activity log — audit trail
+router.get('/security/logs', admin.getActivityLogs);
+
 module.exports = router;
