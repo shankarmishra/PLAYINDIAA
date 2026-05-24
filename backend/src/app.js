@@ -50,6 +50,7 @@ const vehicleVerificationRoutes = require('./routes/vehicle.verification.routes'
 const bankVerificationRoutes = require('./routes/bank.verification.routes');
 const addressRoutes = require('./routes/address.routes');
 const verificationRoutes = require('./routes/verification.routes');
+const inviteRoutes = require('./routes/invite.routes');
 
 // Import error handler
 const errorHandler = require('./middleware/error');
@@ -106,6 +107,7 @@ app.use('/api/vehicle-verification', vehicleVerificationRoutes);
 app.use('/api/bank-verification', bankVerificationRoutes);
 app.use('/api/address', addressRoutes);
 app.use('/api/verifications', verificationRoutes);
+app.use('/api/invites', inviteRoutes);
 
 // Health check endpoint
 app.get('/health', async (req, res) => {
