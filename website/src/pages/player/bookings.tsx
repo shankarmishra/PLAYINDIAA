@@ -3,10 +3,59 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '../../components/Layout';
 
+const NAV_LINKS = [
+  { href: '/profile', label: 'Dashboard' },
+  { href: '/player/fitness', label: 'Fitness' },
+  { href: '/player/tournaments', label: 'Tournaments' },
+  { href: '/player/bookings', label: 'Bookings', active: true },
+  { href: '/profile', label: 'Profile' },
+  { href: '/logout', label: 'Logout' },
+];
+
+const COACHES = [
+  { name: 'Rahul Sharma', sport: 'Cricket Coach', rating: 4.2, exp: '8 years', rate: '₹1,200/session', tagline: 'Specializes in batting and fielding techniques for all skill levels' },
+  { name: 'Priya Patel', sport: 'Tennis Coach', rating: 4.8, exp: '6 years', rate: '₹1,500/session', tagline: 'Specializes in serving and groundstroke techniques for competitive players' },
+  { name: 'Amit Kumar', sport: 'Badminton Coach', rating: 4.0, exp: '5 years', rate: '₹1,000/session', tagline: 'Specializes in footwork and smash techniques for intermediate players' },
+  { name: 'Sneha Gupta', sport: 'Football Coach', rating: 4.5, exp: '7 years', rate: '₹1,300/session', tagline: 'Specializes in dribbling and shooting techniques for youth players' },
+  { name: 'Vikram Singh', sport: 'Basketball Coach', rating: 4.3, exp: '9 years', rate: '₹1,400/session', tagline: 'Specializes in shooting and defense techniques for competitive players' },
+  { name: 'Kavya Reddy', sport: 'Volleyball Coach', rating: 4.6, exp: '4 years', rate: '₹1,100/session', tagline: 'Specializes in serving and spiking techniques for intermediate players' },
+];
+
+const MY_BOOKINGS = [
+  { coach: 'Rahul Sharma', sport: 'Cricket', when: 'Jun 15, 2024 · 04:00 PM', status: 'Confirmed', amount: '₹1,200', actions: ['Cancel', 'Reschedule'] },
+  { coach: 'Priya Patel', sport: 'Tennis', when: 'Jun 14, 2024 · 06:00 PM', status: 'Pending', amount: '₹1,500', actions: ['Cancel', 'Confirm'] },
+  { coach: 'Amit Kumar', sport: 'Badminton', when: 'Jun 12, 2024 · 05:00 PM', status: 'Completed', amount: '₹1,000', actions: ['Review', 'Repeat'] },
+  { coach: 'Sneha Gupta', sport: 'Football', when: 'Jun 10, 2024 · 03:00 PM', status: 'Cancelled', amount: '₹1,300', actions: ['Book again'] },
+];
+
+const statusClass = (s: string) => {
+  if (s === 'Confirmed' || s === 'Completed') return 'border-lime/40 text-lime bg-lime/10';
+  if (s === 'Pending') return 'border-saffron/40 text-saffron bg-saffron/10';
+  if (s === 'Cancelled') return 'border-saffron/40 text-saffron bg-saffron/10';
+  return 'border-line text-floodlight bg-surface-2/40';
+};
+
+const Stars: React.FC<{ rating: number }> = ({ rating }) => {
+  const full = Math.round(rating);
+  return (
+    <span className="font-mono text-sm">
+      <span className="text-lime">{'★'.repeat(full)}</span>
+      <span className="text-muted">{'★'.repeat(5 - full)}</span>
+      <span className="ml-2 text-xs text-muted">({rating.toFixed(1)})</span>
+    </span>
+  );
+};
+
 const PlayerBookingsPage = () => {
   const [activeTab, setActiveTab] = useState('find-coach');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedSport, setSelectedSport] = useState('');
+
+  const TABS = [
+    { id: 'find-coach', label: 'Find coaches' },
+    { id: 'my-bookings', label: 'My bookings' },
+    { id: 'availability', label: 'My schedule' },
+  ];
 
   return (
     <Layout title="Player Bookings - TeamUp India" description="Find and book coaches as a player">
@@ -15,477 +64,238 @@ const PlayerBookingsPage = () => {
         <meta name="description" content="Find and book coaches as a player" />
       </Head>
 
-      {/* Player Navigation */}
-      <nav className="bg-gray-900 text-white py-4 px-6 flex justify-between items-center">
-        <div className="text-xl font-bold text-red-400">TeamUp India Player Portal</div>
-        <div className="flex space-x-6">
-          <Link href="/profile" className="hover:text-red-400">Dashboard</Link>
-          <Link href="/player/fitness" className="hover:text-red-400">Fitness Tracker</Link>
-          <Link href="/player/tournaments" className="hover:text-red-400">Tournaments</Link>
-          <Link href="/player/bookings" className="hover:text-red-400 font-medium underline">Bookings</Link>
-          <Link href="/profile" className="hover:text-red-400">Profile</Link>
-          <Link href="/logout" className="hover:text-red-400">Logout</Link>
-        </div>
-      </nav>
-
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Coach Bookings</h1>
-          <p className="text-gray-600">Find and book verified coaches for your favorite sports</p>
-        </div>
-
-        {/* Tabs */}
-        <div className="border-b border-gray-200 mb-6">
-          <nav className="flex space-x-8">
-            <button
-              onClick={() => setActiveTab('find-coach')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'find-coach'
-                  ? 'border-red-500 text-red-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-              }`}
-            >
-              Find Coaches
-            </button>
-            <button
-              onClick={() => setActiveTab('my-bookings')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'my-bookings'
-                  ? 'border-red-500 text-red-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-              }`}
-            >
-              My Bookings
-            </button>
-            <button
-              onClick={() => setActiveTab('availability')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'availability'
-                  ? 'border-red-500 text-red-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-              }`}
-            >
-              My Schedule
-            </button>
-          </nav>
-        </div>
-
-        {/* Tab Content */}
-        {activeTab === 'find-coach' && (
-          <div className="space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-              <div className="w-full md:w-1/2">
-                <input
-                  type="text"
-                  placeholder="Search coaches by name, location, or expertise..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-                />
-              </div>
-              <div className="flex space-x-2">
-                <select 
-                  value={selectedSport}
-                  onChange={(e) => setSelectedSport(e.target.value)}
-                  className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-                >
-                  <option value="">All Sports</option>
-                  <option value="cricket">Cricket</option>
-                  <option value="football">Football</option>
-                  <option value="tennis">Tennis</option>
-                  <option value="badminton">Badminton</option>
-                  <option value="basketball">Basketball</option>
-                  <option value="volleyball">Volleyball</option>
-                </select>
-                <select className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500">
-                  <option>All Locations</option>
-                  <option>New Delhi</option>
-                  <option>Mumbai</option>
-                  <option>Bangalore</option>
-                  <option>Chennai</option>
-                  <option>Kolkata</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="flex items-center mb-4">
-                  <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16" />
-                  <div className="ml-4">
-                    <h3 className="font-bold text-lg">Rahul Sharma</h3>
-                    <p className="text-gray-600">Cricket Coach</p>
-                    <div className="flex items-center mt-1">
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-gray-300">★</span>
-                      <span className="ml-1 text-gray-500">(4.2)</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex justify-between text-sm text-gray-500 mb-4">
-                  <span>Experience: 8 years</span>
-                  <span>₹1,200/session</span>
-                </div>
-                <p className="text-gray-600 text-sm mb-4">Specializes in batting and fielding techniques for all skill levels</p>
-                <div className="flex space-x-2">
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm flex-1">
-                    Book Now
-                  </button>
-                  <button className="bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-lg hover:bg-gray-300 text-sm">
-                    Profile
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="flex items-center mb-4">
-                  <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16" />
-                  <div className="ml-4">
-                    <h3 className="font-bold text-lg">Priya Patel</h3>
-                    <p className="text-gray-600">Tennis Coach</p>
-                    <div className="flex items-center mt-1">
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="ml-1 text-gray-500">(4.8)</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex justify-between text-sm text-gray-500 mb-4">
-                  <span>Experience: 6 years</span>
-                  <span>₹1,500/session</span>
-                </div>
-                <p className="text-gray-600 text-sm mb-4">Specializes in serving and groundstroke techniques for competitive players</p>
-                <div className="flex space-x-2">
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm flex-1">
-                    Book Now
-                  </button>
-                  <button className="bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-lg hover:bg-gray-300 text-sm">
-                    Profile
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="flex items-center mb-4">
-                  <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16" />
-                  <div className="ml-4">
-                    <h3 className="font-bold text-lg">Amit Kumar</h3>
-                    <p className="text-gray-600">Badminton Coach</p>
-                    <div className="flex items-center mt-1">
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-gray-300">★</span>
-                      <span className="ml-1 text-gray-500">(4.0)</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex justify-between text-sm text-gray-500 mb-4">
-                  <span>Experience: 5 years</span>
-                  <span>₹1,000/session</span>
-                </div>
-                <p className="text-gray-600 text-sm mb-4">Specializes in footwork and smash techniques for intermediate players</p>
-                <div className="flex space-x-2">
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm flex-1">
-                    Book Now
-                  </button>
-                  <button className="bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-lg hover:bg-gray-300 text-sm">
-                    Profile
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="flex items-center mb-4">
-                  <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16" />
-                  <div className="ml-4">
-                    <h3 className="font-bold text-lg">Sneha Gupta</h3>
-                    <p className="text-gray-600">Football Coach</p>
-                    <div className="flex items-center mt-1">
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-gray-300">★</span>
-                      <span className="ml-1 text-gray-500">(4.5)</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex justify-between text-sm text-gray-500 mb-4">
-                  <span>Experience: 7 years</span>
-                  <span>₹1,300/session</span>
-                </div>
-                <p className="text-gray-600 text-sm mb-4">Specializes in dribbling and shooting techniques for youth players</p>
-                <div className="flex space-x-2">
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm flex-1">
-                    Book Now
-                  </button>
-                  <button className="bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-lg hover:bg-gray-300 text-sm">
-                    Profile
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="flex items-center mb-4">
-                  <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16" />
-                  <div className="ml-4">
-                    <h3 className="font-bold text-lg">Vikram Singh</h3>
-                    <p className="text-gray-600">Basketball Coach</p>
-                    <div className="flex items-center mt-1">
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-gray-300">★</span>
-                      <span className="ml-1 text-gray-500">(4.3)</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex justify-between text-sm text-gray-500 mb-4">
-                  <span>Experience: 9 years</span>
-                  <span>₹1,400/session</span>
-                </div>
-                <p className="text-gray-600 text-sm mb-4">Specializes in shooting and defense techniques for competitive players</p>
-                <div className="flex space-x-2">
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm flex-1">
-                    Book Now
-                  </button>
-                  <button className="bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-lg hover:bg-gray-300 text-sm">
-                    Profile
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="flex items-center mb-4">
-                  <div className="bg-gray-200 border-2 border-dashed rounded-xl w-16 h-16" />
-                  <div className="ml-4">
-                    <h3 className="font-bold text-lg">Kavya Reddy</h3>
-                    <p className="text-gray-600">Volleyball Coach</p>
-                    <div className="flex items-center mt-1">
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-yellow-400">★</span>
-                      <span className="text-gray-300">★</span>
-                      <span className="ml-1 text-gray-500">(4.6)</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex justify-between text-sm text-gray-500 mb-4">
-                  <span>Experience: 4 years</span>
-                  <span>₹1,100/session</span>
-                </div>
-                <p className="text-gray-600 text-sm mb-4">Specializes in serving and spiking techniques for intermediate players</p>
-                <div className="flex space-x-2">
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm flex-1">
-                    Book Now
-                  </button>
-                  <button className="bg-gray-200 text-gray-800 font-bold py-2 px-4 rounded-lg hover:bg-gray-300 text-sm">
-                    Profile
-                  </button>
-                </div>
-              </div>
-            </div>
+      <div className="min-h-screen bg-base text-floodlight">
+        <header className="sticky top-0 z-40 border-b border-line bg-base/85 backdrop-blur-md">
+          <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-3.5 flex items-center gap-6">
+            <Link href="/profile" className="flex items-center gap-2.5">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">/ player</span>
+              <span className="font-display text-floodlight text-lg leading-none">PlayIndia</span>
+            </Link>
+            <nav className="flex items-center gap-1 ml-4 flex-1 overflow-x-auto -mx-1 px-1">
+              {NAV_LINKS.map((l) => (
+                <Link key={l.label} href={l.href} className={`flex-shrink-0 px-3 py-2 text-xs font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
+                  l.active ? 'text-base bg-lime' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
+                }`}>
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
           </div>
-        )}
+        </header>
 
-        {activeTab === 'my-bookings' && (
-          <div className="space-y-6">
-            <div className="flex justify-between items-center">
-              <h2 className="text-xl font-bold text-gray-900">My Bookings</h2>
-              <p className="text-gray-600">Your upcoming and past sessions</p>
-            </div>
-
-            <div className="bg-white rounded-lg shadow-md overflow-hidden">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Coach</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sport</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date & Time</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  <tr>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <div className="bg-gray-200 border-2 border-dashed rounded-xl w-8 h-8" />
-                        <div className="ml-4">
-                          <div className="text-sm font-medium text-gray-900">Rahul Sharma</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">Cricket</td>
-                    <td className="px-6 py-4 whitespace-nowrap">Jun 15, 2024 - 04:00 PM</td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Confirmed</span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">₹1,200</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      <button className="text-red-600 hover:underline mr-3">Cancel</button>
-                      <button className="text-blue-600 hover:underline">Reschedule</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <div className="bg-gray-200 border-2 border-dashed rounded-xl w-8 h-8" />
-                        <div className="ml-4">
-                          <div className="text-sm font-medium text-gray-900">Priya Patel</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">Tennis</td>
-                    <td className="px-6 py-4 whitespace-nowrap">Jun 14, 2024 - 06:00 PM</td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pending</span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">₹1,500</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      <button className="text-red-600 hover:underline mr-3">Cancel</button>
-                      <button className="text-blue-600 hover:underline">Confirm</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <div className="bg-gray-200 border-2 border-dashed rounded-xl w-8 h-8" />
-                        <div className="ml-4">
-                          <div className="text-sm font-medium text-gray-900">Amit Kumar</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">Badminton</td>
-                    <td className="px-6 py-4 whitespace-nowrap">Jun 12, 2024 - 05:00 PM</td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Completed</span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">₹1,000</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      <button className="text-green-600 hover:underline mr-3">Review</button>
-                      <button className="text-blue-600 hover:underline">Repeat</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <div className="bg-gray-200 border-2 border-dashed rounded-xl w-8 h-8" />
-                        <div className="ml-4">
-                          <div className="text-sm font-medium text-gray-900">Sneha Gupta</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">Football</td>
-                    <td className="px-6 py-4 whitespace-nowrap">Jun 10, 2024 - 03:00 PM</td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Cancelled</span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">₹1,300</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      <button className="text-blue-600 hover:underline">Book Again</button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
+          {/* Header */}
+          <div className="mb-10">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ player · bookings</div>
+            <h1 className="display text-floodlight text-5xl lg:text-6xl">Book a coach.</h1>
+            <p className="mt-3 text-floodlight/70 max-w-xl">
+              Verified coaches for every sport, with live availability and instant booking.
+            </p>
           </div>
-        )}
 
-        {activeTab === 'availability' && (
-          <div className="space-y-6">
-            <h2 className="text-xl font-bold text-gray-900">My Schedule</h2>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="font-bold text-lg text-gray-900 mb-4">Set Your Availability</h3>
-              <p className="text-gray-600 mb-6">Let coaches know when you're available for sessions</p>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="font-medium text-gray-900 mb-3">Select Days</h4>
-                  <div className="space-y-2">
-                    {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day) => (
-                      <div key={day} className="flex items-center">
-                        <input
-                          type="checkbox"
-                          id={day.toLowerCase()}
-                          className="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded"
-                        />
-                        <label htmlFor={day.toLowerCase()} className="ml-2 block text-sm text-gray-700">
+          {/* Tabs */}
+          <div className="mb-6 flex gap-2 overflow-x-auto -mx-1 px-1 border-b border-line pb-3">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                onClick={() => setActiveTab(t.id)}
+                className={`flex-shrink-0 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] transition-colors border ${
+                  activeTab === t.id
+                    ? 'bg-lime text-base border-lime'
+                    : 'bg-base text-floodlight/80 border-line hover:border-lime/60'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {activeTab === 'find-coach' && (
+            <div className="space-y-6">
+              {/* Search */}
+              <div className="card p-5">
+                <div className="flex flex-col md:flex-row gap-3">
+                  <div className="flex-1 relative">
+                    <svg viewBox="0 0 24 24" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" fill="none" stroke="currentColor" strokeWidth="2">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="M21 21l-4.3-4.3" />
+                    </svg>
+                    <input
+                      type="text"
+                      placeholder="Search coaches by name, location, or expertise…"
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted text-sm focus:outline-none focus:border-lime transition-colors"
+                    />
+                  </div>
+                  <select
+                    value={selectedSport}
+                    onChange={(e) => setSelectedSport(e.target.value)}
+                    className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors"
+                  >
+                    <option value="">All sports</option>
+                    <option value="cricket">Cricket</option>
+                    <option value="football">Football</option>
+                    <option value="tennis">Tennis</option>
+                    <option value="badminton">Badminton</option>
+                    <option value="basketball">Basketball</option>
+                    <option value="volleyball">Volleyball</option>
+                  </select>
+                  <select className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors">
+                    <option>All locations</option>
+                    <option>New Delhi</option>
+                    <option>Mumbai</option>
+                    <option>Bangalore</option>
+                    <option>Chennai</option>
+                    <option>Kolkata</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Coach cards */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {COACHES.map((c) => (
+                  <div key={c.name} className="card p-6">
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 rounded-full bg-surface-2 border border-line flex items-center justify-center font-display text-floodlight text-xl flex-shrink-0">
+                        {c.name.charAt(0)}
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-display text-floodlight text-lg leading-tight">{c.name}</h3>
+                        <p className="text-xs font-mono uppercase tracking-[0.18em] text-muted mt-1">{c.sport}</p>
+                        <div className="mt-1.5"><Stars rating={c.rating} /></div>
+                      </div>
+                    </div>
+                    <div className="mt-5 flex items-center justify-between text-xs font-mono text-muted">
+                      <span>Exp · {c.exp}</span>
+                      <span className="text-lime">{c.rate}</span>
+                    </div>
+                    <p className="mt-4 text-sm text-floodlight/70 line-clamp-2 min-h-[2.5rem]">{c.tagline}</p>
+                    <div className="mt-5 flex gap-2">
+                      <button className="flex-1 btn-lime !py-2 text-[10px] justify-center">Book now</button>
+                      <button className="btn-ghost !py-2 !px-4 text-[10px]">Profile</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'my-bookings' && (
+            <div className="card overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="min-w-full">
+                  <thead>
+                    <tr className="border-b border-line">
+                      {['Coach', 'Sport', 'Date & Time', 'Status', 'Amount', 'Actions'].map((h) => (
+                        <th key={h} className="px-5 py-3 text-left text-[10px] font-mono uppercase tracking-[0.22em] text-muted">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {MY_BOOKINGS.map((row) => (
+                      <tr key={row.coach + row.when} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
+                        <td className="px-5 py-3.5">
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-full bg-surface-2 border border-line flex items-center justify-center font-display text-floodlight text-sm">
+                              {row.coach.charAt(0)}
+                            </div>
+                            <span className="text-sm text-floodlight">{row.coach}</span>
+                          </div>
+                        </td>
+                        <td className="px-5 py-3.5 text-sm text-floodlight">{row.sport}</td>
+                        <td className="px-5 py-3.5 text-xs font-mono text-muted whitespace-nowrap">{row.when}</td>
+                        <td className="px-5 py-3.5">
+                          <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${statusClass(row.status)}`}>
+                            <span className="w-1 h-1 rounded-full bg-current" />
+                            {row.status}
+                          </span>
+                        </td>
+                        <td className="px-5 py-3.5 text-sm font-display tnum text-floodlight">{row.amount}</td>
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          {row.actions.map((a, i) => (
+                            <button key={a} className={`link-athletic ${i === 0 ? 'text-lime' : 'text-floodlight/70'} ${i > 0 ? 'ml-4' : ''}`}>
+                              {a} →
+                            </button>
+                          ))}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'availability' && (
+            <div className="space-y-5">
+              <div className="card p-6 lg:p-8">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ schedule</div>
+                <h3 className="mt-1 font-display text-floodlight text-2xl mb-2">Set your availability</h3>
+                <p className="text-sm text-floodlight/70 mb-6">Let coaches know when you’re free for sessions.</p>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted mb-3">Select days</div>
+                    <div className="space-y-2">
+                      {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day) => (
+                        <label key={day} className="flex items-center gap-2 cursor-pointer text-sm text-floodlight/85 hover:text-floodlight">
+                          <input
+                            type="checkbox"
+                            className="w-4 h-4 rounded border-line bg-base text-lime focus:ring-lime focus:ring-offset-base"
+                          />
                           {day}
                         </label>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
-                </div>
-                
-                <div>
-                  <h4 className="font-medium text-gray-900 mb-3">Preferred Time Slots</h4>
-                  <div className="space-y-2">
-                    <div className="flex items-center">
-                      <input
-                        type="checkbox"
-                        id="morning"
-                        className="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded"
-                      />
-                      <label htmlFor="morning" className="ml-2 block text-sm text-gray-700">
-                        Morning (6AM - 12PM)
-                      </label>
-                    </div>
-                    <div className="flex items-center">
-                      <input
-                        type="checkbox"
-                        id="afternoon"
-                        className="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded"
-                      />
-                      <label htmlFor="afternoon" className="ml-2 block text-sm text-gray-700">
-                        Afternoon (12PM - 6PM)
-                      </label>
-                    </div>
-                    <div className="flex items-center">
-                      <input
-                        type="checkbox"
-                        id="evening"
-                        className="h-4 w-4 text-red-600 focus:ring-red-500 border-gray-300 rounded"
-                      />
-                      <label htmlFor="evening" className="ml-2 block text-sm text-gray-700">
-                        Evening (6PM - 10PM)
-                      </label>
+
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted mb-3">Preferred time slots</div>
+                    <div className="space-y-2">
+                      {[
+                        { id: 'morning', label: 'Morning (6AM – 12PM)' },
+                        { id: 'afternoon', label: 'Afternoon (12PM – 6PM)' },
+                        { id: 'evening', label: 'Evening (6PM – 10PM)' },
+                      ].map((s) => (
+                        <label key={s.id} className="flex items-center gap-2 cursor-pointer text-sm text-floodlight/85 hover:text-floodlight">
+                          <input
+                            type="checkbox"
+                            className="w-4 h-4 rounded border-line bg-base text-lime focus:ring-lime focus:ring-offset-base"
+                          />
+                          {s.label}
+                        </label>
+                      ))}
                     </div>
                   </div>
                 </div>
+
+                <div className="mt-6">
+                  <button className="btn-lime">Save availability</button>
+                </div>
               </div>
-              
-              <div className="mt-6">
-                <button className="bg-red-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-red-700">
-                  Save Availability
-                </button>
+
+              <div className="card p-6 lg:p-8">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ current</div>
+                <h3 className="mt-1 font-display text-floodlight text-2xl mb-5">Your current availability</h3>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    'Monday · Morning, Afternoon',
+                    'Tuesday · Evening',
+                    'Wednesday · Morning, Afternoon',
+                    'Thursday · Afternoon, Evening',
+                    'Saturday · Morning',
+                  ].map((chip) => (
+                    <span key={chip} className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-1.5 rounded-full border border-lime/40 text-lime bg-lime/10">
+                      <span className="w-1 h-1 rounded-full bg-current" />
+                      {chip}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
-            
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="font-bold text-lg text-gray-900 mb-4">Your Current Availability</h3>
-              <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">Monday: Morning, Afternoon</span>
-                <span className="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">Tuesday: Evening</span>
-                <span className="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">Wednesday: Morning, Afternoon</span>
-                <span className="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">Thursday: Afternoon, Evening</span>
-                <span className="px-3 py-1 bg-green-100 text-green-800 text-sm font-medium rounded-full">Saturday: Morning</span>
-              </div>
-            </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </Layout>
   );

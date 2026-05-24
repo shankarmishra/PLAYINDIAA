@@ -3,10 +3,67 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '../../components/Layout';
 
+const NAV_LINKS = [
+  { href: '/profile', label: 'Dashboard' },
+  { href: '/player/fitness', label: 'Fitness' },
+  { href: '/player/tournaments', label: 'Tournaments' },
+  { href: '/player/bookings', label: 'Bookings' },
+  { href: '/player/equipment', label: 'Equipment', active: true },
+  { href: '/profile', label: 'Profile' },
+  { href: '/logout', label: 'Logout' },
+];
+
+const PRODUCTS = [
+  { name: 'Pro Cricket Bat', brand: 'SG Pro Series', rating: 4.2, price: '₹2,499' },
+  { name: 'Wilson Tennis Racket', brand: 'Ultra Team 2.0', rating: 4.8, price: '₹3,299' },
+  { name: 'Yonex Badminton Set', brand: 'Nanoray 800', rating: 4.0, price: '₹1,899' },
+  { name: 'Adidas Football', brand: 'FIFA World Cup', rating: 4.5, price: '₹1,299' },
+  { name: 'Nike Basketball', brand: 'Elite Series', rating: 4.3, price: '₹999' },
+  { name: 'Puma Tracksuit', brand: "Men's Fitness", rating: 4.1, price: '₹2,199' },
+  { name: 'Mongoose Helmet', brand: 'Cricket Safety', rating: 4.6, price: '₹1,499' },
+  { name: 'Head Tennis Balls', brand: 'Premium Set', rating: 4.4, price: '₹899' },
+];
+
+const ORDERS = [
+  { id: 'ORD-001234', name: 'Pro Cricket Bat', sub: 'SG Pro Series', date: 'May 15, 2024', amt: '₹2,499', status: 'Delivered', actions: ['Track', 'Review'] },
+  { id: 'ORD-001233', name: 'Wilson Tennis Racket', sub: 'Ultra Team 2.0', date: 'May 10, 2024', amt: '₹3,299', status: 'Shipped', actions: ['Track', 'Cancel'] },
+  { id: 'ORD-001232', name: 'Yonex Badminton Set', sub: 'Nanoray 800', date: 'May 5, 2024', amt: '₹1,899', status: 'Processing', actions: ['Track', 'Cancel'] },
+  { id: 'ORD-001231', name: 'Adidas Football', sub: 'FIFA World Cup', date: 'Apr 28, 2024', amt: '₹1,299', status: 'Delivered', actions: ['Track', 'Review'] },
+];
+
+const CART = [
+  { name: 'Pro Cricket Bat', sub: 'SG Pro Series', price: '₹2,499' },
+  { name: 'Wilson Tennis Racket', sub: 'Ultra Team 2.0', price: '₹3,299' },
+  { name: 'Yonex Badminton Set', sub: 'Nanoray 800', price: '₹1,899' },
+];
+
+const statusClass = (s: string) => {
+  if (s === 'Delivered') return 'border-lime/40 text-lime bg-lime/10';
+  if (s === 'Shipped' || s === 'Processing') return 'border-saffron/40 text-saffron bg-saffron/10';
+  return 'border-line text-floodlight bg-surface-2/40';
+};
+
+const Stars: React.FC<{ rating: number }> = ({ rating }) => {
+  const full = Math.round(rating);
+  return (
+    <span className="font-mono text-xs">
+      <span className="text-lime">{'★'.repeat(full)}</span>
+      <span className="text-muted">{'★'.repeat(5 - full)}</span>
+      <span className="ml-1.5 text-muted">({rating.toFixed(1)})</span>
+    </span>
+  );
+};
+
 const PlayerEquipmentPage = () => {
   const [activeTab, setActiveTab] = useState('browse');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
+
+  const TABS = [
+    { id: 'browse', label: 'Browse' },
+    { id: 'my-orders', label: 'My orders' },
+    { id: 'cart', label: 'Cart (3)' },
+  ];
 
   return (
     <Layout title="Player Equipment - TeamUp India" description="Buy quality sports equipment as a player">
@@ -15,472 +72,201 @@ const PlayerEquipmentPage = () => {
         <meta name="description" content="Buy quality sports equipment as a player" />
       </Head>
 
-      {/* Player Navigation */}
-      <nav className="bg-gray-900 text-white py-4 px-6 flex justify-between items-center">
-        <div className="text-xl font-bold text-red-400">TeamUp India Player Portal</div>
-        <div className="flex space-x-6">
-          <Link href="/profile" className="hover:text-red-400">Dashboard</Link>
-          <Link href="/player/fitness" className="hover:text-red-400">Fitness Tracker</Link>
-          <Link href="/player/tournaments" className="hover:text-red-400">Tournaments</Link>
-          <Link href="/player/bookings" className="hover:text-red-400">Bookings</Link>
-          <Link href="/player/equipment" className="hover:text-red-400 font-medium underline">Equipment</Link>
-          <Link href="/profile" className="hover:text-red-400">Profile</Link>
-          <Link href="/logout" className="hover:text-red-400">Logout</Link>
-        </div>
-      </nav>
-
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Sports Equipment</h1>
-          <p className="text-gray-600">Buy quality sports equipment from verified stores</p>
-        </div>
-
-        {/* Tabs */}
-        <div className="border-b border-gray-200 mb-6">
-          <nav className="flex space-x-8">
-            <button
-              onClick={() => setActiveTab('browse')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'browse'
-                  ? 'border-red-500 text-red-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-              }`}
-            >
-              Browse Products
-            </button>
-            <button
-              onClick={() => setActiveTab('my-orders')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'my-orders'
-                  ? 'border-red-500 text-red-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-              }`}
-            >
-              My Orders
-            </button>
-            <button
-              onClick={() => setActiveTab('cart')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'cart'
-                  ? 'border-red-500 text-red-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-              }`}
-            >
-              Cart (3)
-            </button>
-          </nav>
-        </div>
-
-        {/* Tab Content */}
-        {activeTab === 'browse' && (
-          <div className="space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-              <div className="w-full md:w-1/2">
-                <input
-                  type="text"
-                  placeholder="Search equipment by name, brand, or sport..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-                />
-              </div>
-              <div className="flex space-x-2">
-                <select 
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
-                >
-                  <option value="">All Categories</option>
-                  <option value="cricket">Cricket</option>
-                  <option value="football">Football</option>
-                  <option value="tennis">Tennis</option>
-                  <option value="badminton">Badminton</option>
-                  <option value="basketball">Basketball</option>
-                  <option value="athletic">Athletic Wear</option>
-                  <option value="accessories">Accessories</option>
-                </select>
-                <select className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500">
-                  <option>Price: Low to High</option>
-                  <option>Price: High to Low</option>
-                  <option>Top Rated</option>
-                  <option>Newest First</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                <h3 className="font-bold text-lg">Pro Cricket Bat</h3>
-                <p className="text-gray-600 text-sm mb-2">SG Pro Series</p>
-                <div className="flex items-center mb-2">
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-gray-300">★</span>
-                  <span className="ml-1 text-gray-500 text-sm">(4.2)</span>
-                </div>
-                <div className="flex justify-between items-center mt-4">
-                  <span className="font-bold text-lg">₹2,499</span>
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm">
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                <h3 className="font-bold text-lg">Wilson Tennis Racket</h3>
-                <p className="text-gray-600 text-sm mb-2">Ultra Team 2.0</p>
-                <div className="flex items-center mb-2">
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="ml-1 text-gray-500 text-sm">(4.8)</span>
-                </div>
-                <div className="flex justify-between items-center mt-4">
-                  <span className="font-bold text-lg">₹3,299</span>
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm">
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                <h3 className="font-bold text-lg">Yonex Badminton Set</h3>
-                <p className="text-gray-600 text-sm mb-2">Nanoray 800</p>
-                <div className="flex items-center mb-2">
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-gray-300">★</span>
-                  <span className="ml-1 text-gray-500 text-sm">(4.0)</span>
-                </div>
-                <div className="flex justify-between items-center mt-4">
-                  <span className="font-bold text-lg">₹1,899</span>
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm">
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                <h3 className="font-bold text-lg">Adidas Football</h3>
-                <p className="text-gray-600 text-sm mb-2">FIFA World Cup</p>
-                <div className="flex items-center mb-2">
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-gray-300">★</span>
-                  <span className="ml-1 text-gray-500 text-sm">(4.5)</span>
-                </div>
-                <div className="flex justify-between items-center mt-4">
-                  <span className="font-bold text-lg">₹1,299</span>
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm">
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                <h3 className="font-bold text-lg">Nike Basketball</h3>
-                <p className="text-gray-600 text-sm mb-2">Elite Series</p>
-                <div className="flex items-center mb-2">
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-gray-300">★</span>
-                  <span className="ml-1 text-gray-500 text-sm">(4.3)</span>
-                </div>
-                <div className="flex justify-between items-center mt-4">
-                  <span className="font-bold text-lg">₹999</span>
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm">
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                <h3 className="font-bold text-lg">Puma Tracksuit</h3>
-                <p className="text-gray-600 text-sm mb-2">Men's Fitness</p>
-                <div className="flex items-center mb-2">
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-gray-300">★</span>
-                  <span className="ml-1 text-gray-500 text-sm">(4.1)</span>
-                </div>
-                <div className="flex justify-between items-center mt-4">
-                  <span className="font-bold text-lg">₹2,199</span>
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm">
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                <h3 className="font-bold text-lg">Mongoose Helmet</h3>
-                <p className="text-gray-600 text-sm mb-2">Cricket Safety</p>
-                <div className="flex items-center mb-2">
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-gray-300">★</span>
-                  <span className="ml-1 text-gray-500 text-sm">(4.6)</span>
-                </div>
-                <div className="flex justify-between items-center mt-4">
-                  <span className="font-bold text-lg">₹1,499</span>
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm">
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                <h3 className="font-bold text-lg">Head Tennis Balls</h3>
-                <p className="text-gray-600 text-sm mb-2">Premium Set</p>
-                <div className="flex items-center mb-2">
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-yellow-400">★</span>
-                  <span className="text-gray-300">★</span>
-                  <span className="ml-1 text-gray-500 text-sm">(4.4)</span>
-                </div>
-                <div className="flex justify-between items-center mt-4">
-                  <span className="font-bold text-lg">₹899</span>
-                  <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700 text-sm">
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-            </div>
+      <div className="min-h-screen bg-base text-floodlight">
+        <header className="sticky top-0 z-40 border-b border-line bg-base/85 backdrop-blur-md">
+          <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-3.5 flex items-center gap-6">
+            <Link href="/profile" className="flex items-center gap-2.5">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">/ player</span>
+              <span className="font-display text-floodlight text-lg leading-none">PlayIndia</span>
+            </Link>
+            <nav className="flex items-center gap-1 ml-4 flex-1 overflow-x-auto -mx-1 px-1">
+              {NAV_LINKS.map((l) => (
+                <Link key={l.label} href={l.href} className={`flex-shrink-0 px-3 py-2 text-xs font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
+                  l.active ? 'text-base bg-lime' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
+                }`}>
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
           </div>
-        )}
+        </header>
 
-        {activeTab === 'my-orders' && (
-          <div className="space-y-6">
-            <div className="flex justify-between items-center">
-              <h2 className="text-xl font-bold text-gray-900">My Orders</h2>
-              <p className="text-gray-600">Track your recent purchases</p>
-            </div>
-
-            <div className="bg-white rounded-lg shadow-md overflow-hidden">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order ID</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  <tr>
-                    <td className="px-6 py-4 whitespace-nowrap">#ORD-001234</td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <div className="bg-gray-200 border-2 border-dashed rounded-xl w-8 h-8" />
-                        <div className="ml-4">
-                          <div className="text-sm font-medium text-gray-900">Pro Cricket Bat</div>
-                          <div className="text-sm text-gray-500">SG Pro Series</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">May 15, 2024</td>
-                    <td className="px-6 py-4 whitespace-nowrap">₹2,499</td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Delivered</span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      <button className="text-blue-600 hover:underline mr-3">Track</button>
-                      <button className="text-green-600 hover:underline">Review</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="px-6 py-4 whitespace-nowrap">#ORD-001233</td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <div className="bg-gray-200 border-2 border-dashed rounded-xl w-8 h-8" />
-                        <div className="ml-4">
-                          <div className="text-sm font-medium text-gray-900">Wilson Tennis Racket</div>
-                          <div className="text-sm text-gray-500">Ultra Team 2.0</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">May 10, 2024</td>
-                    <td className="px-6 py-4 whitespace-nowrap">₹3,299</td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Shipped</span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      <button className="text-blue-600 hover:underline mr-3">Track</button>
-                      <button className="text-gray-500">Cancel</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="px-6 py-4 whitespace-nowrap">#ORD-001232</td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <div className="bg-gray-200 border-2 border-dashed rounded-xl w-8 h-8" />
-                        <div className="ml-4">
-                          <div className="text-sm font-medium text-gray-900">Yonex Badminton Set</div>
-                          <div className="text-sm text-gray-500">Nanoray 800</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">May 5, 2024</td>
-                    <td className="px-6 py-4 whitespace-nowrap">₹1,899</td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Processing</span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      <button className="text-blue-600 hover:underline mr-3">Track</button>
-                      <button className="text-gray-500">Cancel</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="px-6 py-4 whitespace-nowrap">#ORD-001231</td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="flex items-center">
-                        <div className="bg-gray-200 border-2 border-dashed rounded-xl w-8 h-8" />
-                        <div className="ml-4">
-                          <div className="text-sm font-medium text-gray-900">Adidas Football</div>
-                          <div className="text-sm text-gray-500">FIFA World Cup</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap">Apr 28, 2024</td>
-                    <td className="px-6 py-4 whitespace-nowrap">₹1,299</td>
-                    <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Delivered</span>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      <button className="text-blue-600 hover:underline mr-3">Track</button>
-                      <button className="text-green-600 hover:underline">Review</button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
+          {/* Header */}
+          <div className="mb-10">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ player · equipment</div>
+            <h1 className="display text-floodlight text-5xl lg:text-6xl">Gear up.</h1>
+            <p className="mt-3 text-floodlight/70 max-w-xl">
+              Quality equipment from verified stores, shipped to your door.
+            </p>
           </div>
-        )}
 
-        {activeTab === 'cart' && (
-          <div className="space-y-6">
-            <div className="flex justify-between items-center">
-              <h2 className="text-xl font-bold text-gray-900">Shopping Cart</h2>
-              <p className="text-gray-600">3 items in your cart</p>
-            </div>
+          {/* Tabs */}
+          <div className="mb-6 flex gap-2 overflow-x-auto -mx-1 px-1 border-b border-line pb-3">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                onClick={() => setActiveTab(t.id)}
+                className={`flex-shrink-0 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] transition-colors border ${
+                  activeTab === t.id
+                    ? 'bg-lime text-base border-lime'
+                    : 'bg-base text-floodlight/80 border-line hover:border-lime/60'
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 bg-white p-6 rounded-lg shadow-md">
-                <div className="space-y-6">
-                  <div className="flex items-center border-b pb-4">
-                    <div className="bg-gray-200 border-2 border-dashed rounded-xl w-20 h-20" />
-                    <div className="ml-4 flex-1">
-                      <h3 className="font-bold">Pro Cricket Bat</h3>
-                      <p className="text-gray-600 text-sm">SG Pro Series</p>
-                      <div className="flex items-center mt-2">
-                        <span className="font-bold">₹2,499</span>
-                        <div className="ml-4 flex items-center">
-                          <button className="bg-gray-200 text-gray-700 w-8 h-8 rounded-full">-</button>
-                          <span className="mx-2">1</span>
-                          <button className="bg-gray-200 text-gray-700 w-8 h-8 rounded-full">+</button>
-                        </div>
+          {activeTab === 'browse' && (
+            <div className="space-y-6">
+              {/* Filters */}
+              <div className="card p-5">
+                <div className="flex flex-col md:flex-row gap-3">
+                  <div className="flex-1 relative">
+                    <svg viewBox="0 0 24 24" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted" fill="none" stroke="currentColor" strokeWidth="2">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="M21 21l-4.3-4.3" />
+                    </svg>
+                    <input
+                      type="text"
+                      placeholder="Search equipment by name, brand, or sport…"
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                      className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted text-sm focus:outline-none focus:border-lime transition-colors"
+                    />
+                  </div>
+                  <select
+                    value={selectedCategory}
+                    onChange={(e) => setSelectedCategory(e.target.value)}
+                    className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors"
+                  >
+                    <option value="">All categories</option>
+                    <option value="cricket">Cricket</option>
+                    <option value="football">Football</option>
+                    <option value="tennis">Tennis</option>
+                    <option value="badminton">Badminton</option>
+                    <option value="basketball">Basketball</option>
+                    <option value="athletic">Athletic wear</option>
+                    <option value="accessories">Accessories</option>
+                  </select>
+                  <select className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors">
+                    <option>Price · Low to high</option>
+                    <option>Price · High to low</option>
+                    <option>Top rated</option>
+                    <option>Newest first</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Products grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                {PRODUCTS.map((p) => (
+                  <div key={p.name} className="card overflow-hidden flex flex-col">
+                    <div className="aspect-[4/3] bg-base border-b border-line pitch-grid flex items-center justify-center">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">No image</span>
+                    </div>
+                    <div className="p-5 flex-1 flex flex-col">
+                      <h3 className="font-display text-floodlight text-lg leading-tight">{p.name}</h3>
+                      <p className="text-xs font-mono uppercase tracking-[0.18em] text-muted mt-1">{p.brand}</p>
+                      <div className="mt-2"><Stars rating={p.rating} /></div>
+                      <div className="mt-5 flex items-center justify-between pt-4 border-t border-line">
+                        <span className="font-display tnum text-lime text-xl">{p.price}</span>
+                        <button className="btn-lime !py-1.5 !px-3 text-[10px]">Add</button>
                       </div>
                     </div>
-                    <button className="text-red-600 hover:text-red-800">
-                      Remove
-                    </button>
                   </div>
-
-                  <div className="flex items-center border-b pb-4">
-                    <div className="bg-gray-200 border-2 border-dashed rounded-xl w-20 h-20" />
-                    <div className="ml-4 flex-1">
-                      <h3 className="font-bold">Wilson Tennis Racket</h3>
-                      <p className="text-gray-600 text-sm">Ultra Team 2.0</p>
-                      <div className="flex items-center mt-2">
-                        <span className="font-bold">₹3,299</span>
-                        <div className="ml-4 flex items-center">
-                          <button className="bg-gray-200 text-gray-700 w-8 h-8 rounded-full">-</button>
-                          <span className="mx-2">1</span>
-                          <button className="bg-gray-200 text-gray-700 w-8 h-8 rounded-full">+</button>
-                        </div>
-                      </div>
-                    </div>
-                    <button className="text-red-600 hover:text-red-800">
-                      Remove
-                    </button>
-                  </div>
-
-                  <div className="flex items-center">
-                    <div className="bg-gray-200 border-2 border-dashed rounded-xl w-20 h-20" />
-                    <div className="ml-4 flex-1">
-                      <h3 className="font-bold">Yonex Badminton Set</h3>
-                      <p className="text-gray-600 text-sm">Nanoray 800</p>
-                      <div className="flex items-center mt-2">
-                        <span className="font-bold">₹1,899</span>
-                        <div className="ml-4 flex items-center">
-                          <button className="bg-gray-200 text-gray-700 w-8 h-8 rounded-full">-</button>
-                          <span className="mx-2">1</span>
-                          <button className="bg-gray-200 text-gray-700 w-8 h-8 rounded-full">+</button>
-                        </div>
-                      </div>
-                    </div>
-                    <button className="text-red-600 hover:text-red-800">
-                      Remove
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-bold text-lg text-gray-900 mb-4">Order Summary</h3>
-                <div className="space-y-3">
-                  <div className="flex justify-between">
-                    <span>Subtotal</span>
-                    <span>₹7,697</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Delivery Fee</span>
-                    <span>₹99</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Tax</span>
-                    <span>₹587</span>
-                  </div>
-                  <div className="border-t pt-3 flex justify-between font-bold text-lg">
-                    <span>Total</span>
-                    <span>₹8,383</span>
-                  </div>
-                </div>
-                <button className="w-full bg-red-600 text-white font-bold py-3 mt-6 rounded-lg hover:bg-red-700">
-                  Proceed to Checkout
-                </button>
-                <button className="w-full bg-gray-200 text-gray-800 font-bold py-3 mt-3 rounded-lg hover:bg-gray-300">
-                  Continue Shopping
-                </button>
+                ))}
               </div>
             </div>
-          </div>
-        )}
+          )}
+
+          {activeTab === 'my-orders' && (
+            <div className="card overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="min-w-full">
+                  <thead>
+                    <tr className="border-b border-line">
+                      {['Order', 'Product', 'Date', 'Amount', 'Status', 'Actions'].map((h) => (
+                        <th key={h} className="px-5 py-3 text-left text-[10px] font-mono uppercase tracking-[0.22em] text-muted">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {ORDERS.map((o) => (
+                      <tr key={o.id} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
+                        <td className="px-5 py-3.5 text-sm font-mono text-floodlight">#{o.id}</td>
+                        <td className="px-5 py-3.5">
+                          <div className="text-sm text-floodlight">{o.name}</div>
+                          <div className="text-xs font-mono text-muted mt-0.5">{o.sub}</div>
+                        </td>
+                        <td className="px-5 py-3.5 text-xs font-mono text-muted whitespace-nowrap">{o.date}</td>
+                        <td className="px-5 py-3.5 text-sm font-display tnum text-floodlight">{o.amt}</td>
+                        <td className="px-5 py-3.5">
+                          <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${statusClass(o.status)}`}>
+                            <span className="w-1 h-1 rounded-full bg-current" />
+                            {o.status}
+                          </span>
+                        </td>
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          {o.actions.map((a, i) => (
+                            <button key={a} className={`link-athletic ${i === 0 ? 'text-lime' : 'text-floodlight/70'} ${i > 0 ? 'ml-4' : ''}`}>
+                              {a} →
+                            </button>
+                          ))}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'cart' && (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              <div className="lg:col-span-2 card p-6 lg:p-8">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-4">/ items · {CART.length}</div>
+                <div className="space-y-1">
+                  {CART.map((c, i) => (
+                    <div key={i} className="flex items-center gap-4 py-4 border-b border-line last:border-0">
+                      <div className="w-16 h-16 rounded-lg bg-base border border-line pitch-grid flex-shrink-0" />
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-display text-floodlight">{c.name}</h4>
+                        <p className="text-xs font-mono uppercase tracking-[0.18em] text-muted mt-1">{c.sub}</p>
+                        <div className="mt-2 flex items-center gap-4">
+                          <span className="font-display tnum text-lime">{c.price}</span>
+                          <div className="flex items-center gap-2">
+                            <button className="w-7 h-7 rounded-full border border-line text-floodlight text-sm hover:border-lime hover:text-lime transition-colors">−</button>
+                            <span className="font-mono text-sm text-floodlight w-4 text-center">1</span>
+                            <button className="w-7 h-7 rounded-full border border-line text-floodlight text-sm hover:border-lime hover:text-lime transition-colors">+</button>
+                          </div>
+                        </div>
+                      </div>
+                      <button className="link-athletic text-saffron text-xs">Remove →</button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="card p-6 lg:p-8 h-fit">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ summary</div>
+                <h3 className="mt-1 font-display text-floodlight text-2xl mb-5">Order summary</h3>
+                <dl className="text-sm space-y-3">
+                  <div className="flex justify-between"><dt className="text-floodlight/60">Subtotal</dt><dd className="font-display tnum text-floodlight">₹7,697</dd></div>
+                  <div className="flex justify-between"><dt className="text-floodlight/60">Delivery</dt><dd className="font-display tnum text-floodlight">₹99</dd></div>
+                  <div className="flex justify-between"><dt className="text-floodlight/60">Tax</dt><dd className="font-display tnum text-floodlight">₹587</dd></div>
+                  <div className="flex justify-between pt-3 border-t border-line">
+                    <dt className="text-floodlight font-medium">Total</dt>
+                    <dd className="font-display tnum text-lime text-2xl">₹8,383</dd>
+                  </div>
+                </dl>
+                <button className="btn-lime w-full justify-center mt-6">Checkout</button>
+                <button className="btn-ghost w-full justify-center mt-3">Continue shopping</button>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </Layout>
   );

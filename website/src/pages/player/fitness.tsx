@@ -3,9 +3,30 @@ import Head from 'next/head';
 import Link from 'next/link';
 import Layout from '../../components/Layout';
 
+const NAV_LINKS = [
+  { href: '/profile', label: 'Dashboard' },
+  { href: '/player/fitness', label: 'Fitness', active: true },
+  { href: '/player/tournaments', label: 'Tournaments' },
+  { href: '/player/bookings', label: 'Bookings' },
+  { href: '/profile', label: 'Profile' },
+  { href: '/logout', label: 'Logout' },
+];
+
+const intensityClass = (s: string) => {
+  if (s === 'High') return 'border-lime/40 text-lime bg-lime/10';
+  if (s === 'Medium') return 'border-saffron/40 text-saffron bg-saffron/10';
+  return 'border-line text-floodlight bg-surface-2/40';
+};
+
 const PlayerFitnessPage = () => {
   const [activeTab, setActiveTab] = useState('overview');
   const [dateRange, setDateRange] = useState('this-month');
+
+  const TABS = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'progress', label: 'Progress' },
+    { id: 'goals', label: 'Goals' },
+  ];
 
   return (
     <Layout title="Player Fitness Tracker - TeamUp India" description="Track your fitness and performance as a player">
@@ -14,366 +35,275 @@ const PlayerFitnessPage = () => {
         <meta name="description" content="Track your fitness and performance as a player" />
       </Head>
 
-      {/* Player Navigation */}
-      <nav className="bg-gray-900 text-white py-4 px-6 flex justify-between items-center">
-        <div className="text-xl font-bold text-red-400">TeamUp India Player Portal</div>
-        <div className="flex space-x-6">
-          <Link href="/profile" className="hover:text-red-400">Dashboard</Link>
-          <Link href="/player/fitness" className="hover:text-red-400 font-medium underline">Fitness Tracker</Link>
-          <Link href="/player/tournaments" className="hover:text-red-400">Tournaments</Link>
-          <Link href="/player/bookings" className="hover:text-red-400">Bookings</Link>
-          <Link href="/profile" className="hover:text-red-400">Profile</Link>
-          <Link href="/logout" className="hover:text-red-400">Logout</Link>
-        </div>
-      </nav>
-
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Fitness & Performance Tracker</h1>
-          <p className="text-gray-600">Monitor your fitness progress and performance metrics</p>
-        </div>
-
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-gray-700">Current Fitness Level</h3>
-            <p className="text-3xl font-bold text-green-600">8.2/10</p>
-            <p className="text-sm text-green-500 mt-1">↑ 0.5 from last month</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-gray-700">Training Hours</h3>
-            <p className="text-3xl font-bold text-blue-600">32</p>
-            <p className="text-sm text-gray-500 mt-1">This month</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-gray-700">Avg. Performance</h3>
-            <p className="text-3xl font-bold text-purple-600">7.8/10</p>
-            <p className="text-sm text-gray-500 mt-1">Across all sports</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-gray-700">Active Goals</h3>
-            <p className="text-3xl font-bold text-yellow-600">3</p>
-            <p className="text-sm text-gray-500 mt-1">Of 5 goals</p>
-          </div>
-        </div>
-
-        {/* Filters and Tabs */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-4">
-          <div className="border-b border-gray-200">
-            <nav className="flex space-x-8">
-              <button
-                onClick={() => setActiveTab('overview')}
-                className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                  activeTab === 'overview'
-                    ? 'border-red-500 text-red-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }`}
-              >
-                Overview
-              </button>
-              <button
-                onClick={() => setActiveTab('progress')}
-                className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                  activeTab === 'progress'
-                    ? 'border-red-500 text-red-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }`}
-              >
-                Progress
-              </button>
-              <button
-                onClick={() => setActiveTab('goals')}
-                className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                  activeTab === 'goals'
-                    ? 'border-red-500 text-red-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-                }`}
-              >
-                Goals
-              </button>
+      <div className="min-h-screen bg-base text-floodlight">
+        <header className="sticky top-0 z-40 border-b border-line bg-base/85 backdrop-blur-md">
+          <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-3.5 flex items-center gap-6">
+            <Link href="/profile" className="flex items-center gap-2.5">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">/ player</span>
+              <span className="font-display text-floodlight text-lg leading-none">PlayIndia</span>
+            </Link>
+            <nav className="flex items-center gap-1 ml-4 flex-1 overflow-x-auto -mx-1 px-1">
+              {NAV_LINKS.map((l) => (
+                <Link key={l.label} href={l.href} className={`flex-shrink-0 px-3 py-2 text-xs font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
+                  l.active ? 'text-base bg-lime' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
+                }`}>
+                  {l.label}
+                </Link>
+              ))}
             </nav>
           </div>
-          
-          <div>
-            <select 
+        </header>
+
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
+          {/* Header */}
+          <div className="mb-10">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ player · fitness</div>
+            <h1 className="display text-floodlight text-5xl lg:text-6xl">Train smart.</h1>
+            <p className="mt-3 text-floodlight/70 max-w-xl">
+              Track your fitness, log every session, and crush every goal.
+            </p>
+          </div>
+
+          {/* Scoreboard */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden mb-10">
+            {[
+              { idx: 'S01', label: 'Current fitness', sub: '↑ 0.5 MoM', value: '8.2', suffix: '/10', tone: 'lime' },
+              { idx: 'S02', label: 'Training hours', sub: 'This month', value: '32', suffix: 'h', tone: 'floodlight' },
+              { idx: 'S03', label: 'Avg performance', sub: 'All sports', value: '7.8', suffix: '/10', tone: 'floodlight' },
+              { idx: 'S04', label: 'Active goals', sub: 'Of 5', value: '3', suffix: '', tone: 'lime' },
+            ].map((s) => (
+              <div key={s.idx} className="relative bg-base p-6 lg:p-7 group hover:bg-surface/30 transition-colors">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+                  {s.idx} · {s.sub}
+                </div>
+                <div className={`mt-4 font-display tnum leading-none ${s.tone === 'lime' ? 'text-lime' : 'text-floodlight'}`}>
+                  <span className="text-4xl lg:text-5xl">{s.value}</span>
+                  <span className="text-muted text-xl ml-1">{s.suffix}</span>
+                </div>
+                <div className="mt-3 text-floodlight/75 text-sm">{s.label}</div>
+                <div className="mt-5 h-px bg-line group-hover:bg-lime transition-colors" />
+              </div>
+            ))}
+          </div>
+
+          {/* Tabs + date range */}
+          <div className="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="flex gap-2 overflow-x-auto -mx-1 px-1">
+              {TABS.map((t) => (
+                <button
+                  key={t.id}
+                  onClick={() => setActiveTab(t.id)}
+                  className={`flex-shrink-0 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] transition-colors border ${
+                    activeTab === t.id
+                      ? 'bg-lime text-base border-lime'
+                      : 'bg-base text-floodlight/80 border-line hover:border-lime/60'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <select
               value={dateRange}
               onChange={(e) => setDateRange(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-red-500 focus:border-red-500"
+              className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors"
             >
               <option value="today">Today</option>
-              <option value="this-week">This Week</option>
-              <option value="this-month">This Month</option>
-              <option value="last-3-months">Last 3 Months</option>
-              <option value="this-year">This Year</option>
+              <option value="this-week">This week</option>
+              <option value="this-month">This month</option>
+              <option value="last-3-months">Last 3 months</option>
+              <option value="this-year">This year</option>
             </select>
           </div>
+
+          {activeTab === 'overview' && (
+            <div className="space-y-5">
+              <div className="card p-6 lg:p-8">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ trend</div>
+                <h2 className="mt-1 font-display text-floodlight text-2xl mb-5">Fitness overview</h2>
+                <div className="h-64 rounded-xl pitch-grid border border-line flex items-center justify-center">
+                  <p className="text-sm text-floodlight/60">Fitness chart visualization</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div className="card p-6 lg:p-8">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ recent</div>
+                  <h2 className="mt-1 font-display text-floodlight text-2xl mb-5">Recent activities</h2>
+                  <div className="space-y-1">
+                    {[
+                      { name: 'Cricket Training', when: '2 hours ago', delta: '+0.2' },
+                      { name: 'Tennis Practice', when: 'Yesterday', delta: '+0.1' },
+                      { name: 'Badminton Session', when: '2 days ago', delta: '+0.3' },
+                      { name: 'Fitness Workout', when: '3 days ago', delta: '+0.1' },
+                    ].map((row) => (
+                      <div key={row.name} className="flex items-center justify-between py-3 border-b border-line last:border-0">
+                        <div>
+                          <div className="text-sm text-floodlight">{row.name}</div>
+                          <div className="text-xs font-mono text-muted mt-0.5">{row.when}</div>
+                        </div>
+                        <div className="font-display tnum text-lime text-lg">{row.delta}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="card p-6 lg:p-8">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ sport</div>
+                  <h2 className="mt-1 font-display text-floodlight text-2xl mb-5">Sport performance</h2>
+                  <div className="space-y-4">
+                    {[
+                      { label: 'Cricket', value: '8.5', pct: 85 },
+                      { label: 'Tennis', value: '7.2', pct: 72 },
+                      { label: 'Badminton', value: '7.8', pct: 78 },
+                      { label: 'Football', value: '6.9', pct: 69 },
+                    ].map((row) => (
+                      <div key={row.label}>
+                        <div className="flex items-baseline justify-between mb-1.5">
+                          <span className="text-sm text-floodlight">{row.label}</span>
+                          <span className="font-display tnum text-floodlight">{row.value}<span className="text-muted text-xs">/10</span></span>
+                        </div>
+                        <div className="h-1.5 bg-line rounded-full overflow-hidden">
+                          <div
+                            className="h-full rounded-full transition-all duration-500"
+                            style={{ width: `${row.pct}%`, background: 'var(--color-lime)' }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'progress' && (
+            <div className="space-y-5">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <div className="card p-6 lg:p-8">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ fitness</div>
+                  <h3 className="mt-1 font-display text-floodlight text-xl mb-5">Fitness progress</h3>
+                  <div className="h-64 rounded-xl pitch-grid border border-line flex items-center justify-center">
+                    <p className="text-sm text-floodlight/60">Fitness progress chart</p>
+                  </div>
+                </div>
+                <div className="card p-6 lg:p-8">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ trends</div>
+                  <h3 className="mt-1 font-display text-floodlight text-xl mb-5">Performance trends</h3>
+                  <div className="h-64 rounded-xl pitch-grid border border-line flex items-center justify-center">
+                    <p className="text-sm text-floodlight/60">Performance trend chart</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="card overflow-hidden">
+                <div className="p-6 lg:p-8 pb-4">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ log</div>
+                  <h3 className="mt-1 font-display text-floodlight text-2xl">Training log</h3>
+                </div>
+                <div className="overflow-x-auto border-t border-line">
+                  <table className="min-w-full">
+                    <thead>
+                      <tr className="border-b border-line">
+                        {['Date', 'Sport', 'Duration', 'Intensity', 'Improvement'].map((h) => (
+                          <th key={h} className="px-5 py-3 text-left text-[10px] font-mono uppercase tracking-[0.22em] text-muted">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[
+                        { date: 'May 15, 2024', sport: 'Cricket', dur: '2 hours', intensity: 'High', delta: '+0.2' },
+                        { date: 'May 14, 2024', sport: 'Tennis', dur: '1.5 hours', intensity: 'Medium', delta: '+0.1' },
+                        { date: 'May 12, 2024', sport: 'Badminton', dur: '1.5 hours', intensity: 'High', delta: '+0.3' },
+                        { date: 'May 10, 2024', sport: 'Fitness', dur: '1 hour', intensity: 'Medium', delta: '+0.1' },
+                      ].map((row) => (
+                        <tr key={row.date} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
+                          <td className="px-5 py-3.5 text-xs font-mono text-muted whitespace-nowrap">{row.date}</td>
+                          <td className="px-5 py-3.5 text-sm text-floodlight">{row.sport}</td>
+                          <td className="px-5 py-3.5 text-xs font-mono text-floodlight">{row.dur}</td>
+                          <td className="px-5 py-3.5">
+                            <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${intensityClass(row.intensity)}`}>
+                              <span className="w-1 h-1 rounded-full bg-current" />
+                              {row.intensity}
+                            </span>
+                          </td>
+                          <td className="px-5 py-3.5 font-display tnum text-lime">{row.delta}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'goals' && (
+            <div className="space-y-5">
+              <div className="flex items-end justify-between">
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ goals</div>
+                  <h2 className="mt-1 font-display text-floodlight text-2xl">Fitness goals</h2>
+                </div>
+                <button className="btn-lime">Add goal</button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {[
+                  { title: 'Improve Cricket Batting', body: 'Increase batting average to 45', pct: 65, due: 'Aug 2024', status: 'In progress' },
+                  { title: 'Tennis Serve Accuracy', body: 'Achieve 85% first serve accuracy', pct: 45, due: 'Jul 2024', status: 'In progress' },
+                  { title: 'Badminton Footwork', body: 'Improve court coverage by 20%', pct: 80, due: 'Jun 2024', status: 'Completed' },
+                ].map((g) => (
+                  <div key={g.title} className="card p-6">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">/ goal</div>
+                      <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
+                        g.status === 'Completed' ? 'border-lime/40 text-lime bg-lime/10' : 'border-saffron/40 text-saffron bg-saffron/10'
+                      }`}>
+                        <span className="w-1 h-1 rounded-full bg-current" />
+                        {g.status}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-display text-floodlight text-lg">{g.title}</h3>
+                    <p className="mt-2 text-sm text-floodlight/70">{g.body}</p>
+                    <div className="mt-5">
+                      <div className="h-1.5 bg-line rounded-full overflow-hidden">
+                        <div
+                          className="h-full rounded-full transition-all duration-500"
+                          style={{ width: `${g.pct}%`, background: 'var(--color-lime)' }}
+                        />
+                      </div>
+                      <div className="flex justify-between mt-2 text-xs font-mono text-muted">
+                        <span>{g.pct}% complete</span>
+                        <span>Due {g.due}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="card p-6 lg:p-8">
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ trophy case</div>
+                <h3 className="mt-1 font-display text-floodlight text-2xl mb-5">Achievements</h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  {[
+                    { label: 'Cricket Pro', sub: 'Level 5' },
+                    { label: 'Tennis Ace', sub: 'Level 4' },
+                    { label: 'Badminton Pro', sub: 'Level 6' },
+                    { label: 'Fitness', sub: 'Level 7' },
+                  ].map((a) => (
+                    <div key={a.label} className="rounded-xl border border-line bg-base p-5 text-center hover:border-lime/40 transition-colors">
+                      <div className="w-10 h-10 mx-auto rounded-full bg-lime/10 border border-lime/30 flex items-center justify-center font-display text-lime">
+                        ★
+                      </div>
+                      <div className="mt-3 font-display text-floodlight text-sm">{a.label}</div>
+                      <div className="mt-1 text-xs font-mono uppercase tracking-[0.18em] text-muted">{a.sub}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-
-        {/* Tab Content */}
-        {activeTab === 'overview' && (
-          <div className="space-y-6">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Fitness Overview</h2>
-              <div className="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
-                <div className="text-center">
-                  <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                  <p className="text-gray-500">Fitness chart visualization</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Recent Activities</h2>
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <p className="font-medium">Cricket Training</p>
-                      <p className="text-sm text-gray-500">2 hours ago</p>
-                    </div>
-                    <p className="font-bold text-green-600">+0.2</p>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <p className="font-medium">Tennis Practice</p>
-                      <p className="text-sm text-gray-500">Yesterday</p>
-                    </div>
-                    <p className="font-bold text-green-600">+0.1</p>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <p className="font-medium">Badminton Session</p>
-                      <p className="text-sm text-gray-500">2 days ago</p>
-                    </div>
-                    <p className="font-bold text-green-600">+0.3</p>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <div>
-                      <p className="font-medium">Fitness Workout</p>
-                      <p className="text-sm text-gray-500">3 days ago</p>
-                    </div>
-                    <p className="font-bold text-green-600">+0.1</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h2 className="text-xl font-bold text-gray-900 mb-4">Sport Performance</h2>
-                <div className="space-y-4">
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span>Cricket</span>
-                      <span>8.5/10</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div className="bg-green-600 h-2 rounded-full" style={{ width: '85%' }}></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span>Tennis</span>
-                      <span>7.2/10</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div className="bg-blue-600 h-2 rounded-full" style={{ width: '72%' }}></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span>Badminton</span>
-                      <span>7.8/10</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div className="bg-purple-600 h-2 rounded-full" style={{ width: '78%' }}></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between mb-1">
-                      <span>Football</span>
-                      <span>6.9/10</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div className="bg-yellow-600 h-2 rounded-full" style={{ width: '69%' }}></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'progress' && (
-          <div className="space-y-6">
-            <h2 className="text-xl font-bold text-gray-900">Progress Tracking</h2>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-bold text-gray-900 mb-4">Fitness Progress</h3>
-                <div className="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                    <p className="text-gray-500">Fitness progress chart</p>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="bg-white p-6 rounded-lg shadow-md">
-                <h3 className="font-bold text-gray-900 mb-4">Performance Trends</h3>
-                <div className="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-48 mx-auto mb-4" />
-                    <p className="text-gray-500">Performance trend chart</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="font-bold text-gray-900 mb-4">Training Log</h3>
-              <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-gray-200">
-                  <thead className="bg-gray-50">
-                    <tr>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sport</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Duration</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Intensity</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Improvement</th>
-                    </tr>
-                  </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
-                    <tr>
-                      <td className="px-6 py-4 whitespace-nowrap">May 15, 2024</td>
-                      <td className="px-6 py-4 whitespace-nowrap">Cricket</td>
-                      <td className="px-6 py-4 whitespace-nowrap">2 hours</td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">High</span>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-green-600">+0.2</td>
-                    </tr>
-                    <tr>
-                      <td className="px-6 py-4 whitespace-nowrap">May 14, 2024</td>
-                      <td className="px-6 py-4 whitespace-nowrap">Tennis</td>
-                      <td className="px-6 py-4 whitespace-nowrap">1.5 hours</td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Medium</span>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-green-600">+0.1</td>
-                    </tr>
-                    <tr>
-                      <td className="px-6 py-4 whitespace-nowrap">May 12, 2024</td>
-                      <td className="px-6 py-4 whitespace-nowrap">Badminton</td>
-                      <td className="px-6 py-4 whitespace-nowrap">1.5 hours</td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">High</span>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-green-600">+0.3</td>
-                    </tr>
-                    <tr>
-                      <td className="px-6 py-4 whitespace-nowrap">May 10, 2024</td>
-                      <td className="px-6 py-4 whitespace-nowrap">Fitness</td>
-                      <td className="px-6 py-4 whitespace-nowrap">1 hour</td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium</span>
-                      </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-green-600">+0.1</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {activeTab === 'goals' && (
-          <div className="space-y-6">
-            <div className="flex justify-between items-center">
-              <h2 className="text-xl font-bold text-gray-900">Fitness Goals</h2>
-              <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700">
-                Add Goal
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-green-500">
-                <h3 className="font-bold text-lg text-gray-900">Improve Cricket Batting</h3>
-                <p className="text-gray-600 mt-2">Increase batting average to 45</p>
-                <div className="mt-4">
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div className="bg-green-600 h-2 rounded-full" style={{ width: '65%' }}></div>
-                  </div>
-                  <div className="flex justify-between text-sm text-gray-500 mt-1">
-                    <span>65% complete</span>
-                    <span>Aug 2024</span>
-                  </div>
-                </div>
-                <div className="mt-4">
-                  <span className="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">In Progress</span>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-blue-500">
-                <h3 className="font-bold text-lg text-gray-900">Tennis Serve Accuracy</h3>
-                <p className="text-gray-600 mt-2">Achieve 85% first serve accuracy</p>
-                <div className="mt-4">
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div className="bg-blue-600 h-2 rounded-full" style={{ width: '45%' }}></div>
-                  </div>
-                  <div className="flex justify-between text-sm text-gray-500 mt-1">
-                    <span>45% complete</span>
-                    <span>Jul 2024</span>
-                  </div>
-                </div>
-                <div className="mt-4">
-                  <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-medium rounded-full">In Progress</span>
-                </div>
-              </div>
-
-              <div className="bg-white p-6 rounded-lg shadow-md border-l-4 border-purple-500">
-                <h3 className="font-bold text-lg text-gray-900">Badminton Footwork</h3>
-                <p className="text-gray-600 mt-2">Improve court coverage by 20%</p>
-                <div className="mt-4">
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div className="bg-purple-600 h-2 rounded-full" style={{ width: '80%' }}></div>
-                  </div>
-                  <div className="flex justify-between text-sm text-gray-500 mt-1">
-                    <span>80% complete</span>
-                    <span>Jun 2024</span>
-                  </div>
-                </div>
-                <div className="mt-4">
-                  <span className="px-2 py-1 bg-green-100 text-green-800 text-xs font-medium rounded-full">Completed</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="font-bold text-gray-900 mb-4">Achievements</h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="text-center p-4 border rounded-lg">
-                  <div className="text-3xl mb-2">🏆</div>
-                  <p className="font-medium">Cricket Pro</p>
-                  <p className="text-sm text-gray-500">Level 5</p>
-                </div>
-                <div className="text-center p-4 border rounded-lg">
-                  <div className="text-3xl mb-2">🎾</div>
-                  <p className="font-medium">Tennis Ace</p>
-                  <p className="text-sm text-gray-500">Level 4</p>
-                </div>
-                <div className="text-center p-4 border rounded-lg">
-                  <div className="text-3xl mb-2">🏸</div>
-                  <p className="font-medium">Badminton Pro</p>
-                  <p className="text-sm text-gray-500">Level 6</p>
-                </div>
-                <div className="text-center p-4 border rounded-lg">
-                  <div className="text-3xl mb-2">💪</div>
-                  <p className="font-medium">Fitness</p>
-                  <p className="text-sm text-gray-500">Level 7</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </Layout>
   );
