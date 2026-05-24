@@ -12,8 +12,17 @@ const AboutPage = () => {
 
       {/* ── Hero ──────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden">
+        {/* Real stadium-at-night photograph */}
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1486286701208-1d58e9338013?auto=format&fit=crop&w=2400&q=85"
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-base/50 via-base/85 to-base" />
+        </div>
         <div className="floodlight absolute inset-0" aria-hidden="true" />
-        <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
+        <div className="pitch-grid absolute inset-0 opacity-30" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24">
           <div className="chip mb-7">
             <span className="chip-dot" />

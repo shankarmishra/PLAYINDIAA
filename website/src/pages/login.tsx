@@ -172,8 +172,17 @@ const Login = () => {
         <meta name="description" content="Sign in to PlayIndia as player, coach, store, or delivery partner" />
       </Head>
 
+      {/* Football stadium photograph backdrop */}
+      <div className="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=2400&q=85"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover opacity-20"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-base/85 via-base/95 to-base" />
+      </div>
       <div className="floodlight absolute inset-0" aria-hidden="true" />
-      <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
+      <div className="pitch-grid absolute inset-0 opacity-30" aria-hidden="true" />
 
       <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         {/* ── Left: brand panel ───────────────────────────────────────── */}

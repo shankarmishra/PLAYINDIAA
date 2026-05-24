@@ -72,8 +72,17 @@ const HowItWorksPage: React.FC = () => {
 
       {/* Hero */}
       <section className="relative overflow-hidden">
+        {/* Real badminton shuttle photograph */}
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=2400&q=85"
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover opacity-25"
+          />
+          <div className="absolute inset-0 bg-gradient-to-bl from-base/60 via-base/90 to-base" />
+        </div>
         <div className="floodlight absolute inset-0" aria-hidden="true" />
-        <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
+        <div className="pitch-grid absolute inset-0 opacity-25" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20 pb-14">
           <div className="chip mb-7">
             <span className="chip-dot" />
