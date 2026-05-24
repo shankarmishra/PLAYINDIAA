@@ -222,23 +222,43 @@ exports.getStoreDashboard = async (req, res, next) => {
       .sort({ 'analytics.purchases': -1 })
       .limit(5);
 
+    // Counts the website store dashboard needs (totalProducts/todayOrders/monthlyRevenue/pendingOrders)
+    const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
+    const monthStart = new Date(); monthStart.setDate(1); monthStart.setHours(0, 0, 0, 0);
+    const [totalProducts, todayOrders, pendingOrders, monthlyRevenueAgg] = await Promise.all([
+      Product.countDocuments({ storeId: store._id }).catch(() => 0),
+      Order.countDocuments({ storeId: store._id, createdAt: { $gte: todayStart } }).catch(() => 0),
+      Order.countDocuments({ storeId: store._id, status: { $in: ['pending', 'placed', 'confirmed'] } }).catch(() => 0),
+      Order.aggregate([
+        { $match: { storeId: store._id, createdAt: { $gte: monthStart }, status: { $in: ['completed', 'delivered'] } } },
+        { $group: { _id: null, total: { $sum: { $ifNull: ['$totalAmount', 0] } } } },
+      ]).catch(() => [{ total: 0 }]),
+    ]);
+
     const dashboardData = {
       store: {
         ...store.toObject(),
         walletBalance: wallet ? wallet.balance : 0
       },
       stats: {
-        totalOrders: store.orders.total,
-        completedOrders: store.orders.completed,
-        totalRevenue: store.earnings.total,
-        availableEarnings: store.earnings.available,
-        pendingEarnings: store.earnings.pending,
-        rating: store.ratings.average,
-        totalRatings: store.ratings.count
+        // Fields the website dashboard reads
+        totalProducts,
+        todayOrders,
+        monthlyRevenue: monthlyRevenueAgg[0]?.total || 0,
+        pendingOrders,
+        // Extras kept for other consumers
+        totalOrders: store.orders?.total || 0,
+        completedOrders: store.orders?.completed || 0,
+        totalRevenue: store.earnings?.total || 0,
+        availableEarnings: store.earnings?.available || 0,
+        pendingEarnings: store.earnings?.pending || 0,
+        rating: store.ratings?.average || 0,
+        totalRatings: store.ratings?.count || 0,
       },
       sections: {
         recentOrders,
-        topSellingProducts,
+        topProducts: topSellingProducts,        // website pages use this name
+        topSellingProducts,                     // legacy name kept
         orderAnalytics
       },
       analytics: {

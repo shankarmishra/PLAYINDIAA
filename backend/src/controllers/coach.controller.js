@@ -589,25 +589,29 @@ exports.getCoachReviews = async (req, res, next) => {
 };
 
 /**
- * Get dashboard summary for the signed-in coach
+ * Get dashboard summary for the signed-in coach.
+ * Shape matches website/src/pages/coach/index.tsx DashboardData interface:
+ * { coach, stats: {...}, sections: { recentBookings, upcomingBookings, recentReviews, monthlyEarnings } }
  */
 exports.getCoachDashboard = async (req, res) => {
   try {
-    const coach = await Coach.findOne({ userId: req.user.id }).populate('userId', 'name email');
+    const coach = await Coach.findOne({ userId: req.user.id }).populate('userId', 'name email mobile');
     if (!coach) {
       return res.status(404).json({ success: false, message: 'Coach profile not found for current user' });
     }
 
-    const [totalBookings, upcomingBookings, completedBookings] = await Promise.all([
+    const [totalSessions, completedSessions, recentBookings, upcomingBookings, recentReviews] = await Promise.all([
       Booking.countDocuments({ coachId: coach._id }).catch(() => 0),
-      Booking.countDocuments({ coachId: coach._id, status: { $in: ['confirmed', 'pending'] } }).catch(() => 0),
       Booking.countDocuments({ coachId: coach._id, status: 'completed' }).catch(() => 0),
+      Booking.find({ coachId: coach._id }).sort({ createdAt: -1 }).limit(5).catch(() => []),
+      Booking.find({ coachId: coach._id, status: { $in: ['confirmed', 'pending'] } }).sort({ date: 1 }).limit(5).catch(() => []),
+      Review.find({ targetType: 'coach', targetId: coach._id }).sort({ createdAt: -1 }).limit(5).catch(() => []),
     ]);
 
-    const recentBookings = await Booking.find({ coachId: coach._id })
-      .sort({ createdAt: -1 })
-      .limit(5)
-      .catch(() => []);
+    // Monthly earnings — derive from coach.earnings.monthlyBreakdown if present
+    const monthlyEarnings = Array.isArray(coach.earnings?.monthlyBreakdown) && coach.earnings.monthlyBreakdown.length
+      ? coach.earnings.monthlyBreakdown
+      : [];
 
     res.json({
       success: true,
@@ -615,16 +619,28 @@ exports.getCoachDashboard = async (req, res) => {
         coach: {
           _id: coach._id,
           name: coach.userId?.name,
+          email: coach.userId?.email,
+          mobile: coach.userId?.mobile,
+          sports: coach.sports || [],
+          verified: coach.verified,
           rating: coach.ratings?.average || 0,
           totalReviews: coach.ratings?.count || 0,
         },
         stats: {
-          totalBookings,
-          upcomingBookings,
-          completedBookings,
-          earnings: coach.earnings?.total || 0,
+          totalSessions,
+          completedSessions,
+          totalEarnings: coach.earnings?.total || 0,
+          availableEarnings: coach.earnings?.available || 0,
+          pendingEarnings: coach.earnings?.pending || 0,
+          rating: coach.ratings?.average || 0,
+          totalRatings: coach.ratings?.count || 0,
         },
-        recentBookings,
+        sections: {
+          recentBookings,
+          upcomingBookings,
+          recentReviews,
+          monthlyEarnings,
+        },
       },
     });
   } catch (err) {
