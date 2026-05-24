@@ -180,79 +180,71 @@ const AdminCMSPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-base text-floodlight">
       <Head>
-        <title>Content Management System - TeamUp India Admin</title>
+        <title>CMS — PlayIndia Admin</title>
         <meta name="description" content="Manage homepage banners, app announcements, and promotions" />
       </Head>
 
       <AdminNav adminInfo={adminInfo} />
 
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Content Management System</h1>
-          <p className="text-gray-600">Manage homepage banners, app announcements, and promotions</p>
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
+        <div className="mb-10">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ cms · operator view</div>
+          <h1 className="display text-floodlight text-5xl lg:text-6xl">Content desk.</h1>
+          <p className="mt-3 text-floodlight/70 text-base">Banners, announcements and promotions across every surface.</p>
         </div>
 
         {/* Tab Navigation */}
-        <div className="border-b border-gray-200 mb-6">
-          <nav className="flex space-x-8">
-            <button
-              onClick={() => setActiveTab('banners')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'banners'
-                  ? 'border-red-500 text-red-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-              }`}
-            >
-              Homepage Banners
-            </button>
-            <button
-              onClick={() => setActiveTab('announcements')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'announcements'
-                  ? 'border-red-500 text-red-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-              }`}
-            >
-              App Announcements
-            </button>
-            <button
-              onClick={() => setActiveTab('promotions')}
-              className={`py-4 px-1 border-b-2 font-medium text-sm ${
-                activeTab === 'promotions'
-                  ? 'border-red-500 text-red-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-              }`}
-            >
-              Promotions
-            </button>
+        <div className="border-b border-line mb-6">
+          <nav className="flex gap-8">
+            {[
+              { key: 'banners', label: 'Homepage banners' },
+              { key: 'announcements', label: 'App announcements' },
+              { key: 'promotions', label: 'Promotions' },
+            ].map((tab) => (
+              <button
+                key={tab.key}
+                onClick={() => setActiveTab(tab.key)}
+                className={`py-4 px-1 border-b-2 font-display uppercase tracking-wider text-sm transition-colors ${
+                  activeTab === tab.key
+                    ? 'border-lime text-lime'
+                    : 'border-transparent text-muted hover:text-floodlight hover:border-line'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </nav>
         </div>
 
         {/* Tab Content */}
         {activeTab === 'banners' && (
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-lg shadow-md">
+            <div className="card p-6">
               <div className="flex justify-between items-center mb-6">
-                <h2 className="text-xl font-bold text-gray-900">Homepage Banners</h2>
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ banners</div>
+                  <h2 className="mt-1 font-display text-floodlight text-2xl">Homepage banners</h2>
+                </div>
                 <button
                   onClick={handleAddBanner}
-                  className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700"
+                  className="btn-lime !py-2.5 !px-5 text-xs"
                 >
-                  Add New Banner
+                  + Add banner
                 </button>
               </div>
-              
+
               {loading ? (
-                <div className="text-center py-12">
-                  <p className="text-gray-500">Loading banners...</p>
+                <div className="text-center py-16">
+                  <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+                  <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Loading banners…</p>
                 </div>
               ) : banners.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   {banners.map((banner) => (
-                    <div key={banner._id || banner.id} className="border rounded-lg overflow-hidden shadow-sm">
-                      <div className="relative w-full h-48 bg-gray-200">
+                    <div key={banner._id || banner.id} className="bg-base border border-line rounded-xl overflow-hidden hover:border-lime/40 transition-colors">
+                      <div className="relative w-full h-48 bg-surface-2">
                         {banner.image ? (
                           <img
                             src={banner.image}
@@ -263,39 +255,38 @@ const AdminCMSPage = () => {
                             }}
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-gray-400">
-                            No Image
+                          <div className="w-full h-full flex items-center justify-center text-muted font-mono text-xs uppercase tracking-[0.22em]">
+                            No image
                           </div>
                         )}
                         <div className="absolute top-2 right-2">
-                          <span className={`px-2 py-1 text-xs font-semibold rounded ${
-                            banner.status === 'active' 
-                              ? 'bg-green-100 text-green-800' 
-                              : banner.status === 'scheduled'
-                              ? 'bg-yellow-100 text-yellow-800'
-                              : 'bg-gray-100 text-gray-800'
+                          <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
+                            banner.status === 'active' ? 'border-lime/40 text-lime bg-lime/10' :
+                            banner.status === 'scheduled' ? 'border-saffron/40 text-saffron bg-saffron/10' :
+                            'border-line text-muted bg-base/80'
                           }`}>
+                            <span className="w-1 h-1 rounded-full bg-current" />
                             {banner.status}
                           </span>
                         </div>
                       </div>
                       <div className="p-4">
-                        <h3 className="font-bold text-lg mb-1">{banner.title}</h3>
-                        <p className="text-sm text-gray-600 mb-2">{banner.subtitle}</p>
-                        <div className="text-xs text-gray-500 mb-4">
-                          <p>Priority: {banner.priority}</p>
-                          <p>Clicks: {banner.clicks || 0} | Views: {banner.views || 0}</p>
+                        <h3 className="font-display text-floodlight text-lg mb-1 uppercase tracking-wide">{banner.title}</h3>
+                        <p className="text-sm text-floodlight/70 mb-3">{banner.subtitle}</p>
+                        <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted mb-4 space-y-0.5">
+                          <p>Priority · <span className="text-lime tnum">{banner.priority}</span></p>
+                          <p>Clicks <span className="text-floodlight tnum">{banner.clicks || 0}</span> · Views <span className="text-floodlight tnum">{banner.views || 0}</span></p>
                         </div>
-                        <div className="mt-4 flex space-x-2">
+                        <div className="mt-4 flex gap-2">
                           <button
                             onClick={() => handleEditBanner(banner)}
-                            className="text-sm bg-gray-200 hover:bg-gray-300 py-1 px-3 rounded"
+                            className="text-xs font-mono uppercase tracking-wider bg-surface-2 hover:bg-surface border border-line hover:border-lime/40 text-floodlight py-1.5 px-3 rounded-lg transition-colors"
                           >
                             Edit
                           </button>
                           <button
                             onClick={() => handleDeleteBanner(banner._id || banner.id)}
-                            className="text-sm bg-red-100 hover:bg-red-200 text-red-700 py-1 px-3 rounded"
+                            className="text-xs font-mono uppercase tracking-wider bg-saffron/10 hover:bg-saffron/20 border border-saffron/40 text-saffron py-1.5 px-3 rounded-lg transition-colors"
                           >
                             Delete
                           </button>
@@ -305,8 +296,10 @@ const AdminCMSPage = () => {
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-12 text-gray-500">
-                  <p>No banners found. Click "Add New Banner" to create one.</p>
+                <div className="text-center py-16 text-muted">
+                  <div className="font-display text-lime text-4xl mb-3">00</div>
+                  <p className="font-mono text-xs uppercase tracking-[0.22em]">No banners yet</p>
+                  <p className="mt-2 text-floodlight/60 text-sm">Click "Add banner" to create one</p>
                 </div>
               )}
             </div>
@@ -315,40 +308,41 @@ const AdminCMSPage = () => {
 
         {activeTab === 'announcements' && (
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-lg shadow-md">
+            <div className="card p-6">
               <div className="flex justify-between items-center mb-6">
-                <h2 className="text-xl font-bold text-gray-900">App Announcements</h2>
-                <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700">
-                  Add Announcement
-                </button>
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ announcements</div>
+                  <h2 className="mt-1 font-display text-floodlight text-2xl">App announcements</h2>
+                </div>
+                <button className="btn-lime !py-2.5 !px-5 text-xs">+ Add announcement</button>
               </div>
-              
+
               {announcements.length > 0 ? (
                 <div className="overflow-x-auto">
-                  <table className="min-w-full divide-y divide-gray-200">
-                    <thead className="bg-gray-50">
-                      <tr>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                  <table className="min-w-full">
+                    <thead>
+                      <tr className="border-b border-line">
+                        {['Title', 'Date', 'Status', 'Actions'].map((h) => (
+                          <th key={h} className="px-5 py-3 text-left text-[10px] font-mono uppercase tracking-[0.22em] text-muted">{h}</th>
+                        ))}
                       </tr>
                     </thead>
-                    <tbody className="bg-white divide-y divide-gray-200">
+                    <tbody>
                       {announcements.map((announcement) => (
-                        <tr key={announcement.id}>
-                          <td className="px-6 py-4 whitespace-nowrap">{announcement.title}</td>
-                          <td className="px-6 py-4 whitespace-nowrap">{announcement.date}</td>
-                          <td className="px-6 py-4 whitespace-nowrap">
-                            <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
-                              announcement.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+                        <tr key={announcement.id} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
+                          <td className="px-5 py-3.5 text-sm text-floodlight">{announcement.title}</td>
+                          <td className="px-5 py-3.5 text-xs font-mono text-muted">{announcement.date}</td>
+                          <td className="px-5 py-3.5">
+                            <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
+                              announcement.status === 'active' ? 'border-lime/40 text-lime bg-lime/10' : 'border-line text-muted'
                             }`}>
+                              <span className="w-1 h-1 rounded-full bg-current" />
                               {announcement.status}
                             </span>
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap">
-                            <button className="text-sm bg-gray-200 hover:bg-gray-300 py-1 px-3 rounded mr-2">Edit</button>
-                            <button className="text-sm bg-red-100 hover:bg-red-200 text-red-700 py-1 px-3 rounded">Delete</button>
+                          <td className="px-5 py-3.5">
+                            <button className="text-xs font-mono uppercase tracking-wider bg-surface-2 hover:bg-surface border border-line hover:border-lime/40 text-floodlight py-1.5 px-3 rounded-lg mr-2 transition-colors">Edit</button>
+                            <button className="text-xs font-mono uppercase tracking-wider bg-saffron/10 hover:bg-saffron/20 border border-saffron/40 text-saffron py-1.5 px-3 rounded-lg transition-colors">Delete</button>
                           </td>
                         </tr>
                       ))}
@@ -356,8 +350,10 @@ const AdminCMSPage = () => {
                   </table>
                 </div>
               ) : (
-                <div className="text-center py-12 text-gray-500">
-                  <p>No announcements found. Click "Add Announcement" to create one.</p>
+                <div className="text-center py-16 text-muted">
+                  <div className="font-display text-lime text-4xl mb-3">00</div>
+                  <p className="font-mono text-xs uppercase tracking-[0.22em]">No announcements yet</p>
+                  <p className="mt-2 text-floodlight/60 text-sm">Click "Add announcement" to create one</p>
                 </div>
               )}
             </div>
@@ -366,39 +362,42 @@ const AdminCMSPage = () => {
 
         {activeTab === 'promotions' && (
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-lg shadow-md">
+            <div className="card p-6">
               <div className="flex justify-between items-center mb-6">
-                <h2 className="text-xl font-bold text-gray-900">Promotions</h2>
-                <button className="bg-red-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-700">
-                  Add Promotion
-                </button>
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ promotions</div>
+                  <h2 className="mt-1 font-display text-floodlight text-2xl">Promotions</h2>
+                </div>
+                <button className="btn-lime !py-2.5 !px-5 text-xs">+ Add promotion</button>
               </div>
-              
+
               {promotions.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {promotions.map((promo) => (
-                    <div key={promo.id} className="border rounded-lg p-4">
-                      <h3 className="font-bold text-lg">{promo.title}</h3>
-                      <p className="text-gray-600">{promo.description}</p>
-                      <div className="mt-4">
-                        <p className="text-sm"><span className="font-semibold">Start Date:</span> {promo.startDate}</p>
-                        <p className="text-sm"><span className="font-semibold">End Date:</span> {promo.endDate}</p>
-                        <p className="text-sm"><span className="font-semibold">Status:</span> 
-                          <span className={`ml-1 ${promo.status === 'active' ? 'text-green-600' : 'text-gray-600'} font-medium`}>
+                    <div key={promo.id} className="bg-base border border-line rounded-xl p-5 hover:border-lime/40 transition-colors">
+                      <h3 className="font-display text-floodlight text-lg uppercase tracking-wide">{promo.title}</h3>
+                      <p className="text-floodlight/70 text-sm mt-1">{promo.description}</p>
+                      <div className="mt-4 space-y-1.5 font-mono text-xs">
+                        <p className="text-muted uppercase tracking-wider"><span className="text-floodlight/80">Start:</span> <span className="text-floodlight">{promo.startDate}</span></p>
+                        <p className="text-muted uppercase tracking-wider"><span className="text-floodlight/80">End:</span> <span className="text-floodlight">{promo.endDate}</span></p>
+                        <p className="text-muted uppercase tracking-wider"><span className="text-floodlight/80">Status:</span>
+                          <span className={`ml-2 ${promo.status === 'active' ? 'text-lime' : 'text-muted'}`}>
                             {promo.status}
                           </span>
                         </p>
                       </div>
-                      <div className="mt-4 flex space-x-2">
-                        <button className="text-sm bg-gray-200 hover:bg-gray-300 py-1 px-3 rounded">Edit</button>
-                        <button className="text-sm bg-red-100 hover:bg-red-200 text-red-700 py-1 px-3 rounded">Deactivate</button>
+                      <div className="mt-4 flex gap-2">
+                        <button className="text-xs font-mono uppercase tracking-wider bg-surface-2 hover:bg-surface border border-line hover:border-lime/40 text-floodlight py-1.5 px-3 rounded-lg transition-colors">Edit</button>
+                        <button className="text-xs font-mono uppercase tracking-wider bg-saffron/10 hover:bg-saffron/20 border border-saffron/40 text-saffron py-1.5 px-3 rounded-lg transition-colors">Deactivate</button>
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-12 text-gray-500">
-                  <p>No promotions found. Click "Add Promotion" to create one.</p>
+                <div className="text-center py-16 text-muted">
+                  <div className="font-display text-lime text-4xl mb-3">00</div>
+                  <p className="font-mono text-xs uppercase tracking-[0.22em]">No promotions yet</p>
+                  <p className="mt-2 text-floodlight/60 text-sm">Click "Add promotion" to create one</p>
                 </div>
               )}
             </div>
@@ -408,16 +407,19 @@ const AdminCMSPage = () => {
 
       {/* Banner Modal */}
       {showBannerModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-2xl font-bold">{editingBanner ? 'Edit Banner' : 'Add New Banner'}</h2>
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-surface border border-line text-floodlight rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-center mb-6 pb-4 border-b border-line">
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime">/ banner · {editingBanner ? 'edit' : 'create'}</div>
+                <h2 className="display text-floodlight text-2xl mt-1">{editingBanner ? 'Edit Banner' : 'New Banner'}</h2>
+              </div>
               <button
                 onClick={() => {
                   setShowBannerModal(false);
                   setEditingBanner(null);
                 }}
-                className="text-gray-500 hover:text-gray-700"
+                className="text-muted hover:text-saffron transition-colors w-8 h-8 flex items-center justify-center"
               >
                 ✕
               </button>
@@ -425,41 +427,41 @@ const AdminCMSPage = () => {
 
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Title *</label>
+                <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Title *</label>
                 <input
                   type="text"
                   value={bannerForm.title}
                   onChange={(e) => setBannerForm({ ...bannerForm, title: e.target.value })}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2"
+                  className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
                   placeholder="Banner title"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Subtitle</label>
+                <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Subtitle</label>
                 <input
                   type="text"
                   value={bannerForm.subtitle}
                   onChange={(e) => setBannerForm({ ...bannerForm, subtitle: e.target.value })}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2"
+                  className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
                   placeholder="Banner subtitle"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Image URL *</label>
+                <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Image URL *</label>
                 <input
                   type="url"
                   value={bannerForm.image}
                   onChange={(e) => setBannerForm({ ...bannerForm, image: e.target.value })}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2"
+                  className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
                   placeholder="https://example.com/image.jpg"
                 />
                 {bannerForm.image && (
                   <img
                     src={bannerForm.image}
                     alt="Preview"
-                    className="mt-2 w-full h-32 object-cover rounded"
+                    className="mt-3 w-full h-32 object-cover rounded-lg border border-line"
                     onError={(e) => {
                       (e.target as HTMLImageElement).style.display = 'none';
                     }}
@@ -468,11 +470,11 @@ const AdminCMSPage = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Link Type</label>
+                <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Link Type</label>
                 <select
                   value={bannerForm.linkType}
                   onChange={(e) => setBannerForm({ ...bannerForm, linkType: e.target.value })}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2"
+                  className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
                 >
                   <option value="none">None</option>
                   <option value="tournament">Tournament</option>
@@ -484,7 +486,7 @@ const AdminCMSPage = () => {
 
               {bannerForm.linkType !== 'none' && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">
                     {bannerForm.linkType === 'external' ? 'External URL' : `${bannerForm.linkType} ID`}
                   </label>
                   <input
@@ -497,18 +499,18 @@ const AdminCMSPage = () => {
                         setBannerForm({ ...bannerForm, linkId: e.target.value });
                       }
                     }}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2"
+                    className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
                     placeholder={bannerForm.linkType === 'external' ? 'https://example.com' : 'Enter ID'}
                   />
                 </div>
               )}
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Banner Type</label>
+                <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Banner Type</label>
                 <select
                   value={bannerForm.bannerType}
                   onChange={(e) => setBannerForm({ ...bannerForm, bannerType: e.target.value })}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2"
+                  className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
                 >
                   <option value="general">General</option>
                   <option value="home">Home Page</option>
@@ -519,11 +521,11 @@ const AdminCMSPage = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                  <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Status</label>
                   <select
                     value={bannerForm.status}
                     onChange={(e) => setBannerForm({ ...bannerForm, status: e.target.value })}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2"
+                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
                   >
                     <option value="active">Active</option>
                     <option value="inactive">Inactive</option>
@@ -532,54 +534,54 @@ const AdminCMSPage = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Priority (0-100)</label>
+                  <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Priority (0-100)</label>
                   <input
                     type="number"
                     min="0"
                     max="100"
                     value={bannerForm.priority}
                     onChange={(e) => setBannerForm({ ...bannerForm, priority: parseInt(e.target.value) || 0 })}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2"
+                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Start Date (Optional)</label>
+                  <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Start Date (Optional)</label>
                   <input
                     type="date"
                     value={bannerForm.startDate}
                     onChange={(e) => setBannerForm({ ...bannerForm, startDate: e.target.value })}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2"
+                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">End Date (Optional)</label>
+                  <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">End Date (Optional)</label>
                   <input
                     type="date"
                     value={bannerForm.endDate}
                     onChange={(e) => setBannerForm({ ...bannerForm, endDate: e.target.value })}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2"
+                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="mt-6 flex justify-end space-x-3">
+            <div className="mt-6 pt-4 border-t border-line flex justify-end gap-3">
               <button
                 onClick={() => {
                   setShowBannerModal(false);
                   setEditingBanner(null);
                 }}
-                className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
+                className="btn-ghost !py-2 !px-5 text-xs"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSaveBanner}
-                className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700"
+                className="btn-lime !py-2 !px-5 text-xs disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={!bannerForm.title || !bannerForm.image}
               >
                 {editingBanner ? 'Update Banner' : 'Create Banner'}

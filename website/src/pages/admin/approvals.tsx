@@ -1083,197 +1083,162 @@ const AdminApprovals = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-base text-floodlight">
       <Head>
-        <title>Admin Approvals - TeamUp India</title>
+        <title>Approvals — PlayIndia Admin</title>
         <meta name="description" content="Admin approval management for TeamUp India platform" />
       </Head>
 
       <AdminNav adminInfo={adminInfo} />
 
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="mb-8 flex justify-between items-center">
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
+        <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Approvals Management</h1>
-            <p className="text-gray-600">Review and approve new registrations</p>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ approvals · queue</div>
+            <h1 className="display text-floodlight text-5xl lg:text-6xl">Operator queue.</h1>
+            <p className="mt-3 text-floodlight/70 text-base">Review and clear new coach, store and delivery registrations.</p>
           </div>
           <button
             onClick={fetchPendingUsers}
             disabled={loading}
-            className="bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-2.5 rounded-lg transition-colors shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
+            className="btn-ghost !py-2.5 !px-4 text-xs disabled:opacity-50"
           >
-            <svg className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            <svg viewBox="0 0 24 24" className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5" />
             </svg>
-            <span>{loading ? 'Refreshing...' : 'Refresh'}</span>
+            {loading ? 'Refreshing…' : 'Refresh'}
           </button>
         </div>
 
         {error && (
-          <div className="bg-red-100 border-2 border-red-400 text-red-800 px-6 py-4 rounded-lg relative mb-4 shadow-md" role="alert">
-            <div className="flex items-start">
-              <svg className="w-6 h-6 text-red-600 mr-3 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <div className="flex-1">
-                <p className="font-semibold mb-1">Error</p>
-                <p className="text-sm">{error}</p>
-                {error.includes('permission') && (
-                  <p className="text-xs mt-2 text-red-700">
-                    Please make sure you are logged in as an administrator with proper permissions.
-                  </p>
-                )}
-              </div>
-              <button 
-                onClick={fetchPendingUsers} 
-                className="ml-4 text-red-800 hover:text-red-900 font-semibold underline text-sm"
-              >
-                Retry
-              </button>
+          <div role="alert" className="mb-8 flex gap-3 rounded-lg border border-saffron/40 bg-saffron/10 px-5 py-4 text-sm text-floodlight">
+            <svg viewBox="0 0 20 20" className="w-5 h-5 mt-0.5 flex-shrink-0 text-saffron" fill="currentColor">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM10 6v5M10 14v.01" clipRule="evenodd" />
+            </svg>
+            <div className="flex-1">
+              <p className="font-display uppercase text-xs tracking-wider text-saffron mb-1">Network error</p>
+              <p>{error}</p>
+              {error.includes('permission') && (
+                <p className="mt-2 text-xs text-muted">Ensure you’re signed in with an admin operator account.</p>
+              )}
             </div>
+            <button onClick={fetchPendingUsers} className="link-athletic text-saffron flex-shrink-0">Retry →</button>
           </div>
         )}
 
         {/* Approval Tabs */}
-        <div className="bg-white rounded-xl border-2 border-gray-200 shadow-md mb-6 p-4">
-          <div className="flex flex-wrap gap-4">
-            <button
-              onClick={() => setActiveTab('coach')}
-              className={`px-6 py-3 rounded-lg font-semibold transition-all ${
-                activeTab === 'coach'
-                  ? 'bg-green-600 text-white shadow-lg'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              <span className="flex items-center space-x-2">
-                <span>Coaches</span>
-                <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-                  activeTab === 'coach' ? 'bg-white text-green-600' : 'bg-green-100 text-green-800'
-                }`}>
-                  {counts.coach}
-                </span>
-              </span>
-            </button>
-            <button
-              onClick={() => setActiveTab('seller')}
-              className={`px-6 py-3 rounded-lg font-semibold transition-all ${
-                activeTab === 'seller'
-                  ? 'bg-orange-600 text-white shadow-lg'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              <span className="flex items-center space-x-2">
-                <span>Stores</span>
-                <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-                  activeTab === 'seller' ? 'bg-white text-orange-600' : 'bg-orange-100 text-orange-800'
-                }`}>
-                  {counts.seller}
-                </span>
-              </span>
-            </button>
-            <button
-              onClick={() => setActiveTab('delivery')}
-              className={`px-6 py-3 rounded-lg font-semibold transition-all ${
-                activeTab === 'delivery'
-                  ? 'bg-purple-600 text-white shadow-lg'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              <span className="flex items-center space-x-2">
-                <span>Delivery</span>
-                <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-                  activeTab === 'delivery' ? 'bg-white text-purple-600' : 'bg-purple-100 text-purple-800'
-                }`}>
-                  {counts.delivery}
-                </span>
-              </span>
-            </button>
+        <div className="card p-4 mb-6">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-3 px-1">/ role queue</div>
+          <div className="flex flex-wrap gap-3">
+            {([
+              { key: 'coach', label: 'Coaches', count: counts.coach },
+              { key: 'seller', label: 'Stores', count: counts.seller },
+              { key: 'delivery', label: 'Delivery', count: counts.delivery },
+            ] as const).map((tab) => {
+              const active = activeTab === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  onClick={() => setActiveTab(tab.key as any)}
+                  className={`px-5 py-3 rounded-full font-display text-sm uppercase tracking-wider transition-all flex items-center gap-3 ${
+                    active
+                      ? 'bg-lime text-base shadow-[0_0_30px_-6px_rgba(202,255,51,0.6)]'
+                      : 'bg-surface border border-line text-floodlight hover:border-lime/40'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span className={`tnum text-xs px-2 py-0.5 rounded-full ${
+                    active ? 'bg-base/20 text-base' : 'bg-base text-lime border border-line'
+                  }`}>
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
         {loading ? (
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
-            <p className="mt-4 text-gray-600">Loading pending approvals...</p>
+          <div className="border border-line rounded-2xl py-20 text-center">
+            <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+            <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Loading queue…</p>
           </div>
         ) : (
-          <div className="bg-white rounded-xl shadow-lg border-2 border-gray-200 overflow-hidden">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-100">
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">
-                    {activeTab === 'coach' ? 'Coach' : activeTab === 'seller' ? 'Store' : 'Delivery Partner'}
-                  </th>
-                  <th className="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Contact</th>
-                  <th className="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Location</th>
-                  <th className="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Registered</th>
-                  <th className="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Actions</th>
+          <div className="card overflow-hidden">
+            <table className="min-w-full">
+              <thead>
+                <tr className="border-b border-line">
+                  {[
+                    activeTab === 'coach' ? 'Coach' : activeTab === 'seller' ? 'Store' : 'Delivery Partner',
+                    'Contact', 'Location', 'Registered', 'Status', 'Actions'
+                  ].map((h) => (
+                    <th key={h} className="px-5 py-3 text-left text-[10px] font-mono uppercase tracking-[0.22em] text-muted">{h}</th>
+                  ))}
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody>
                 {currentUsers.length > 0 ? (
                   currentUsers.map((user) => (
-                    <tr key={user._id} className="hover:bg-gray-50 transition-colors">
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="flex items-center">
-                          {/* @ts-ignore - bg-gradient-to-br is correct Tailwind class, linter suggestion is incorrect */}
-                          <div className="shrink-0 h-12 w-12 bg-gradient-to-br from-gray-300 to-gray-400 rounded-full flex items-center justify-center shadow-sm">
-                            <span className="text-gray-800 font-bold text-lg">{user.name.charAt(0).toUpperCase()}</span>
+                    <tr key={user._id} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
+                      <td className="px-5 py-4 whitespace-nowrap">
+                        <div className="flex items-center gap-3">
+                          <div className="shrink-0 h-10 w-10 bg-surface-2 border border-line rounded-full flex items-center justify-center">
+                            <span className="text-lime font-display text-base">{user.name.charAt(0).toUpperCase()}</span>
                           </div>
-                          <div className="ml-4">
-                            <div className="text-sm font-semibold text-gray-900">{user.name}</div>
-                            <div className="text-sm text-gray-600">{user.email || 'N/A'}</div>
+                          <div>
+                            <div className="text-sm font-semibold text-floodlight">{user.name}</div>
+                            <div className="text-xs font-mono text-muted">{user.email || 'N/A'}</div>
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm font-medium text-gray-900">{user.mobile || 'N/A'}</div>
-                        <div className="text-sm text-gray-600">{user.email || 'N/A'}</div>
+                      <td className="px-5 py-4 whitespace-nowrap">
+                        <div className="text-sm text-floodlight">{user.mobile || 'N/A'}</div>
+                        <div className="text-xs font-mono text-muted">{user.email || 'N/A'}</div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-700">
-                        {user.location?.city ? `${user.location.city}${user.location.state ? ', ' + user.location.state : ''}` : 
-                         user.location?.address || 
-                         user.location?.state || 
+                      <td className="px-5 py-4 whitespace-nowrap text-sm text-floodlight">
+                        {user.location?.city ? `${user.location.city}${user.location.state ? ', ' + user.location.state : ''}` :
+                         user.location?.address ||
+                         user.location?.state ||
                          user.roleData?.address?.city ? `${user.roleData.address.city}${user.roleData.address.state ? ', ' + user.roleData.address.state : ''}` :
                          'N/A'}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-700">
+                      <td className="px-5 py-4 whitespace-nowrap text-xs font-mono text-muted">
                         {user.createdAt ? getTimeAgo(new Date(user.createdAt)) : 'N/A'}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-yellow-100 text-yellow-900 border border-yellow-300">
+                      <td className="px-5 py-4 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border border-saffron/40 text-saffron bg-saffron/10">
+                          <span className="w-1 h-1 rounded-full bg-current" />
                           Pending
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                        <div className="flex flex-col space-y-2">
+                      <td className="px-5 py-4 whitespace-nowrap text-sm">
+                        <div className="flex flex-col gap-2 min-w-[170px]">
                           <button
                             onClick={() => fetchUserFullDetails(user)}
                             disabled={loadingDetails}
-                            className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-1.5 rounded-lg transition-colors shadow-sm text-xs flex items-center justify-center space-x-1"
+                            className="bg-surface-2 hover:bg-surface border border-line hover:border-lime/40 text-floodlight font-mono text-[11px] uppercase tracking-wider px-3 py-2 rounded-lg transition-colors flex items-center justify-center gap-1.5"
                           >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                             </svg>
-                            <span>{loadingDetails ? 'Loading...' : 'View Details'}</span>
+                            <span>{loadingDetails ? 'Loading…' : 'View Details'}</span>
                           </button>
                           {processing === user._id ? (
-                            <span className="text-gray-600 font-semibold text-xs text-center">Processing...</span>
+                            <span className="text-muted font-mono text-[11px] uppercase tracking-wider text-center py-2">Processing…</span>
                           ) : (
-                            <div className="flex space-x-2">
+                            <div className="flex gap-2">
                               <button
                                 onClick={() => handleApprove(user._id)}
-                                className="flex-1 bg-green-600 hover:bg-green-700 text-white font-semibold px-3 py-1.5 rounded-lg transition-colors shadow-sm text-xs"
+                                className="flex-1 bg-lime hover:brightness-110 text-base font-display text-[11px] uppercase tracking-wider px-3 py-2 rounded-lg transition-all"
                               >
-                                ✓ Approve
+                                Approve
                               </button>
                               <button
                                 onClick={() => handleReject(user._id)}
-                                className="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold px-3 py-1.5 rounded-lg transition-colors shadow-sm text-xs"
+                                className="flex-1 bg-saffron/20 hover:bg-saffron/30 border border-saffron/40 text-saffron font-display text-[11px] uppercase tracking-wider px-3 py-2 rounded-lg transition-all"
                               >
-                                ✗ Reject
+                                Reject
                               </button>
                             </div>
                           )}
@@ -1283,20 +1248,20 @@ const AdminApprovals = () => {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={6} className="px-6 py-12 text-center">
+                    <td colSpan={6} className="px-5 py-16 text-center">
                       <div className="flex flex-col items-center justify-center">
-                        <div className="text-6xl mb-4">📋</div>
-                        <p className="text-gray-600 font-semibold text-lg mb-2">
-                          No pending {activeTab === 'coach' ? 'coaches' : activeTab === 'seller' ? 'stores' : 'delivery partners'}
+                        <div className="font-display text-lime text-5xl mb-4">00</div>
+                        <p className="font-display text-floodlight text-xl uppercase mb-2 tracking-wide">
+                          Queue clear
                         </p>
-                        <p className="text-gray-500 text-sm">
+                        <p className="text-muted text-sm">
                           All {activeTab === 'coach' ? 'coaches' : activeTab === 'seller' ? 'stores' : 'delivery partners'} have been reviewed.
                         </p>
                         <button
                           onClick={fetchPendingUsers}
-                          className="mt-4 bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-2 rounded-lg transition-colors"
+                          className="mt-5 btn-ghost !py-2 !px-4 text-xs"
                         >
-                          Refresh to Check for New Registrations
+                          Check again
                         </button>
                       </div>
                     </td>
@@ -1310,13 +1275,16 @@ const AdminApprovals = () => {
 
       {/* User Details Modal */}
       {showDetailsModal && selectedUser && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4" onClick={() => setShowDetailsModal(false)}>
-          <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="sticky top-0 bg-gray-900 text-white px-6 py-4 flex justify-between items-center rounded-t-xl">
-              <h2 className="text-2xl font-bold">User Details & Documents</h2>
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowDetailsModal(false)}>
+          <div className="bg-surface border border-line rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto text-floodlight" onClick={(e) => e.stopPropagation()}>
+            <div className="sticky top-0 bg-base border-b border-line px-6 py-4 flex justify-between items-center rounded-t-2xl z-10">
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime">/ profile · operator review</div>
+                <h2 className="display text-floodlight text-2xl mt-1">User dossier</h2>
+              </div>
               <button
                 onClick={() => setShowDetailsModal(false)}
-                className="text-white hover:text-red-400 transition-colors"
+                className="text-muted hover:text-saffron transition-colors"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -1327,33 +1295,33 @@ const AdminApprovals = () => {
             <div className="p-6">
               {/* Basic Information */}
               <div className="mb-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-4 border-b-2 border-gray-200 pb-2">Basic Information</h3>
+                <h3 className="font-display text-floodlight text-lg mb-4 border-b border-line pb-2 uppercase tracking-wide">Basic Information</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <p className="text-sm text-gray-600 font-semibold">Name</p>
-                    <p className="text-gray-900 font-medium">{selectedUser.name}</p>
+                    <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Name</p>
+                    <p className="text-floodlight font-medium mt-1">{selectedUser.name}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600 font-semibold">Email</p>
-                    <p className="text-gray-900 font-medium">{selectedUser.email || 'N/A'}</p>
+                    <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Email</p>
+                    <p className="text-floodlight font-medium mt-1">{selectedUser.email || 'N/A'}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600 font-semibold">Mobile</p>
-                    <p className="text-gray-900 font-medium">{selectedUser.mobile}</p>
+                    <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Mobile</p>
+                    <p className="text-floodlight font-medium mt-1">{selectedUser.mobile}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600 font-semibold">Role</p>
-                    <p className="text-gray-900 font-medium">{getRoleLabel(selectedUser.role)}</p>
+                    <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Role</p>
+                    <p className="text-floodlight font-medium mt-1">{getRoleLabel(selectedUser.role)}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600 font-semibold">Status</p>
-                    <span className={`px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full bg-yellow-100 text-yellow-900 border border-yellow-300`}>
+                    <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Status</p>
+                    <span className="mt-1 px-2 py-1 inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] rounded-full border border-saffron/40 text-saffron bg-saffron/10">
                       {selectedUser.status}
                     </span>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600 font-semibold">Registered On</p>
-                    <p className="text-gray-900 font-medium">
+                    <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Registered On</p>
+                    <p className="text-floodlight font-medium mt-1">
                       {selectedUser.createdAt ? new Date(selectedUser.createdAt).toLocaleDateString('en-IN', {
                         year: 'numeric',
                         month: 'long',
@@ -1367,30 +1335,30 @@ const AdminApprovals = () => {
                     <>
                       {selectedUser.location?.address && (
                         <div className="md:col-span-2">
-                          <p className="text-sm text-gray-600 font-semibold">Full Address</p>
-                          <p className="text-gray-900 font-medium">{selectedUser.location.address}</p>
+                          <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Full Address</p>
+                          <p className="text-floodlight font-medium mt-1">{selectedUser.location.address}</p>
                         </div>
                       )}
                       <div>
-                        <p className="text-sm text-gray-600 font-semibold">City</p>
-                        <p className="text-gray-900 font-medium">{selectedUser.location?.city || selectedUser.roleData?.address?.city || 'N/A'}</p>
+                        <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">City</p>
+                        <p className="text-floodlight font-medium mt-1">{selectedUser.location?.city || selectedUser.roleData?.address?.city || 'N/A'}</p>
                       </div>
                       <div>
-                        <p className="text-sm text-gray-600 font-semibold">State</p>
-                        <p className="text-gray-900 font-medium">{selectedUser.location?.state || selectedUser.roleData?.address?.state || 'N/A'}</p>
+                        <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">State</p>
+                        <p className="text-floodlight font-medium mt-1">{selectedUser.location?.state || selectedUser.roleData?.address?.state || 'N/A'}</p>
                       </div>
                       {selectedUser.location?.coordinates && (
                         <div>
-                          <p className="text-sm text-gray-600 font-semibold">Coordinates</p>
-                          <p className="text-gray-900 font-medium text-xs">
+                          <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Coordinates</p>
+                          <p className="text-floodlight font-medium mt-1 text-xs">
                             {selectedUser.location.coordinates[1]?.toFixed(4)}, {selectedUser.location.coordinates[0]?.toFixed(4)}
                           </p>
                         </div>
                       )}
                       {selectedUser.roleData?.address?.pincode && (
                         <div>
-                          <p className="text-sm text-gray-600 font-semibold">Pincode</p>
-                          <p className="text-gray-900 font-medium">{selectedUser.roleData.address.pincode}</p>
+                          <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Pincode</p>
+                          <p className="text-floodlight font-medium mt-1">{selectedUser.roleData.address.pincode}</p>
                         </div>
                       )}
                     </>
@@ -1401,7 +1369,7 @@ const AdminApprovals = () => {
               {/* Role-Specific Information */}
               {selectedUser.roleData && (
                 <div className="mb-6">
-                  <h3 className="text-xl font-bold text-gray-900 mb-4 border-b-2 border-gray-200 pb-2">
+                  <h3 className="font-display text-floodlight text-lg mb-4 border-b border-line pb-2 uppercase tracking-wide">
                     {selectedUser.role === 'coach' ? 'Coach' : selectedUser.role === 'seller' || selectedUser.role === 'store' ? 'Store' : 'Delivery'} Information
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1409,26 +1377,26 @@ const AdminApprovals = () => {
                       <>
                         {selectedUser.roleData.experience && (
                           <div>
-                            <p className="text-sm text-gray-600 font-semibold">Experience</p>
-                            <p className="text-gray-900 font-medium">{selectedUser.roleData.experience.years || 0} years</p>
+                            <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Experience</p>
+                            <p className="text-floodlight font-medium mt-1">{selectedUser.roleData.experience.years || 0} years</p>
                           </div>
                         )}
                         {selectedUser.roleData.sports && selectedUser.roleData.sports.length > 0 && (
                           <div>
-                            <p className="text-sm text-gray-600 font-semibold">Sports</p>
-                            <p className="text-gray-900 font-medium">{Array.isArray(selectedUser.roleData.sports) ? selectedUser.roleData.sports.join(', ') : selectedUser.roleData.sports}</p>
+                            <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Sports</p>
+                            <p className="text-floodlight font-medium mt-1">{Array.isArray(selectedUser.roleData.sports) ? selectedUser.roleData.sports.join(', ') : selectedUser.roleData.sports}</p>
                           </div>
                         )}
                         {selectedUser.roleData.specialization && (
                           <div>
-                            <p className="text-sm text-gray-600 font-semibold">Specialization</p>
-                            <p className="text-gray-900 font-medium">{selectedUser.roleData.specialization}</p>
+                            <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Specialization</p>
+                            <p className="text-floodlight font-medium mt-1">{selectedUser.roleData.specialization}</p>
                           </div>
                         )}
                         {selectedUser.roleData.coachingFees && (
                           <div>
-                            <p className="text-sm text-gray-600 font-semibold">Coaching Fees</p>
-                            <p className="text-gray-900 font-medium">
+                            <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Coaching Fees</p>
+                            <p className="text-floodlight font-medium mt-1">
                               {selectedUser.roleData.coachingFees.perSession ? `₹${selectedUser.roleData.coachingFees.perSession}/session` : ''}
                               {selectedUser.roleData.coachingFees.perMonth ? ` ₹${selectedUser.roleData.coachingFees.perMonth}/month` : ''}
                             </p>
@@ -1440,32 +1408,32 @@ const AdminApprovals = () => {
                       <>
                         {selectedUser.roleData.storeName && (
                           <div>
-                            <p className="text-sm text-gray-600 font-semibold">Store Name</p>
-                            <p className="text-gray-900 font-medium">{selectedUser.roleData.storeName}</p>
+                            <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Store Name</p>
+                            <p className="text-floodlight font-medium mt-1">{selectedUser.roleData.storeName}</p>
                           </div>
                         )}
                         {selectedUser.roleData.ownerName && (
                           <div>
-                            <p className="text-sm text-gray-600 font-semibold">Owner Name</p>
-                            <p className="text-gray-900 font-medium">{selectedUser.roleData.ownerName}</p>
+                            <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Owner Name</p>
+                            <p className="text-floodlight font-medium mt-1">{selectedUser.roleData.ownerName}</p>
                           </div>
                         )}
                         {selectedUser.roleData.category && (
                           <div>
-                            <p className="text-sm text-gray-600 font-semibold">Category</p>
-                            <p className="text-gray-900 font-medium">{selectedUser.roleData.category}</p>
+                            <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Category</p>
+                            <p className="text-floodlight font-medium mt-1">{selectedUser.roleData.category}</p>
                           </div>
                         )}
                         {selectedUser.roleData.gst && selectedUser.roleData.gst.number && (
                           <div>
-                            <p className="text-sm text-gray-600 font-semibold">GST Number</p>
-                            <p className="text-gray-900 font-medium">{selectedUser.roleData.gst.number}</p>
+                            <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">GST Number</p>
+                            <p className="text-floodlight font-medium mt-1">{selectedUser.roleData.gst.number}</p>
                           </div>
                         )}
                         {selectedUser.roleData.address && (
                           <div className="md:col-span-2">
-                            <p className="text-sm text-gray-600 font-semibold">Address</p>
-                            <p className="text-gray-900 font-medium">
+                            <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Address</p>
+                            <p className="text-floodlight font-medium mt-1">
                               {selectedUser.roleData.address.street || ''} {selectedUser.roleData.address.city || ''} {selectedUser.roleData.address.state || ''} {selectedUser.roleData.address.pincode || ''}
                             </p>
                           </div>
@@ -1477,17 +1445,17 @@ const AdminApprovals = () => {
                         {selectedUser.roleData.vehicle && (
                           <>
                             <div>
-                              <p className="text-sm text-gray-600 font-semibold">Vehicle Type</p>
-                              <p className="text-gray-900 font-medium">{selectedUser.roleData.vehicle.type || 'N/A'}</p>
+                              <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Vehicle Type</p>
+                              <p className="text-floodlight font-medium mt-1">{selectedUser.roleData.vehicle.type || 'N/A'}</p>
                             </div>
                             <div>
-                              <p className="text-sm text-gray-600 font-semibold">Vehicle Number</p>
-                              <p className="text-gray-900 font-medium">{selectedUser.roleData.vehicle.number || 'N/A'}</p>
+                              <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">Vehicle Number</p>
+                              <p className="text-floodlight font-medium mt-1">{selectedUser.roleData.vehicle.number || 'N/A'}</p>
                             </div>
                             {selectedUser.roleData.vehicle.licenseNumber && (
                               <div>
-                                <p className="text-sm text-gray-600 font-semibold">License Number</p>
-                                <p className="text-gray-900 font-medium">{selectedUser.roleData.vehicle.licenseNumber}</p>
+                                <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted">License Number</p>
+                                <p className="text-floodlight font-medium mt-1">{selectedUser.roleData.vehicle.licenseNumber}</p>
                               </div>
                             )}
                           </>
@@ -1500,7 +1468,7 @@ const AdminApprovals = () => {
 
               {/* Documents Section */}
               <div className="mb-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-4 border-b-2 border-gray-200 pb-2">Documents</h3>
+                <h3 className="font-display text-floodlight text-lg mb-4 border-b border-line pb-2 uppercase tracking-wide">Documents</h3>
                 {(() => {
                   // Check if documents exist in multiple possible locations
                   const docs = selectedUser.documents || selectedUser.roleData?.documents || {};
@@ -1547,22 +1515,22 @@ const AdminApprovals = () => {
                       const docs = selectedUser.documents || selectedUser.roleData?.documents || {};
                       const aadhaar = docs.aadhaar;
                       return aadhaar && (aadhaar.front || aadhaar.back) && (
-                        <div className="bg-gray-50 p-4 rounded-lg">
-                          <h4 className="font-semibold text-gray-900 mb-3">Aadhaar Card</h4>
+                        <div className="bg-base border border-line p-4 rounded-lg">
+                          <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">Aadhaar Card</h4>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {aadhaar.front && (
                               <div>
-                                <p className="text-sm text-gray-600 font-semibold mb-2">Front</p>
+                                <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Front</p>
                                 <a href={aadhaar.front} target="_blank" rel="noopener noreferrer" className="block">
-                                  <img src={aadhaar.front} alt="Aadhaar Front" className="w-full h-48 object-cover rounded-lg border-2 border-gray-300 hover:border-blue-500 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+                                  <img src={aadhaar.front} alt="Aadhaar Front" className="w-full h-48 object-cover rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
                                 </a>
                               </div>
                             )}
                             {aadhaar.back && (
                               <div>
-                                <p className="text-sm text-gray-600 font-semibold mb-2">Back</p>
+                                <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Back</p>
                                 <a href={aadhaar.back} target="_blank" rel="noopener noreferrer" className="block">
-                                  <img src={aadhaar.back} alt="Aadhaar Back" className="w-full h-48 object-cover rounded-lg border-2 border-gray-300 hover:border-blue-500 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+                                  <img src={aadhaar.back} alt="Aadhaar Back" className="w-full h-48 object-cover rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
                                 </a>
                               </div>
                             )}
@@ -1570,7 +1538,7 @@ const AdminApprovals = () => {
                           {aadhaar.verified !== undefined && (
                             <p className="text-sm mt-2">
                               <span className="font-semibold">Verified:</span> 
-                              <span className={aadhaar.verified ? 'text-green-600 font-bold ml-1' : 'text-red-600 font-bold ml-1'}>
+                              <span className={aadhaar.verified ? 'text-lime font-bold ml-1' : 'text-saffron font-bold ml-1'}>
                                 {aadhaar.verified ? 'Yes ✓' : 'No ✗'}
                               </span>
                             </p>
@@ -1584,15 +1552,15 @@ const AdminApprovals = () => {
                       const docs = selectedUser.documents || selectedUser.roleData?.documents || {};
                       const pan = docs.pan;
                       return pan && pan.file && (
-                        <div className="bg-gray-50 p-4 rounded-lg">
-                          <h4 className="font-semibold text-gray-900 mb-3">PAN Card</h4>
+                        <div className="bg-base border border-line p-4 rounded-lg">
+                          <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">PAN Card</h4>
                           <a href={pan.file} target="_blank" rel="noopener noreferrer" className="block">
-                            <img src={pan.file} alt="PAN Card" className="w-full max-w-md h-64 object-contain rounded-lg border-2 border-gray-300 hover:border-blue-500 transition-colors cursor-pointer bg-white" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+                            <img src={pan.file} alt="PAN Card" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
                           </a>
                           {pan.verified !== undefined && (
                             <p className="text-sm mt-2">
                               <span className="font-semibold">Verified:</span> 
-                              <span className={pan.verified ? 'text-green-600 font-bold ml-1' : 'text-red-600 font-bold ml-1'}>
+                              <span className={pan.verified ? 'text-lime font-bold ml-1' : 'text-saffron font-bold ml-1'}>
                                 {pan.verified ? 'Yes ✓' : 'No ✗'}
                               </span>
                             </p>
@@ -1668,38 +1636,38 @@ const AdminApprovals = () => {
                       return isStore && (
                         <>
                           {gstCertUrl && (
-                            <div className="bg-gray-50 p-4 rounded-lg">
-                              <h4 className="font-semibold text-gray-900 mb-3">GST Certificate</h4>
+                            <div className="bg-base border border-line p-4 rounded-lg">
+                              <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">GST Certificate</h4>
                               <a href={gstCertUrl} target="_blank" rel="noopener noreferrer" className="block">
-                                <img src={gstCertUrl} alt="GST Certificate" className="w-full max-w-md h-64 object-contain rounded-lg border-2 border-gray-300 hover:border-blue-500 transition-colors cursor-pointer bg-white" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+                                <img src={gstCertUrl} alt="GST Certificate" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
                               </a>
                             </div>
                           )}
                           {shopLicenseUrl && (
-                            <div className="bg-gray-50 p-4 rounded-lg">
-                              <h4 className="font-semibold text-gray-900 mb-3">Shop License</h4>
+                            <div className="bg-base border border-line p-4 rounded-lg">
+                              <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">Shop License</h4>
                               <a href={shopLicenseUrl} target="_blank" rel="noopener noreferrer" className="block">
-                                <img src={shopLicenseUrl} alt="Shop License" className="w-full max-w-md h-64 object-contain rounded-lg border-2 border-gray-300 hover:border-blue-500 transition-colors cursor-pointer bg-white" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+                                <img src={shopLicenseUrl} alt="Shop License" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
                               </a>
                             </div>
                           )}
                           {(ownerIDFront || ownerIDBack) && (
-                            <div className="bg-gray-50 p-4 rounded-lg">
-                              <h4 className="font-semibold text-gray-900 mb-3">Owner ID</h4>
+                            <div className="bg-base border border-line p-4 rounded-lg">
+                              <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">Owner ID</h4>
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {ownerIDFront && (
                                   <div>
-                                    <p className="text-sm text-gray-600 font-semibold mb-2">Front</p>
+                                    <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Front</p>
                                     <a href={ownerIDFront} target="_blank" rel="noopener noreferrer" className="block">
-                                      <img src={ownerIDFront} alt="Owner ID Front" className="w-full h-48 object-cover rounded-lg border-2 border-gray-300 hover:border-blue-500 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+                                      <img src={ownerIDFront} alt="Owner ID Front" className="w-full h-48 object-cover rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
                                     </a>
                                   </div>
                                 )}
                                 {ownerIDBack && (
                                   <div>
-                                    <p className="text-sm text-gray-600 font-semibold mb-2">Back</p>
+                                    <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Back</p>
                                     <a href={ownerIDBack} target="_blank" rel="noopener noreferrer" className="block">
-                                      <img src={ownerIDBack} alt="Owner ID Back" className="w-full h-48 object-cover rounded-lg border-2 border-gray-300 hover:border-blue-500 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+                                      <img src={ownerIDBack} alt="Owner ID Back" className="w-full h-48 object-cover rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
                                     </a>
                                   </div>
                                 )}
@@ -1708,14 +1676,14 @@ const AdminApprovals = () => {
                           )}
                           {/* Additional Documents (Bank Passbook, Store Photo, etc.) */}
                           {docs.additionalDocs && Array.isArray(docs.additionalDocs) && docs.additionalDocs.length > 0 && (
-                            <div className="bg-gray-50 p-4 rounded-lg">
-                              <h4 className="font-semibold text-gray-900 mb-3">Additional Documents</h4>
+                            <div className="bg-base border border-line p-4 rounded-lg">
+                              <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">Additional Documents</h4>
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {docs.additionalDocs.map((docUrl: string, index: number) => (
                                   <div key={index}>
-                                    <p className="text-sm text-gray-600 font-semibold mb-2">Document {index + 1}</p>
+                                    <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Document {index + 1}</p>
                                     <a href={docUrl} target="_blank" rel="noopener noreferrer" className="block">
-                                      <img src={docUrl} alt={`Additional Document ${index + 1}`} className="w-full h-48 object-contain rounded-lg border-2 border-gray-300 hover:border-blue-500 transition-colors cursor-pointer bg-white" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+                                      <img src={docUrl} alt={`Additional Document ${index + 1}`} className="w-full h-48 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
                                     </a>
                                   </div>
                                 ))}
@@ -1732,10 +1700,10 @@ const AdminApprovals = () => {
                       return selectedUser.role === 'delivery' && (
                         <>
                           {docs.drivingLicense && docs.drivingLicense.file && (
-                            <div className="bg-gray-50 p-4 rounded-lg">
-                              <h4 className="font-semibold text-gray-900 mb-3">Driving License</h4>
+                            <div className="bg-base border border-line p-4 rounded-lg">
+                              <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">Driving License</h4>
                               <a href={docs.drivingLicense.file} target="_blank" rel="noopener noreferrer" className="block">
-                                <img src={docs.drivingLicense.file} alt="Driving License" className="w-full max-w-md h-64 object-contain rounded-lg border-2 border-gray-300 hover:border-blue-500 transition-colors cursor-pointer bg-white" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+                                <img src={docs.drivingLicense.file} alt="Driving License" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
                               </a>
                               {docs.drivingLicense.number && (
                                 <p className="text-sm mt-2">
@@ -1745,18 +1713,18 @@ const AdminApprovals = () => {
                             </div>
                           )}
                           {docs.vehicleRC && docs.vehicleRC.file && (
-                            <div className="bg-gray-50 p-4 rounded-lg">
-                              <h4 className="font-semibold text-gray-900 mb-3">Vehicle RC</h4>
+                            <div className="bg-base border border-line p-4 rounded-lg">
+                              <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">Vehicle RC</h4>
                               <a href={docs.vehicleRC.file} target="_blank" rel="noopener noreferrer" className="block">
-                                <img src={docs.vehicleRC.file} alt="Vehicle RC" className="w-full max-w-md h-64 object-contain rounded-lg border-2 border-gray-300 hover:border-blue-500 transition-colors cursor-pointer bg-white" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+                                <img src={docs.vehicleRC.file} alt="Vehicle RC" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
                               </a>
                             </div>
                           )}
                           {docs.insurance && docs.insurance.file && (
-                            <div className="bg-gray-50 p-4 rounded-lg">
-                              <h4 className="font-semibold text-gray-900 mb-3">Insurance</h4>
+                            <div className="bg-base border border-line p-4 rounded-lg">
+                              <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">Insurance</h4>
                               <a href={docs.insurance.file} target="_blank" rel="noopener noreferrer" className="block">
-                                <img src={docs.insurance.file} alt="Insurance" className="w-full max-w-md h-64 object-contain rounded-lg border-2 border-gray-300 hover:border-blue-500 transition-colors cursor-pointer bg-white" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+                                <img src={docs.insurance.file} alt="Insurance" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
                               </a>
                             </div>
                           )}
@@ -1768,12 +1736,12 @@ const AdminApprovals = () => {
                     {(() => {
                       const docs = selectedUser.documents || selectedUser.roleData?.documents || {};
                       return docs.additionalDocs && Array.isArray(docs.additionalDocs) && docs.additionalDocs.length > 0 && (
-                        <div className="bg-gray-50 p-4 rounded-lg">
-                          <h4 className="font-semibold text-gray-900 mb-3">Additional Documents</h4>
+                        <div className="bg-base border border-line p-4 rounded-lg">
+                          <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">Additional Documents</h4>
                           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                             {docs.additionalDocs.map((doc: string, index: number) => (
                               <a key={index} href={doc} target="_blank" rel="noopener noreferrer" className="block">
-                                <img src={doc} alt={`Additional Doc ${index + 1}`} className="w-full h-32 object-cover rounded-lg border-2 border-gray-300 hover:border-blue-500 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+                                <img src={doc} alt={`Additional Doc ${index + 1}`} className="w-full h-32 object-cover rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
                               </a>
                             ))}
                           </div>
@@ -1782,19 +1750,19 @@ const AdminApprovals = () => {
                     })()}
                     </div>
                   ) : (
-                    <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-lg">
-                      <p className="text-yellow-800 font-medium">No documents uploaded yet.</p>
-                      <p className="text-yellow-700 text-sm mt-1">Documents will appear here once the user uploads them during registration.</p>
+                    <div className="border border-saffron/40 bg-saffron/10 p-4 rounded-lg">
+                      <p className="text-saffron font-display uppercase text-sm tracking-wider">No documents uploaded yet</p>
+                      <p className="text-floodlight/70 text-sm mt-1">Documents will appear here once the user uploads them during registration.</p>
                     </div>
                   );
                 })()}
               </div>
 
               {/* Action Buttons */}
-              <div className="flex justify-end space-x-4 pt-4 border-t-2 border-gray-200">
+              <div className="flex justify-end gap-3 pt-4 border-t border-line">
                 <button
                   onClick={() => setShowDetailsModal(false)}
-                  className="px-6 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold rounded-lg transition-colors"
+                  className="btn-ghost !py-2 !px-5 text-xs"
                 >
                   Close
                 </button>
@@ -1803,7 +1771,7 @@ const AdminApprovals = () => {
                     setShowDetailsModal(false);
                     handleReject(selectedUser._id);
                   }}
-                  className="px-6 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors shadow-md"
+                  className="px-5 py-2 bg-saffron/20 hover:bg-saffron/30 border border-saffron/40 text-saffron font-display text-xs uppercase tracking-wider rounded-full transition-all"
                 >
                   Reject
                 </button>
@@ -1812,7 +1780,7 @@ const AdminApprovals = () => {
                     setShowDetailsModal(false);
                     handleApprove(selectedUser._id);
                   }}
-                  className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-colors shadow-md"
+                  className="btn-lime !py-2 !px-5 text-xs"
                 >
                   Approve
                 </button>
