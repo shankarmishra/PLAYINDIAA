@@ -123,11 +123,8 @@ export const ApiService = {
     register: (userData: any) => 
       apiClient.post('/api/auth/register', userData),
     
-    me: () => 
+    me: () =>
       apiClient.get('/api/auth/me'),
-    
-    profile: () => 
-      apiClient.get('/api/auth/profile'),
   },
 
   // User API methods
@@ -188,7 +185,7 @@ export const ApiService = {
   stores: {
     getProfile: async () => {
       try {
-        const response = await apiClient.get('/api/stores/profile');
+        const response = await apiClient.get('/api/stores/profile/me');
         return response;
       } catch (error: any) {
         // Check if it's a "not found" error
@@ -247,7 +244,7 @@ export const ApiService = {
     
     getMyProducts: (params?: any) => {
       // First get store profile to get store ID, then get products
-      return apiClient.get('/api/stores/profile').then((profileRes: any) => {
+      return apiClient.get('/api/stores/profile/me').then((profileRes: any) => {
         if (profileRes.data?.success && profileRes.data?.data?._id) {
           return apiClient.get(`/api/stores/${profileRes.data.data._id}/products`, { params });
         }
@@ -264,8 +261,8 @@ export const ApiService = {
     deleteProduct: (productId: string) => 
       apiClient.delete(`/api/stores/products/${productId}`),
     
-    updateProfile: (data: any) => 
-      apiClient.put('/api/stores/profile', data),
+    updateProfile: (data: any) =>
+      apiClient.put('/api/stores/profile/me', data),
   },
   
   // Orders API methods
@@ -276,8 +273,8 @@ export const ApiService = {
     getOrder: (id: string) => 
       apiClient.get(`/api/orders/${id}`),
     
-    updateOrderStatus: (id: string, data: any) => 
-      apiClient.put(`/api/orders/${id}`, data),
+    updateOrderStatus: (id: string, data: any) =>
+      apiClient.put(`/api/orders/${id}/status`, data),
   },
 
   // Delivery API methods
@@ -323,11 +320,11 @@ export const ApiService = {
     getAll: () => 
       apiClient.get('/api/bookings'),
     
-    getMyBookings: () => 
-      apiClient.get('/api/bookings/my'),
-    
-    create: (bookingData: any) => 
-      apiClient.post('/api/bookings/create', bookingData),
+    getMyBookings: () =>
+      apiClient.get('/api/bookings/user'),
+
+    create: (bookingData: any) =>
+      apiClient.post('/api/bookings', bookingData),
   },
 
   // Admin API methods

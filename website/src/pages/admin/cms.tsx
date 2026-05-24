@@ -54,7 +54,7 @@ const AdminCMSPage = () => {
       setLoading(true);
       const adminToken = typeof window !== 'undefined' ? localStorage.getItem('adminToken') : null;
       
-      const response = await fetch(`${API_BASE_URL}/api/admin/banners`, {
+      const response = await fetch(`${API_BASE_URL}/api/banners/all`, {
         headers: {
           'Authorization': `Bearer ${adminToken}`,
           'Content-Type': 'application/json',
@@ -123,8 +123,8 @@ const AdminCMSPage = () => {
       };
 
       const url = editingBanner
-        ? `${API_BASE_URL}/api/admin/banners/${editingBanner._id}`
-        : `${API_BASE_URL}/api/admin/banners`;
+        ? `${API_BASE_URL}/api/banners/${editingBanner._id}`
+        : `${API_BASE_URL}/api/banners`;
 
       const method = editingBanner ? 'PUT' : 'POST';
 
@@ -158,7 +158,7 @@ const AdminCMSPage = () => {
     try {
       const adminToken = typeof window !== 'undefined' ? localStorage.getItem('adminToken') : null;
       
-      const response = await fetch(`${API_BASE_URL}/api/admin/banners/${bannerId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/banners/${bannerId}`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${adminToken}`,

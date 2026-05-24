@@ -10,7 +10,6 @@ export const API_CONFIG = {
       LOGIN: `${BACKEND_API_BASE_URL}/api/auth/login`,
       REGISTER: `${BACKEND_API_BASE_URL}/api/auth/register`,
       ME: `${BACKEND_API_BASE_URL}/api/auth/me`,
-      PROFILE: `${BACKEND_API_BASE_URL}/api/auth/profile`,
     },
     USERS: {
       BASE: `${BACKEND_API_BASE_URL}/api/users`,
@@ -24,7 +23,7 @@ export const API_CONFIG = {
     },
     STORES: {
       BASE: `${BACKEND_API_BASE_URL}/api/stores`,
-      PROFILE: `${BACKEND_API_BASE_URL}/api/stores/profile`,
+      PROFILE: `${BACKEND_API_BASE_URL}/api/stores/profile/me`,
     },
     DELIVERY: {
       BASE: `${BACKEND_API_BASE_URL}/api/delivery`,
@@ -47,7 +46,7 @@ export const API_CONFIG = {
     },
     BOOKINGS: {
       BASE: `${BACKEND_API_BASE_URL}/api/bookings`,
-      MY_BOOKINGS: `${BACKEND_API_BASE_URL}/api/bookings/my`,
+      MY_BOOKINGS: `${BACKEND_API_BASE_URL}/api/bookings/user`,
     },
     ADMIN: {
       BASE: `${BACKEND_API_BASE_URL}/api/admin`,

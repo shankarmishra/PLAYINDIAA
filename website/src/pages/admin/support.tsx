@@ -60,7 +60,7 @@ const AdminSupport = () => {
         throw new Error('Admin not authenticated');
       }
 
-      const response = await fetch(`${backendUrl}/api/admin/support/tickets`, {
+      const response = await fetch(`${backendUrl}/api/support/admin/tickets`, {
         headers: { 'Authorization': `Bearer ${adminToken}` }
       });
 
@@ -98,7 +98,7 @@ const AdminSupport = () => {
         throw new Error('Admin not authenticated');
       }
 
-      const response = await fetch(`${backendUrl}/api/admin/support/tickets/${ticketId}`, {
+      const response = await fetch(`${backendUrl}/api/support/admin/tickets/${ticketId}/status`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${adminToken}`,
@@ -138,7 +138,7 @@ const AdminSupport = () => {
         throw new Error('Admin not authenticated');
       }
 
-      const response = await fetch(`${backendUrl}/api/admin/support/tickets/${ticketId}/message`, {
+      const response = await fetch(`${backendUrl}/api/support/admin/tickets/${ticketId}/message`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${adminToken}`,
@@ -156,7 +156,7 @@ const AdminSupport = () => {
       setMessage('');
       await fetchTickets();
       if (selectedTicket?._id === ticketId) {
-        const updatedTicket = await fetch(`${backendUrl}/api/admin/support/tickets/${ticketId}`, {
+        const updatedTicket = await fetch(`${backendUrl}/api/support/admin/tickets/${ticketId}`, {
           headers: { 'Authorization': `Bearer ${adminToken}` }
         }).then(r => r.json());
         setSelectedTicket(updatedTicket.data || updatedTicket);
