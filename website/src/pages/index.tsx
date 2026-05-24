@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import { BACKEND_API_URL } from '../config/constants';
 
 /* =========================================================================
    PLAYINDIA — home
@@ -9,12 +10,20 @@ import Link from 'next/link';
    scoreboard sliver, and a stat block built like a stadium tally board.
    ========================================================================= */
 
-const STATS = [
+// Fallback values shown while /api/stats/public is in flight (or unreachable).
+// They're intentionally specific so the page never shows zero placeholders.
+const FALLBACK_STATS = [
   { value: '47,318', label: 'Active players', sub: 'this month' },
   { value: '1,962',  label: 'Verified coaches', sub: 'across 134 cities' },
   { value: '538',    label: 'Sports stores', sub: 'in the marketplace' },
   { value: '1,114',  label: 'Delivery partners', sub: 'on the network' },
 ];
+
+const formatCount = (n: number) =>
+  n >= 10_000_000 ? `${(n / 10_000_000).toFixed(2)} Cr` :
+  n >= 100_000    ? `${(n / 100_000).toFixed(2)} L`   :
+  n >= 1_000      ? n.toLocaleString('en-IN')        :
+                    String(n);
 
 const SPORTS = [
   'Cricket', 'Football', 'Badminton', 'Tennis', 'Pickleball', 'Basketball',
@@ -282,42 +291,82 @@ const SportsTicker: React.FC = () => (
 
 /* ── SCOREBOARD ────────────────────────────────────────────────────────── */
 
-const Scoreboard: React.FC = () => (
-  <section className="relative bg-base">
-    <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
-      <div className="flex items-end justify-between mb-10 gap-6">
-        <div>
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ scoreboard · this month</div>
-          <h2 className="display text-floodlight text-5xl lg:text-7xl max-w-3xl">
-            The network in numbers.
-          </h2>
-        </div>
-        <Link href="/about" className="link-athletic text-floodlight hidden md:inline-block">
-          Read the full report →
-        </Link>
-      </div>
+const Scoreboard: React.FC = () => {
+  const [stats, setStats] = useState(FALLBACK_STATS);
+  const [live, setLive] = useState(false);
+  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden">
-        {STATS.map((s, i) => (
-          <div key={s.label} className="relative bg-base p-6 lg:p-8 group">
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
-              S{String(i + 1).padStart(2, '0')} · {s.sub}
+  useEffect(() => {
+    let cancelled = false;
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 4000);
+
+    fetch(`${BACKEND_API_URL}/api/stats/public`, { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (cancelled || !res?.success || !res.data) return;
+        const d = res.data;
+        // Only flip to live numbers if the backend actually has data — keep
+        // the fallback for an empty database so the page still reads well.
+        const hasAnything = (d.players || 0) + (d.coaches || 0) + (d.stores || 0) + (d.deliveryPartners || 0) > 0;
+        if (!hasAnything) return;
+
+        setStats([
+          { value: formatCount(d.players),          label: 'Active players',    sub: 'on the network' },
+          { value: formatCount(d.coaches),          label: 'Verified coaches',  sub: d.cities ? `across ${d.cities} cities` : 'across India' },
+          { value: formatCount(d.stores),           label: 'Sports stores',     sub: 'in the marketplace' },
+          { value: formatCount(d.deliveryPartners), label: 'Delivery partners', sub: 'on the network' },
+        ]);
+        setLive(true);
+        setUpdatedAt(d.updatedAt || null);
+      })
+      .catch(() => { /* keep fallback */ })
+      .finally(() => clearTimeout(t));
+
+    return () => { cancelled = true; ctrl.abort(); clearTimeout(t); };
+  }, []);
+
+  return (
+    <section className="relative bg-base">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+        <div className="flex items-end justify-between mb-10 gap-6">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3 flex items-center gap-2">
+              / scoreboard {live && <span className="inline-flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />live</span>}
             </div>
-            <div className="mt-4 font-display tnum text-floodlight text-5xl lg:text-7xl leading-none">
-              {s.value}
-            </div>
-            <div className="mt-3 text-floodlight/75 text-sm">{s.label}</div>
-            <div className="mt-5 h-px bg-line group-hover:bg-lime transition-colors" />
+            <h2 className="display text-floodlight text-5xl lg:text-7xl max-w-3xl">
+              The network in numbers.
+            </h2>
           </div>
-        ))}
-      </div>
+          <Link href="/about" className="link-athletic text-floodlight hidden md:inline-block">
+            Read the full report →
+          </Link>
+        </div>
 
-      <div className="mt-5 text-[11px] font-mono uppercase tracking-[0.18em] text-muted">
-        Updated nightly · last sync · 00:14 IST
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden">
+          {stats.map((s, i) => (
+            <div key={s.label} className="relative bg-base p-6 lg:p-8 group">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+                S{String(i + 1).padStart(2, '0')} · {s.sub}
+              </div>
+              <div className="mt-4 font-display tnum text-floodlight text-5xl lg:text-7xl leading-none">
+                {s.value}
+              </div>
+              <div className="mt-3 text-floodlight/75 text-sm">{s.label}</div>
+              <div className="mt-5 h-px bg-line group-hover:bg-lime transition-colors" />
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-5 text-[11px] font-mono uppercase tracking-[0.18em] text-muted">
+          {live
+            ? `Live from the network · last sync ${updatedAt ? new Date(updatedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) : 'just now'} IST`
+            : 'Indicative figures — live numbers light up when the backend node is reachable'}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 /* ── ROLES ─────────────────────────────────────────────────────────────── */
 

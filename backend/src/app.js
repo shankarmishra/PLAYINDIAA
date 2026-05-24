@@ -52,6 +52,7 @@ const addressRoutes = require('./routes/address.routes');
 const verificationRoutes = require('./routes/verification.routes');
 const inviteRoutes = require('./routes/invite.routes');
 const adminRoutes = require('./routes/admin.routes');
+const statsRoutes = require('./routes/stats.routes');
 
 // Import error handler
 const errorHandler = require('./middleware/error');
@@ -110,6 +111,7 @@ app.use('/api/address', addressRoutes);
 app.use('/api/verifications', verificationRoutes);
 app.use('/api/invites', inviteRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/stats', statsRoutes);
 
 // Health check endpoint
 app.get('/health', async (req, res) => {
