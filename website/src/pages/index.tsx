@@ -151,6 +151,7 @@ const HomePage = () => {
       </Head>
 
       <Hero />
+      <MatchStory />
       <SportsTicker />
       <Scoreboard />
       <Roles />
@@ -163,8 +164,21 @@ const HomePage = () => {
 
 /* ── HERO ──────────────────────────────────────────────────────────────── */
 
+// Sample players that "live" on the discovery radar. Real avatars via randomuser.me
+// (same source the mobile app uses for mock players).
+const NEARBY = [
+  { name: 'Aarav',  sport: 'Cricket',    skill: 'Pro',          km: '0.8 km', img: 'https://randomuser.me/api/portraits/men/32.jpg',    x: 28, y: 38 },
+  { name: 'Priya',  sport: 'Badminton',  skill: 'Intermediate', km: '1.4 km', img: 'https://randomuser.me/api/portraits/women/44.jpg',  x: 62, y: 24 },
+  { name: 'Imran',  sport: 'Football',   skill: 'Pro',          km: '2.1 km', img: 'https://randomuser.me/api/portraits/men/68.jpg',    x: 74, y: 70 },
+  { name: 'Mehek',  sport: 'Tennis',     skill: 'Intermediate', km: '1.9 km', img: 'https://randomuser.me/api/portraits/women/65.jpg',  x: 22, y: 70 },
+  { name: 'Rohan',  sport: 'Cricket',    skill: 'Beginner',     km: '2.8 km', img: 'https://randomuser.me/api/portraits/men/55.jpg',    x: 50, y: 52 },
+];
+
+const SPORT_PILLS = ['Cricket', 'Football', 'Badminton', 'Tennis', 'Basketball', 'Pickleball', 'Volleyball', 'Hockey'];
+
 const Hero: React.FC = () => {
   const [now, setNow] = useState('');
+  const [activeSport, setActiveSport] = useState('Cricket');
 
   useEffect(() => {
     const tick = () =>
@@ -187,12 +201,12 @@ const Hero: React.FC = () => {
       <div className="pitch-grid absolute inset-0 opacity-50" aria-hidden="true" />
       <div className="grain absolute inset-0" aria-hidden="true" />
 
-      <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-16 lg:pt-24 pb-20 lg:pb-32">
+      <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-12 lg:pt-20 pb-16 lg:pb-28">
         {/* Top meta row */}
-        <div className="flex items-center justify-between mb-12 lg:mb-20 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
+        <div className="flex items-center justify-between mb-10 lg:mb-14 text-[11px] font-mono uppercase tracking-[0.22em] text-muted">
           <span className="chip">
             <span className="chip-dot" />
-            Now playing across India
+            12 players live in Mumbai right now
           </span>
           <span className="hidden md:inline-flex items-center gap-3">
             <span>IST {now || '— —'}</span>
@@ -201,78 +215,290 @@ const Hero: React.FC = () => {
           </span>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-end">
-          <div className="lg:col-span-8">
-            <h1 className="display-tight text-floodlight text-[18vw] sm:text-[14vw] lg:text-[10rem] rise-in">
-              Step onto
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-10 items-start">
+          {/* Left — copy + sport picker */}
+          <div className="lg:col-span-6">
+            <h1 className="display-tight text-floodlight text-[14vw] sm:text-[11vw] lg:text-[7.5rem] rise-in">
+              Find players
               <br />
-              the <span className="text-lime">floodlit</span>
+              <span className="text-lime">nearby</span>.
               <br />
-              network.
+              Right now.
             </h1>
 
-            <p className="mt-8 text-floodlight/80 text-lg lg:text-xl max-w-xl leading-relaxed rise-in" style={{ animationDelay: '.15s' }}>
-              PlayIndia is a single rail for every part of Indian sport — finding a coach, booking a pitch, building a squad, selling a kit, delivering it before the warm-up.
+            <p className="mt-7 text-floodlight/85 text-lg lg:text-xl max-w-xl leading-relaxed rise-in" style={{ animationDelay: '.15s' }}>
+              Pick a sport. Pick a time. We surface the verified players around you in seconds — message them, lock the spot, show up and play.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-3 rise-in" style={{ animationDelay: '.3s' }}>
-              <Link href="/register" className="btn-lime">
-                Pick your role
-                <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M5 12h14m-6-6 6 6-6 6" />
-                </svg>
+            {/* Mini "search bar" — sport pills + radius */}
+            <div className="mt-8 card p-4 lg:p-5 rise-in" style={{ animationDelay: '.3s' }}>
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted mb-3">/ what are you playing?</div>
+              <div className="flex flex-wrap gap-2 mb-4">
+                {SPORT_PILLS.map((s) => (
+                  <button
+                    key={s}
+                    onClick={() => setActiveSport(s)}
+                    className={`px-3 py-1.5 rounded-full text-sm border transition-all ${
+                      activeSport === s
+                        ? 'bg-lime text-base border-lime'
+                        : 'bg-base text-floodlight border-line hover:border-lime'
+                    }`}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-3 pt-4 border-t border-line">
+                <div className="flex-1 flex items-center gap-2 text-sm text-muted">
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 text-lime" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M12 22s8-8.5 8-14a8 8 0 1 0-16 0c0 5.5 8 14 8 14Z M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                  </svg>
+                  Within <span className="font-mono text-floodlight">5 km</span> of you · <span className="font-mono text-floodlight">today</span>
+                </div>
+                <Link href="/find-players" className="btn-lime !py-2.5 !px-4 !text-xs">
+                  Find {activeSport.toLowerCase()} mates
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </Link>
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3 rise-in" style={{ animationDelay: '.45s' }}>
+              <Link href="/register" className="btn-ghost">
+                Create free account
               </Link>
-              <Link href="/how-it-works" className="btn-ghost">
-                How it works
+              <Link href="/how-it-works" className="text-muted text-sm hover:text-lime transition-colors">
+                See the 30-second flow →
               </Link>
             </div>
           </div>
 
-          {/* Right-side panel — squad call card */}
-          <div className="lg:col-span-4 rise-in" style={{ animationDelay: '.45s' }}>
-            <div className="relative card p-6 lg:p-7">
-              <div className="absolute -top-3 left-6 chip" style={{ background: 'var(--color-saffron)', color: 'var(--color-base)', border: 'none' }}>
-                <span className="chip-dot" style={{ background: 'var(--color-base)', boxShadow: 'none' }} />
-                Squad call · 12 min ago
-              </div>
-
-              <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">5-a-side · Andheri W</div>
-              <div className="font-display text-floodlight text-3xl mt-1.5 leading-tight">Need a left-back, fast.</div>
-
-              <div className="mt-5 grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-md bg-surface-2 py-3 border border-line">
-                  <div className="font-mono text-[10px] text-muted uppercase tracking-widest">Today</div>
-                  <div className="font-display text-2xl text-floodlight tnum">19:30</div>
-                </div>
-                <div className="rounded-md bg-surface-2 py-3 border border-line">
-                  <div className="font-mono text-[10px] text-muted uppercase tracking-widest">Spots</div>
-                  <div className="font-display text-2xl text-lime tnum">1/10</div>
-                </div>
-                <div className="rounded-md bg-surface-2 py-3 border border-line">
-                  <div className="font-mono text-[10px] text-muted uppercase tracking-widest">Fee</div>
-                  <div className="font-display text-2xl text-floodlight tnum">₹180</div>
-                </div>
-              </div>
-
-              <button className="mt-5 w-full btn-lime justify-center !py-3 !text-sm">
-                Take the spot
-              </button>
-
-              <div className="mt-4 flex items-center gap-2 text-[11px] text-muted font-mono tracking-wide">
-                <span className="inline-flex -space-x-1">
-                  <span className="w-5 h-5 rounded-full bg-saffron border border-base" />
-                  <span className="w-5 h-5 rounded-full bg-lime border border-base" />
-                  <span className="w-5 h-5 rounded-full bg-pitch border border-base" />
-                </span>
-                Rahul, Mehek, Aman + 6 already in
-              </div>
-            </div>
+          {/* Right — animated radar with character avatars */}
+          <div className="lg:col-span-6 rise-in" style={{ animationDelay: '.45s' }}>
+            <DiscoveryRadar players={NEARBY} sport={activeSport} />
           </div>
         </div>
       </div>
     </section>
   );
 };
+
+/* ── DISCOVERY RADAR ──────────────────────────────────────────────────── */
+
+const DiscoveryRadar: React.FC<{ players: typeof NEARBY; sport: string }> = ({ players, sport }) => (
+  <div className="relative">
+    {/* Glow */}
+    <div className="absolute -inset-6 bg-lime/10 rounded-full blur-3xl" aria-hidden="true" />
+
+    <div className="relative card p-5 lg:p-6 overflow-hidden">
+      <div className="flex items-center justify-between mb-4">
+        <div>
+          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+            live · scanning · 5 km
+          </div>
+          <div className="mt-1 font-display text-floodlight text-xl">{players.length} {sport.toLowerCase()} players around you</div>
+        </div>
+        <div className="text-right">
+          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">avg join</div>
+          <div className="font-display text-floodlight text-2xl tnum">~24<span className="text-muted text-base">m</span></div>
+        </div>
+      </div>
+
+      {/* Radar canvas */}
+      <div className="relative aspect-square rounded-2xl overflow-hidden bg-base border border-line">
+        {/* Concentric rings */}
+        <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full">
+          <defs>
+            <radialGradient id="radarGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%"   stopColor="rgba(202,255,51,0.10)" />
+              <stop offset="60%"  stopColor="rgba(202,255,51,0.03)" />
+              <stop offset="100%" stopColor="rgba(202,255,51,0)" />
+            </radialGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#radarGrad)" />
+          {[40, 30, 20, 10].map((r, i) => (
+            <circle key={r} cx="50" cy="50" r={r} fill="none" stroke="rgba(202,255,51,0.20)" strokeWidth="0.3">
+              <animate attributeName="r" values={`${r};${r + 1};${r}`} dur={`${3 + i}s`} repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.4;0.6;0.4" dur={`${3 + i}s`} repeatCount="indefinite" />
+            </circle>
+          ))}
+          {/* Cross-hair */}
+          <line x1="50" y1="5" x2="50" y2="95" stroke="rgba(202,255,51,0.08)" strokeWidth="0.3" />
+          <line x1="5" y1="50" x2="95" y2="50" stroke="rgba(202,255,51,0.08)" strokeWidth="0.3" />
+          {/* You */}
+          <circle cx="50" cy="50" r="2" fill="#caff33">
+            <animate attributeName="r" values="2;3;2" dur="1.8s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="50" cy="50" r="6" fill="none" stroke="#caff33" strokeWidth="0.4" opacity="0.6">
+            <animate attributeName="r" values="2;14;2" dur="2.4s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.8;0;0.8" dur="2.4s" repeatCount="indefinite" />
+          </circle>
+        </svg>
+
+        {/* Player avatar pins */}
+        {players.map((p, i) => (
+          <div
+            key={p.name}
+            className="absolute group"
+            style={{
+              left: `${p.x}%`,
+              top: `${p.y}%`,
+              transform: 'translate(-50%, -50%)',
+              animation: `rise-in .8s cubic-bezier(.16,.84,.3,1) ${0.2 + i * 0.12}s both`,
+            }}
+          >
+            <span className="absolute inset-0 -m-3 rounded-full bg-lime/20 animate-ping" />
+            <img
+              src={p.img}
+              alt={p.name}
+              loading="lazy"
+              className="relative w-10 h-10 lg:w-11 lg:h-11 rounded-full border-2 border-lime object-cover shadow-[0_0_18px_-2px_rgba(202,255,51,0.6)] transition-transform group-hover:scale-110"
+            />
+            <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1.5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+              <div className="bg-surface border border-line rounded-md px-2 py-1 text-[10px] font-mono whitespace-nowrap text-floodlight">
+                {p.name} · {p.km}
+              </div>
+            </div>
+          </div>
+        ))}
+
+        {/* You label */}
+        <div className="absolute left-1/2 top-1/2 translate-x-3 translate-y-1 text-[10px] font-mono uppercase tracking-[0.18em] text-lime">
+          you
+        </div>
+      </div>
+
+      {/* Player roster below the map */}
+      <div className="mt-4 space-y-1.5">
+        {players.slice(0, 3).map((p) => (
+          <div key={p.name} className="flex items-center gap-3 py-2 px-2.5 rounded-lg hover:bg-base transition-colors group cursor-pointer">
+            <img src={p.img} alt="" loading="lazy" className="w-8 h-8 rounded-full border border-line object-cover" />
+            <div className="flex-1 min-w-0">
+              <div className="text-sm text-floodlight truncate">{p.name}</div>
+              <div className="text-[10px] font-mono uppercase tracking-wider text-muted">{p.sport} · {p.skill}</div>
+            </div>
+            <div className="text-right">
+              <div className="font-mono text-xs text-lime tnum">{p.km}</div>
+              <div className="text-[9px] uppercase tracking-wider text-muted">free now</div>
+            </div>
+            <svg viewBox="0 0 24 24" className="w-4 h-4 text-muted group-hover:text-lime transition-colors" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M5 12h14m-6-6 6 6-6 6" />
+            </svg>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Floating quote */}
+    <div className="mt-4 flex items-center gap-3 text-sm text-muted">
+      <div className="flex -space-x-2">
+        {players.slice(0, 3).map((p) => (
+          <img key={p.name} src={p.img} alt="" loading="lazy" className="w-7 h-7 rounded-full border-2 border-base object-cover" />
+        ))}
+      </div>
+      <span><span className="text-floodlight">3,124 matches</span> formed this week alone</span>
+    </div>
+  </div>
+);
+
+/* ── MATCH STORY — how a real match comes together in 4 beats ─────────── */
+
+const STORY_BEATS = [
+  {
+    t: '7:14 PM',
+    actor: { name: 'Aarav', img: 'https://randomuser.me/api/portraits/men/32.jpg' },
+    title: 'Aarav opens the app, picks Cricket · today · 5 km.',
+    body: 'He’s in Bandra and wants a 5-a-side at 8:30. Hits the lime button.',
+    tone: 'lime',
+  },
+  {
+    t: '7:14 PM',
+    actor: { name: 'Mehek', img: 'https://randomuser.me/api/portraits/women/65.jpg' },
+    title: 'Mehek + 2 friends get pinged. So do 6 others.',
+    body: 'Anyone within radius who plays Cricket and is free tonight gets a single tap to join.',
+    tone: 'lime',
+  },
+  {
+    t: '7:18 PM',
+    actor: { name: 'Imran', img: 'https://randomuser.me/api/portraits/men/68.jpg' },
+    title: 'Slots fill up in 4 minutes. Squad locks at 10.',
+    body: 'Group chat opens automatically. Pitch, gear, ride-share — sorted in there.',
+    tone: 'saffron',
+  },
+  {
+    t: '8:30 PM',
+    actor: { name: 'Priya', img: 'https://randomuser.me/api/portraits/women/44.jpg' },
+    title: 'They’re on the field. Wallet handles the split.',
+    body: 'Pitch fee + balls collected automatically when they confirm arrival. No “send me the GPay” WhatsApp scramble.',
+    tone: 'saffron',
+  },
+];
+
+const MatchStory: React.FC = () => (
+  <section className="relative bg-base border-t border-line">
+    <div className="max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28">
+      <div className="grid lg:grid-cols-12 gap-10 items-end mb-14">
+        <div className="lg:col-span-7">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ a real match, last tuesday</div>
+          <h2 className="display text-floodlight text-5xl lg:text-7xl">
+            How a match
+            <br />
+            comes together
+            <br />
+            in <span className="text-lime">76 seconds</span>.
+          </h2>
+        </div>
+        <p className="lg:col-span-5 text-floodlight/75 text-lg leading-relaxed self-end">
+          Pick the sport. Set radius. Hit go. The app pings every verified player in your area who actually plays that game and is free in your window. No spam, no cold groups.
+        </p>
+      </div>
+
+      <ol className="relative space-y-px bg-line border border-line rounded-2xl overflow-hidden">
+        {STORY_BEATS.map((b, i) => (
+          <li key={i} className="bg-base p-6 lg:p-8 grid md:grid-cols-12 gap-5 group hover:bg-surface/30 transition-colors">
+            <div className="md:col-span-2 flex md:flex-col items-center md:items-start gap-3">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{b.t}</div>
+              <div className={`font-display text-3xl lg:text-4xl tnum leading-none ${b.tone === 'lime' ? 'text-lime' : 'text-saffron'}`}>
+                0{i + 1}
+              </div>
+            </div>
+            <div className="md:col-span-2 flex md:flex-col items-center md:items-start gap-3">
+              <div className="relative">
+                <img src={b.actor.img} alt={b.actor.name} loading="lazy" className="w-14 h-14 rounded-full border-2 border-line object-cover" />
+                <span
+                  className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-base"
+                  style={{ background: b.tone === 'lime' ? 'var(--color-lime)' : 'var(--color-saffron)' }}
+                />
+              </div>
+              <div className="text-sm">
+                <div className="text-floodlight">{b.actor.name}</div>
+                <div className="font-mono text-[10px] uppercase tracking-wider text-muted">player</div>
+              </div>
+            </div>
+            <div className="md:col-span-8">
+              <h3 className="font-display text-floodlight text-2xl lg:text-3xl leading-tight">{b.title}</h3>
+              <p className="mt-3 text-floodlight/70 text-[15px] leading-relaxed max-w-2xl">{b.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="text-muted text-sm font-mono uppercase tracking-[0.16em]">
+          From open-the-app to “see you on the field” — under 8 minutes typically
+        </div>
+        <Link href="/find-players" className="btn-lime">
+          Try it now
+          <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <path d="M5 12h14m-6-6 6 6-6 6" />
+          </svg>
+        </Link>
+      </div>
+    </div>
+  </section>
+);
 
 /* ── SPORTS TICKER ─────────────────────────────────────────────────────── */
 

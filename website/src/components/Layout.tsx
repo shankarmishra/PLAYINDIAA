@@ -12,6 +12,7 @@ interface LayoutProps {
 
 const NAV = [
   { href: '/', label: 'Home' },
+  { href: '/find-players', label: 'Find players', highlight: true },
   { href: '/features', label: 'Features' },
   { href: '/how-it-works', label: 'How it works' },
   { href: '/about', label: 'About' },
@@ -106,10 +107,13 @@ const Layout: React.FC<LayoutProps> = ({
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`relative px-3 py-2 text-sm transition-colors ${
+                      className={`relative px-3 py-2 text-sm transition-colors inline-flex items-center gap-1.5 ${
                         active ? 'text-lime' : 'text-floodlight hover:text-lime'
                       }`}
                     >
+                      {item.highlight && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" aria-hidden="true" />
+                      )}
                       {item.label}
                       {active && (
                         <span className="absolute left-3 right-3 -bottom-px h-px bg-lime" />
@@ -150,12 +154,13 @@ const Layout: React.FC<LayoutProps> = ({
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`px-3 py-3 rounded-md text-sm ${
+                      className={`px-3 py-3 rounded-md text-sm inline-flex items-center gap-2 ${
                         router.pathname === item.href
                           ? 'text-lime bg-lime/5'
                           : 'text-floodlight hover:bg-surface'
                       }`}
                     >
+                      {item.highlight && <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />}
                       {item.label}
                     </Link>
                   ))}
