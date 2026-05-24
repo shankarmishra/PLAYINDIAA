@@ -243,86 +243,98 @@ const AdminUsers = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-base text-floodlight">
       <Head>
-        <title>Admin Users - TeamUp India</title>
+        <title>Users — PlayIndia Admin</title>
         <meta name="description" content="Admin panel for managing platform users" />
       </Head>
 
       <AdminNav adminInfo={adminInfo} />
 
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">User Management</h1>
-          <p className="text-gray-600">Manage all platform users, their roles, and permissions</p>
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
+        {/* Page header */}
+        <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ users · operator view</div>
+            <h1 className="display text-floodlight text-5xl lg:text-6xl">User registry.</h1>
+            <p className="mt-3 text-floodlight/70 text-base">Manage every player, coach, store and delivery account on the network.</p>
+          </div>
+          <button
+            onClick={fetchAllUsers}
+            disabled={loading}
+            className="btn-ghost !py-2.5 !px-4 text-xs disabled:opacity-50"
+          >
+            <svg viewBox="0 0 24 24" className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5" />
+            </svg>
+            Refresh
+          </button>
         </div>
 
         {error && (
-          <div className="bg-red-100 border-2 border-red-400 text-red-800 px-6 py-4 rounded-lg relative mb-4 shadow-md" role="alert">
-            <div className="flex items-start">
-              <svg className="w-6 h-6 text-red-600 mr-3 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <div className="flex-1">
-                <p className="font-semibold mb-1">Error</p>
-                <p className="text-sm">{error}</p>
-                {error.includes('permission') && (
-                  <p className="text-xs mt-2 text-red-700">
-                    Please make sure you are logged in as an administrator with proper permissions.
-                  </p>
-                )}
-              </div>
-              <button 
-                onClick={fetchAllUsers} 
-                className="ml-4 text-red-800 hover:text-red-900 font-semibold underline text-sm"
-              >
-                Retry
-              </button>
+          <div role="alert" className="mb-8 flex gap-3 rounded-lg border border-saffron/40 bg-saffron/10 px-5 py-4 text-sm text-floodlight">
+            <svg viewBox="0 0 20 20" className="w-5 h-5 mt-0.5 flex-shrink-0 text-saffron" fill="currentColor">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM10 6v5M10 14v.01" clipRule="evenodd" />
+            </svg>
+            <div className="flex-1">
+              <p className="font-display uppercase text-xs tracking-wider text-saffron mb-1">Network error</p>
+              <p>{error}</p>
+              {error.includes('permission') && (
+                <p className="mt-2 text-xs text-muted">Ensure you’re signed in with an admin operator account.</p>
+              )}
             </div>
+            <button onClick={fetchAllUsers} className="link-athletic text-saffron flex-shrink-0">
+              Retry →
+            </button>
           </div>
         )}
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl border-2 border-blue-300 shadow-md hover:shadow-lg transition-shadow">
-            <h3 className="text-3xl font-bold text-blue-800 mb-2">{stats.totalUsers}</h3>
-            <p className="text-gray-700 font-semibold">Total Users</p>
+        {/* Scoreboard */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden mb-10">
+          <div className="relative bg-base p-6 lg:p-7">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S01 · all roles</div>
+            <div className="mt-4 font-display tnum text-4xl lg:text-5xl leading-none text-floodlight">{stats.totalUsers}</div>
+            <div className="mt-3 text-floodlight/75 text-sm">Total users</div>
           </div>
-          <div className="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl border-2 border-green-300 shadow-md hover:shadow-lg transition-shadow">
-            <h3 className="text-3xl font-bold text-green-800 mb-2">{stats.activeCoaches}</h3>
-            <p className="text-gray-700 font-semibold">Active Coaches</p>
+          <div className="relative bg-base p-6 lg:p-7">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S02 · coaches</div>
+            <div className="mt-4 font-display tnum text-4xl lg:text-5xl leading-none text-floodlight">{stats.activeCoaches}</div>
+            <div className="mt-3 text-floodlight/75 text-sm">Active coaches</div>
           </div>
-          <div className="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-xl border-2 border-orange-300 shadow-md hover:shadow-lg transition-shadow">
-            <h3 className="text-3xl font-bold text-orange-800 mb-2">{stats.activeStores}</h3>
-            <p className="text-gray-700 font-semibold">Active Stores</p>
+          <div className="relative bg-base p-6 lg:p-7">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S03 · stores</div>
+            <div className="mt-4 font-display tnum text-4xl lg:text-5xl leading-none text-floodlight">{stats.activeStores}</div>
+            <div className="mt-3 text-floodlight/75 text-sm">Active stores</div>
           </div>
-          <div className="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl border-2 border-purple-300 shadow-md hover:shadow-lg transition-shadow">
-            <h3 className="text-3xl font-bold text-purple-800 mb-2">{stats.activeDelivery}</h3>
-            <p className="text-gray-700 font-semibold">Active Delivery</p>
+          <div className="relative bg-base p-6 lg:p-7">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S04 · delivery</div>
+            <div className="mt-4 font-display tnum text-4xl lg:text-5xl leading-none text-floodlight">{stats.activeDelivery}</div>
+            <div className="mt-3 text-floodlight/75 text-sm">Active delivery</div>
           </div>
         </div>
 
         {/* Filters */}
-        <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200 mb-6">
+        <div className="card p-6 mb-6">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-4">/ filters</div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-gray-800 mb-2">Search</label>
+              <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Search</label>
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search by name, email, or mobile"
-                className="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-gray-900 placeholder-gray-500"
+                placeholder="Name, email or mobile"
+                className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-800 mb-2">Role</label>
+              <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Role</label>
               <select
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
-                className="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-gray-900 bg-white"
+                className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
               >
-                <option value="all">All Roles</option>
+                <option value="all">All roles</option>
                 <option value="user">Player</option>
                 <option value="coach">Coach</option>
                 <option value="seller">Store</option>
@@ -330,13 +342,13 @@ const AdminUsers = () => {
               </select>
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-800 mb-2">Status</label>
+              <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Status</label>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full px-4 py-2.5 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 text-gray-900 bg-white"
+                className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
               >
-                <option value="all">All Status</option>
+                <option value="all">All status</option>
                 <option value="active">Active</option>
                 <option value="pending">Pending</option>
                 <option value="rejected">Rejected</option>
@@ -347,7 +359,7 @@ const AdminUsers = () => {
             <div className="flex items-end">
               <button
                 onClick={fetchAllUsers}
-                className="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2.5 px-4 rounded-lg transition duration-300 shadow-md hover:shadow-lg"
+                className="btn-lime w-full justify-center"
               >
                 Refresh
               </button>
@@ -356,59 +368,66 @@ const AdminUsers = () => {
         </div>
 
         {loading ? (
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
-            <p className="mt-4 text-gray-600">Loading users...</p>
+          <div className="border border-line rounded-2xl py-20 text-center">
+            <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+            <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Loading registry…</p>
           </div>
         ) : (
-          <div className="bg-white rounded-xl border-2 border-gray-200 shadow-lg overflow-hidden">
-            <div className="border-b-2 border-gray-200 px-6 py-4 bg-gradient-to-r from-gray-50 to-gray-100 flex justify-between items-center">
-              <h3 className="text-xl font-bold text-gray-900">User List <span className="text-red-600">({filteredUsers.length})</span></h3>
+          <div className="card overflow-hidden">
+            <div className="border-b border-line px-5 py-4 flex justify-between items-center">
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ roster</div>
+                <h3 className="mt-1 font-display text-floodlight text-xl">User list <span className="text-lime tnum">({filteredUsers.length})</span></h3>
+              </div>
             </div>
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-100">
-                  <tr>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">User</th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Role</th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Status</th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Join Date</th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">Actions</th>
+              <table className="min-w-full">
+                <thead>
+                  <tr className="border-b border-line">
+                    {['User', 'Role', 'Status', 'Joined', 'Actions'].map((h) => (
+                      <th key={h} scope="col" className="px-5 py-3 text-left text-[10px] font-mono uppercase tracking-[0.22em] text-muted">{h}</th>
+                    ))}
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody>
                   {filteredUsers.length > 0 ? (
                     filteredUsers.map((user) => (
-                      <tr key={user._id} className="hover:bg-gray-50 transition-colors">
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="flex items-center">
-                            <div className="flex-shrink-0 h-12 w-12 bg-gradient-to-br from-gray-300 to-gray-400 rounded-full flex items-center justify-center shadow-sm">
-                              <span className="text-gray-800 font-bold text-lg">{user.name.charAt(0).toUpperCase()}</span>
+                      <tr key={user._id} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          <div className="flex items-center gap-3">
+                            <div className="flex-shrink-0 h-10 w-10 bg-surface-2 border border-line rounded-full flex items-center justify-center">
+                              <span className="text-lime font-display text-base">{user.name.charAt(0).toUpperCase()}</span>
                             </div>
-                            <div className="ml-4">
-                              <div className="text-sm font-semibold text-gray-900">{user.name}</div>
-                              <div className="text-sm text-gray-600">{user.email}</div>
+                            <div>
+                              <div className="text-sm font-semibold text-floodlight">{user.name}</div>
+                              <div className="text-xs text-muted font-mono">{user.email}</div>
                             </div>
                           </div>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <span className={`px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full border ${getRoleColor(user.role)}`}>
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          <span className="inline-flex items-center text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border border-line text-floodlight bg-surface-2/50">
                             {getRoleLabel(user.role)}
                           </span>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <span className={`px-3 py-1 inline-flex text-xs leading-5 font-bold rounded-full border ${getStatusColor(user.status)}`}>
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
+                            user.status === 'active' ? 'border-lime/40 text-lime bg-lime/10' :
+                            user.status === 'pending' ? 'border-saffron/40 text-saffron bg-saffron/10' :
+                            user.status === 'rejected' || user.status === 'suspended' ? 'border-saffron/40 text-saffron bg-saffron/10' :
+                            'border-line text-muted'
+                          }`}>
+                            <span className="w-1 h-1 rounded-full bg-current" />
                             {user.status.charAt(0).toUpperCase() + user.status.slice(1)}
                           </span>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-700">
+                        <td className="px-5 py-3.5 whitespace-nowrap text-xs font-mono text-muted">
                           {formatDate(user.createdAt)}
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <td className="px-5 py-3.5 whitespace-nowrap text-sm">
                           <select
                             value={user.status}
                             onChange={(e) => updateUserStatus(user._id, e.target.value)}
-                            className="text-sm border-2 border-gray-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-red-500 focus:border-red-500 font-medium text-gray-900 bg-white"
+                            className="text-xs font-mono uppercase tracking-wider bg-base border border-line text-floodlight px-3 py-2 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
                           >
                             <option value="pending">Pending</option>
                             <option value="active">Active</option>
@@ -421,8 +440,9 @@ const AdminUsers = () => {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={5} className="px-6 py-8 text-center text-gray-600 font-medium">
-                        No users found
+                      <td colSpan={5} className="px-5 py-12 text-center">
+                        <div className="text-muted font-mono text-xs uppercase tracking-[0.22em]">No users found</div>
+                        <div className="mt-2 text-floodlight/60 text-sm">Try widening the filters</div>
                       </td>
                     </tr>
                   )}

@@ -156,72 +156,98 @@ const AdminBookings = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-base text-floodlight">
       <Head>
-        <title>Bookings Management - TeamUp India Admin</title>
+        <title>Bookings — PlayIndia Admin</title>
         <meta name="description" content="Manage all platform bookings" />
       </Head>
 
       <AdminNav adminInfo={adminInfo} />
 
-      <div className="max-w-7xl mx-auto py-8 px-6">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Bookings Management</h1>
-          <p className="text-gray-600">Manage and monitor all coach bookings</p>
+      <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
+        {/* Page header */}
+        <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ bookings · operator view</div>
+            <h1 className="display text-floodlight text-5xl lg:text-6xl">Session board.</h1>
+            <p className="mt-3 text-floodlight/70 text-base">Monitor and direct every coach booking on the network.</p>
+          </div>
+          <button
+            onClick={fetchBookings}
+            disabled={loading}
+            className="btn-ghost !py-2.5 !px-4 text-xs disabled:opacity-50"
+          >
+            <svg viewBox="0 0 24 24" className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5" />
+            </svg>
+            Refresh
+          </button>
         </div>
 
         {error && (
-          <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
-            <span className="block sm:inline">{error}</span>
-            <button onClick={fetchBookings} className="ml-4 text-red-800 underline">Retry</button>
+          <div role="alert" className="mb-8 flex gap-3 rounded-lg border border-saffron/40 bg-saffron/10 px-5 py-4 text-sm text-floodlight">
+            <svg viewBox="0 0 20 20" className="w-5 h-5 mt-0.5 flex-shrink-0 text-saffron" fill="currentColor">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM10 6v5M10 14v.01" clipRule="evenodd" />
+            </svg>
+            <div className="flex-1">
+              <p className="font-display uppercase text-xs tracking-wider text-saffron mb-1">Network error</p>
+              <p>{error}</p>
+            </div>
+            <button onClick={fetchBookings} className="link-athletic text-saffron flex-shrink-0">Retry →</button>
           </div>
         )}
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-gray-700">Total</h3>
-            <p className="text-3xl font-bold text-gray-900">{stats.total}</p>
+        {/* Scoreboard */}
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line rounded-2xl overflow-hidden mb-10">
+          <div className="relative bg-base p-6">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S01 · total</div>
+            <div className="mt-4 font-display tnum text-3xl lg:text-4xl leading-none text-floodlight">{stats.total}</div>
+            <div className="mt-3 text-floodlight/75 text-sm">All bookings</div>
           </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-gray-700">Pending</h3>
-            <p className="text-3xl font-bold text-yellow-600">{stats.pending}</p>
+          <div className="relative bg-base p-6">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S02 · pending</div>
+            <div className={`mt-4 font-display tnum text-3xl lg:text-4xl leading-none ${stats.pending > 0 ? 'text-saffron' : 'text-floodlight'}`}>{stats.pending}</div>
+            <div className="mt-3 text-floodlight/75 text-sm">Awaiting</div>
           </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-gray-700">Confirmed</h3>
-            <p className="text-3xl font-bold text-blue-600">{stats.confirmed}</p>
+          <div className="relative bg-base p-6">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S03 · confirmed</div>
+            <div className="mt-4 font-display tnum text-3xl lg:text-4xl leading-none text-lime">{stats.confirmed}</div>
+            <div className="mt-3 text-floodlight/75 text-sm">Confirmed</div>
           </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-gray-700">Completed</h3>
-            <p className="text-3xl font-bold text-green-600">{stats.completed}</p>
+          <div className="relative bg-base p-6">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S04 · completed</div>
+            <div className="mt-4 font-display tnum text-3xl lg:text-4xl leading-none text-floodlight">{stats.completed}</div>
+            <div className="mt-3 text-floodlight/75 text-sm">Played</div>
           </div>
-          <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-lg font-semibold text-gray-700">Cancelled</h3>
-            <p className="text-3xl font-bold text-red-600">{stats.cancelled}</p>
+          <div className="relative bg-base p-6">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S05 · cancelled</div>
+            <div className="mt-4 font-display tnum text-3xl lg:text-4xl leading-none text-saffron">{stats.cancelled}</div>
+            <div className="mt-3 text-floodlight/75 text-sm">Cancelled</div>
           </div>
         </div>
 
         {/* Filters */}
-        <div className="bg-white p-4 rounded-lg shadow-md mb-6">
+        <div className="card p-6 mb-6">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-4">/ filters</div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Search</label>
+              <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Search</label>
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search by user, coach, or booking ID"
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                placeholder="User, coach or booking ID"
+                className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Status</label>
+              <label className="block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Status</label>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
               >
-                <option value="all">All Status</option>
+                <option value="all">All status</option>
                 <option value="pending">Pending</option>
                 <option value="confirmed">Confirmed</option>
                 <option value="completed">Completed</option>
@@ -232,7 +258,7 @@ const AdminBookings = () => {
             <div className="flex items-end">
               <button
                 onClick={fetchBookings}
-                className="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg transition duration-300"
+                className="btn-lime w-full justify-center"
               >
                 Refresh
               </button>
@@ -241,57 +267,59 @@ const AdminBookings = () => {
         </div>
 
         {loading ? (
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
-            <p className="mt-4 text-gray-600">Loading bookings...</p>
+          <div className="border border-line rounded-2xl py-20 text-center">
+            <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+            <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Loading bookings…</p>
           </div>
         ) : (
-          <div className="bg-white rounded-lg shadow-md overflow-hidden">
+          <div className="card overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Booking ID</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Coach</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Schedule</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+              <table className="min-w-full">
+                <thead>
+                  <tr className="border-b border-line">
+                    {['Booking ID', 'User', 'Coach', 'Schedule', 'Amount', 'Status', 'Actions'].map((h) => (
+                      <th key={h} className="px-5 py-3 text-left text-[10px] font-mono uppercase tracking-[0.22em] text-muted">{h}</th>
+                    ))}
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody>
                   {filteredBookings.length > 0 ? (
                     filteredBookings.map((booking) => (
-                      <tr key={booking._id}>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                          {booking._id.substring(0, 8)}...
+                      <tr key={booking._id} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
+                        <td className="px-5 py-3.5 whitespace-nowrap text-xs font-mono text-lime">
+                          {booking._id.substring(0, 8)}…
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="text-sm font-medium text-gray-900">{booking.userId?.name || 'N/A'}</div>
-                          <div className="text-sm text-gray-500">{booking.userId?.email || ''}</div>
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          <div className="text-sm font-semibold text-floodlight">{booking.userId?.name || 'N/A'}</div>
+                          <div className="text-xs font-mono text-muted">{booking.userId?.email || ''}</div>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="text-sm font-medium text-gray-900">{booking.coachId?.name || 'N/A'}</div>
-                          <div className="text-sm text-gray-500">{booking.coachId?.email || ''}</div>
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          <div className="text-sm font-semibold text-floodlight">{booking.coachId?.name || 'N/A'}</div>
+                          <div className="text-xs font-mono text-muted">{booking.coachId?.email || ''}</div>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <td className="px-5 py-3.5 whitespace-nowrap text-xs font-mono text-muted">
                           {booking.schedule?.date ? formatDate(booking.schedule.date) : 'N/A'}
-                          {booking.schedule?.time && ` at ${booking.schedule.time}`}
+                          {booking.schedule?.time && ` · ${booking.schedule.time}`}
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                        <td className="px-5 py-3.5 whitespace-nowrap font-display tnum text-floodlight">
                           ₹{booking.totalAmount || 0}
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusColor(booking.status)}`}>
+                        <td className="px-5 py-3.5 whitespace-nowrap">
+                          <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
+                            booking.status === 'confirmed' || booking.status === 'completed' ? 'border-lime/40 text-lime bg-lime/10' :
+                            booking.status === 'pending' ? 'border-saffron/40 text-saffron bg-saffron/10' :
+                            booking.status === 'cancelled' || booking.status === 'rejected' ? 'border-saffron/40 text-saffron bg-saffron/10' :
+                            'border-line text-muted'
+                          }`}>
+                            <span className="w-1 h-1 rounded-full bg-current" />
                             {booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
                           </span>
                         </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <td className="px-5 py-3.5 whitespace-nowrap text-sm">
                           <select
                             value={booking.status}
                             onChange={(e) => updateBookingStatus(booking._id, e.target.value)}
-                            className="text-sm border border-gray-300 rounded px-2 py-1 focus:ring-2 focus:ring-red-500 focus:border-red-500"
+                            className="text-xs font-mono uppercase tracking-wider bg-base border border-line text-floodlight px-3 py-2 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
                           >
                             <option value="pending">Pending</option>
                             <option value="confirmed">Confirmed</option>
@@ -304,8 +332,9 @@ const AdminBookings = () => {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={7} className="px-6 py-4 text-center text-gray-500">
-                        No bookings found
+                      <td colSpan={7} className="px-5 py-12 text-center">
+                        <div className="text-muted font-mono text-xs uppercase tracking-[0.22em]">No bookings found</div>
+                        <div className="mt-2 text-floodlight/60 text-sm">New bookings will appear here as they happen</div>
                       </td>
                     </tr>
                   )}
