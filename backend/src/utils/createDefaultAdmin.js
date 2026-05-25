@@ -26,8 +26,8 @@ async function createDefaultAdmin() {
       role: 'super_admin',
       status: 'active',
       performance: {
-        rating: 0, // Will use default 0 (now allowed)
-        satisfaction: 0 // Will use default 0 (now allowed)
+        rating: 5,        // min:1 in schema — start at 5
+        satisfaction: 5,  // min:1 in schema — start at 5
       },
       permissions: {
         users: {

@@ -373,12 +373,13 @@ const Field: React.FC<{
 );
 
 // Demo credentials shown on the login card so anyone can try every role
-// without needing to register. Seed script must keep these accounts active.
+// without needing to register. Seed uses one shared password for all roles
+// so we keep the same password literal across cards.
 const DEMO_ACCOUNTS = [
-  { role: 'Player',   email: 'aarav@playindia.com',   password: 'Player@2026',   panel: '/player/profile' },
-  { role: 'Coach',    email: 'ravi@playindia.com',    password: 'Coach@2026',    panel: '/coach' },
-  { role: 'Store',    email: 'bandra@playindia.com',  password: 'Store@2026',    panel: '/store' },
-  { role: 'Delivery', email: 'kabir@playindia.com',   password: 'Delivery@2026', panel: '/delivery' },
+  { role: 'Player',   email: 'aarav@playindia.com',   password: 'Player@2026', panel: '/player/profile' },
+  { role: 'Coach',    email: 'ravi@playindia.com',    password: 'Player@2026', panel: '/coach' },
+  { role: 'Store',    email: 'bandra@playindia.com',  password: 'Player@2026', panel: '/store' },
+  { role: 'Delivery', email: 'kabir@playindia.com',   password: 'Player@2026', panel: '/delivery' },
 ];
 
 const DemoAccountsCard: React.FC<{ onPick: (email: string, password: string) => void }> = ({ onPick }) => (
