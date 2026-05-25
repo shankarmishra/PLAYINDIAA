@@ -3,6 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ApiService } from '../../utils/api';
+import CoachLayout from '../../components/CoachLayout';
 
 interface DashboardData {
  coach: any;
@@ -170,20 +171,20 @@ const CoachDashboard = () => {
 
  if (loading) {
  return (
- <CoachShell>
+ <CoachLayout title="Coach panel — PlayIndia">
  <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
  <div className="border border-line rounded-2xl py-20 text-center">
  <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
  <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Spinning up your coaching desk…</p>
  </div>
  </div>
- </CoachShell>
+ </CoachLayout>
  );
  }
 
  if (error) {
  return (
- <CoachShell>
+ <CoachLayout title="Coach panel — PlayIndia">
  <div className="max-w-3xl mx-auto px-5 lg:px-8 py-16">
  <div className="card p-8 lg:p-10">
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ coach · error</div>
@@ -192,12 +193,12 @@ const CoachDashboard = () => {
  <Link href="/login" className="btn-lime">Go to login</Link>
  </div>
  </div>
- </CoachShell>
+ </CoachLayout>
  );
  }
 
  return (
- <CoachShell>
+ <CoachLayout title="Coach panel — PlayIndia">
  <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
  {/* Header */}
  <div className="mb-10">
@@ -356,7 +357,7 @@ const CoachDashboard = () => {
  </div>
  )}
  </div>
- </CoachShell>
+ </CoachLayout>
  );
 };
 
