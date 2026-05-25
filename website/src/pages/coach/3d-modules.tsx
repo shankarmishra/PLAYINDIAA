@@ -1,35 +1,21 @@
 import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import Layout from '../../components/Layout';
+import CoachLayout from '../../components/CoachLayout';
 
 const Coach3DModulesPage = () => {
   return (
-    <Layout title="3D Modules - TeamUp India Coach" description="Access 3D sports training modules for coaching">
+    <CoachLayout title="3D Modules - TeamUp India Coach" description="Access 3D sports training modules for coaching">
       <Head>
         <title>3D Modules - TeamUp India Coach</title>
         <meta name="description" content="Access 3D sports training modules for coaching" />
       </Head>
 
-      {/* Coach Navigation */}
-      <nav className="bg-gray-900 text-white py-4 px-6 flex justify-between items-center">
-        <div className="text-xl font-bold text-red-400">TeamUp India Coach</div>
-        <div className="flex space-x-6">
-          <Link href="/coach" className="hover:text-red-400">Dashboard</Link>
-          <Link href="/coach/availability" className="hover:text-red-400">Availability</Link>
-          <Link href="/coach/bookings" className="hover:text-red-400">Bookings</Link>
-          <Link href="/coach/tournaments" className="hover:text-red-400">Tournaments</Link>
-          <Link href="/coach/earnings" className="hover:text-red-400">Earnings</Link>
-          <Link href="/coach/3d-modules" className="hover:text-red-400 font-medium underline">3D Modules</Link>
-          <Link href="/profile" className="hover:text-red-400">Profile</Link>
-          <Link href="/logout" className="hover:text-red-400">Logout</Link>
-        </div>
-      </nav>
-
-      <div className="max-w-7xl mx-auto py-8 px-6">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">3D Sports Training Modules</h1>
-          <p className="text-gray-600">Enhance your coaching with immersive 3D sports training tools</p>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ coach · 3d modules</div>
+          <h1 className="display text-floodlight text-3xl lg:text-5xl">Immersive training.</h1>
+          <p className="mt-3 text-floodlight/70 max-w-xl">3D sports training tools to enhance your coaching.</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
@@ -252,7 +238,7 @@ const Coach3DModulesPage = () => {
           </div>
         </div>
       </div>
-    </Layout>
+    </CoachLayout>
   );
 };
 

@@ -23,38 +23,7 @@ const CoachEarningsPage = () => {
  ];
 
  return (
- <CoachLayout title="Coach Earnings Dashboard - TeamUp India" description="Track your earnings and payouts as a coach">
- <Head>
- <title>Coach Earnings Dashboard - TeamUp India</title>
- <meta name="description" content="Track your earnings and payouts as a coach" />
- </Head>
-
- <div className="min-h-screen bg-base text-floodlight">
- {/* Coach top bar */}
- <header className="sticky top-0 z-40 border-b border-line bg-base/85 backdrop-blur-md">
- <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-3.5 flex items-center gap-6">
- <Link href="/coach" className="flex items-center gap-2.5">
- <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron">/ coach</span>
- <span className="font-display text-floodlight text-lg leading-none">PlayIndia</span>
- </Link>
- <nav className="flex items-center gap-1 ml-4 flex-1 overflow-x-auto -mx-1 px-1">
- {NAV_LINKS.map((l) => (
- <Link
- key={l.href}
- href={l.href}
- className={`flex-shrink-0 px-3 py-2 text-xs font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
- l.active
- ? 'text-base bg-saffron'
- : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
- }`}
- >
- {l.label}
- </Link>
- ))}
- </nav>
- </div>
- </header>
-
+ <CoachLayout title="Earnings — PlayIndia Coach" description="Track your earnings and payouts">
  <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
  {/* Header */}
  <div className="mb-10">
@@ -293,7 +262,6 @@ const CoachEarningsPage = () => {
  </div>
  </div>
  )}
- </div>
  </div>
  </CoachLayout>
  );

@@ -1,34 +1,24 @@
 import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import Layout from '../../components/Layout';
+import CoachLayout from '../../components/CoachLayout';
 
 const CoachTournamentsPage = () => {
  const [activeTab, setActiveTab] = useState('my-tournaments');
 
  return (
- <Layout title="Coach Tournaments - TeamUp India" description="Create and manage sports tournaments as a coach">
+ <CoachLayout title="Coach Tournaments - TeamUp India" description="Create and manage sports tournaments as a coach">
  <Head>
  <title>Coach Tournaments - TeamUp India</title>
  <meta name="description" content="Create and manage sports tournaments as a coach" />
  </Head>
 
- {/* Coach Navigation */}
- <nav className="bg-gray-900 text-white py-4 px-6 flex justify-between items-center">
- <div className="text-xl font-bold text-red-400">TeamUp India Coach Portal</div>
- <div className="flex space-x-6">
- <Link href="/coach" className="hover:text-red-400">Dashboard</Link>
- <Link href="/coach/bookings" className="hover:text-red-400">Bookings</Link>
- <Link href="/coach/tournaments" className="hover:text-red-400 font-medium underline">Tournaments</Link>
- <Link href="/profile" className="hover:text-red-400">Profile</Link>
- <Link href="/logout" className="hover:text-red-400">Logout</Link>
- </div>
- </nav>
-
- <div className="max-w-7xl mx-auto py-8 px-6">
+ <div className="bg-base min-h-screen">
+ <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
  <div className="mb-8">
- <h1 className="text-3xl font-bold text-gray-900">Tournament Management</h1>
- <p className="text-gray-600">Create and manage sports tournaments for your students</p>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ coach · tournaments</div>
+ <h1 className="display text-floodlight text-3xl lg:text-5xl">Tournament desk.</h1>
+ <p className="mt-3 text-floodlight/70 max-w-xl">Create and manage sports tournaments for your students.</p>
  </div>
 
  {/* Tab Navigation */}
@@ -300,7 +290,8 @@ const CoachTournamentsPage = () => {
  </div>
  )}
  </div>
- </Layout>
+ </div>
+ </CoachLayout>
  );
 };
 
