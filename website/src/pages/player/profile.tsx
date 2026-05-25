@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import { BACKEND_API_URL } from '../../config/constants';
 
 const RECENT_MATCHES = [
  { sport: 'Cricket', venue: 'Marine Lines Maidan', date: '24 May · 7 PM', squad: 'With Aman, Rohan + 5', result: 'Won' },
@@ -31,13 +32,47 @@ const PlayerProfile: React.FC = () => {
  });
 
  useEffect(() => {
+ // Hydrate from localStorage first for instant paint
  try {
  const stored = typeof window !== 'undefined' ? localStorage.getItem('user') : null;
  if (stored) {
  const u = JSON.parse(stored);
- setUser((prev: any) => ({ ...prev, name: u.name || prev.name, city: u.profile?.city || prev.city }));
+ setUser((prev: any) => ({
+ ...prev,
+ name: u.name || prev.name,
+ email: u.email,
+ city: u.profile?.city || u.preferences?.city || prev.city,
+ level: u.level || prev.level,
+ trustScore: typeof u.trustScore === 'number' ? u.trustScore : prev.trustScore,
+ kycVerified: !!(u.verification?.email?.verified || u.verification?.mobile?.verified),
+ walletBalance: typeof u.walletBalance === 'number' ? u.walletBalance : prev.walletBalance,
+ sports: u.preferences?.favoriteGames?.length ? u.preferences.favoriteGames.map((s: string) => s[0].toUpperCase() + s.slice(1)) : prev.sports,
+ }));
  }
  } catch { /* keep defaults */ }
+
+ // Then refresh from /api/auth/me
+ const token = typeof window !== 'undefined' ? localStorage.getItem('userToken') : null;
+ if (!token) return;
+ fetch(`${BACKEND_API_URL}/api/auth/me`, { headers: { Authorization: `Bearer ${token}` } })
+ .then((r) => (r.ok ? r.json() : null))
+ .then((res) => {
+ if (!res?.success || !res.user) return;
+ const u = res.user;
+ setUser((prev: any) => ({
+ ...prev,
+ name: u.name || prev.name,
+ email: u.email || prev.email,
+ city: u.profile?.city || u.preferences?.city || prev.city,
+ level: u.level || prev.level,
+ trustScore: typeof u.trustScore === 'number' ? u.trustScore : prev.trustScore,
+ kycVerified: !!(u.verification?.email?.verified || u.verification?.mobile?.verified),
+ walletBalance: typeof u.walletBalance === 'number' ? u.walletBalance : prev.walletBalance,
+ sports: u.preferences?.favoriteGames?.length ? u.preferences.favoriteGames.map((s: string) => s[0].toUpperCase() + s.slice(1)) : prev.sports,
+ }));
+ try { localStorage.setItem('user', JSON.stringify(u)); } catch { /* ignore */ }
+ })
+ .catch(() => { /* offline — keep cached */ });
  }, []);
 
  return (
