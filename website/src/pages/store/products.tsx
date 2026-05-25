@@ -389,7 +389,7 @@ const StoreProducts = () => {
  )}
  <span className={`absolute top-3 right-3 inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border backdrop-blur-md ${
  product.availability.isActive
- ? 'border-lime/40 text-lime bg-lime/15'
+ ? 'border-saffron/40 text-saffron bg-saffron/15'
  : 'border-line text-muted bg-base/60'
  }`}>
  <span className="w-1 h-1 rounded-full bg-current" />
@@ -433,7 +433,7 @@ const StoreProducts = () => {
  className={`px-3 py-2 rounded-full text-[10px] font-mono uppercase tracking-[0.18em] border transition-colors ${
  product.availability.isActive
  ? 'border-line text-floodlight hover:border-saffron hover:text-saffron'
- : 'border-lime/50 text-lime hover:bg-lime/10'
+ : 'border-saffron/50 text-saffron hover:bg-saffron/10'
  }`}
  >
  {product.availability.isActive ? 'Pause' : 'Go live'}

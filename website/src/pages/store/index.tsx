@@ -576,7 +576,7 @@ const StoreDashboard = () => {
  {s.value}
  </div>
  <div className="mt-3 text-floodlight/75 text-sm">{s.label}</div>
- <div className={`mt-5 h-px bg-line transition-colors ${s.tone === 'saffron' ? 'group-hover:bg-saffron' : 'group-hover:bg-lime'}`} />
+ <div className={`mt-5 h-px bg-line transition-colors ${s.tone === 'saffron' ? 'group-hover:bg-saffron' : 'group-hover:bg-saffron'}`} />
  </div>
  ))}
  </div>
@@ -637,9 +637,9 @@ const StoreDashboard = () => {
  <td className="px-5 py-3.5 text-sm font-display tnum text-floodlight">{order.totalAmount?.toLocaleString() || '0'}</td>
  <td className="px-5 py-3.5">
  <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
- order.status === 'delivered' ? 'border-lime/40 text-lime bg-lime/10' :
+ order.status === 'delivered' ? 'border-saffron/40 text-saffron bg-saffron/10' :
  order.status === 'processing' ? 'border-saffron/40 text-saffron bg-saffron/10' :
- order.status === 'shipped' ? 'border-lime/40 text-lime bg-lime/10' :
+ order.status === 'shipped' ? 'border-saffron/40 text-saffron bg-saffron/10' :
  'border-line text-floodlight bg-surface-2/40'
  }`}>
  <span className="w-1 h-1 rounded-full bg-current" />

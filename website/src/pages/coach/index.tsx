@@ -118,7 +118,7 @@ const CoachDashboard = () => {
  <header className="sticky top-0 z-40 border-b border-line bg-base/85 backdrop-blur-md">
  <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-3.5 flex items-center gap-6">
  <Link href="/coach" className="flex items-center gap-2.5">
- <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">/ coach</span>
+ <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron">/ coach</span>
  <span className="font-display text-floodlight text-lg leading-none">PlayIndia</span>
  </Link>
  <nav className="hidden lg:flex items-center gap-1 ml-4 flex-1">
@@ -129,7 +129,7 @@ const CoachDashboard = () => {
  key={l.href}
  href={l.href}
  className={`px-3 py-2 text-xs font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
- active ? 'text-base bg-lime' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
+ active ? 'text-base bg-saffron' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
  }`}
  >
  {l.label}
@@ -145,7 +145,7 @@ const CoachDashboard = () => {
  key={l.href}
  href={l.href}
  className={`flex-shrink-0 px-3 py-1.5 text-[10px] font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
- active ? 'text-base bg-lime' : 'text-floodlight/70 bg-surface-2/40'
+ active ? 'text-base bg-saffron' : 'text-floodlight/70 bg-surface-2/40'
  }`}
  >
  {l.label}
@@ -155,7 +155,7 @@ const CoachDashboard = () => {
  </nav>
  <button
  onClick={handleLogout}
- className="hidden md:inline-flex items-center gap-2 px-3 py-2 rounded-full border border-line text-xs font-mono uppercase tracking-[0.18em] text-floodlight/80 hover:border-lime hover:text-lime transition-colors"
+ className="hidden md:inline-flex items-center gap-2 px-3 py-2 rounded-full border border-line text-xs font-mono uppercase tracking-[0.18em] text-floodlight/80 hover:border-saffron hover:text-saffron transition-colors"
  >
  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2">
  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
@@ -173,7 +173,7 @@ const CoachDashboard = () => {
  <CoachShell>
  <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
  <div className="border border-line rounded-2xl py-20 text-center">
- <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+ <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
  <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Spinning up your coaching desk…</p>
  </div>
  </div>
@@ -186,7 +186,7 @@ const CoachDashboard = () => {
  <CoachShell>
  <div className="max-w-3xl mx-auto px-5 lg:px-8 py-16">
  <div className="card p-8 lg:p-10">
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ coach · error</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ coach · error</div>
  <h2 className="display text-floodlight text-3xl mb-4">Couldn’t load the dashboard.</h2>
  <p className="mb-6 text-floodlight/70 text-sm">{error}</p>
  <Link href="/login" className="btn-lime">Go to login</Link>
@@ -201,7 +201,7 @@ const CoachDashboard = () => {
  <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
  {/* Header */}
  <div className="mb-10">
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ coach · dashboard</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ coach · dashboard</div>
  <h1 className="display text-floodlight text-5xl lg:text-6xl">
  Welcome back, {user?.name?.split(' ')[0] || 'Coach'}.
  </h1>
@@ -222,11 +222,11 @@ const CoachDashboard = () => {
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
  {s.idx} · {s.sub}
  </div>
- <div className={`mt-4 font-display tnum text-4xl lg:text-5xl leading-none ${s.tone === 'lime' ? 'text-lime' : 'text-floodlight'}`}>
+ <div className={`mt-4 font-display tnum text-4xl lg:text-5xl leading-none ${s.tone === 'lime' ? 'text-saffron' : 'text-floodlight'}`}>
  {s.value}
  </div>
  <div className="mt-3 text-floodlight/75 text-sm">{s.label}</div>
- <div className={`mt-5 h-px bg-line transition-colors ${s.tone === 'lime' ? 'group-hover:bg-lime' : 'group-hover:bg-lime'}`} />
+ <div className={`mt-5 h-px bg-line transition-colors ${s.tone === 'lime' ? 'group-hover:bg-saffron' : 'group-hover:bg-saffron'}`} />
  </div>
  ))}
  </div>
@@ -241,7 +241,7 @@ const CoachDashboard = () => {
  { href: '/coach/earnings', label: 'Withdraw earnings', icon: 'M12 1v22M5 8h11.5a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h12' },
  ].map((a) => (
  <Link key={a.href} href={a.href} className="card p-5 group">
- <svg viewBox="0 0 24 24" className="w-6 h-6 text-lime group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" strokeWidth="1.8">
+ <svg viewBox="0 0 24 24" className="w-6 h-6 text-saffron group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" strokeWidth="1.8">
  <path d={a.icon} />
  </svg>
  <div className="mt-3 font-display text-floodlight text-base">{a.label}</div>
@@ -258,7 +258,7 @@ const CoachDashboard = () => {
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ live bookings</div>
  <h2 className="mt-1 font-display text-floodlight text-2xl">Recent bookings</h2>
  </div>
- <Link href="/coach/bookings" className="link-athletic text-lime">View all →</Link>
+ <Link href="/coach/bookings" className="link-athletic text-saffron">View all →</Link>
  </div>
  <div className="card overflow-hidden">
  {recentBookings.length > 0 ? (
@@ -282,9 +282,9 @@ const CoachDashboard = () => {
  </td>
  <td className="px-5 py-3.5">
  <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
- booking.status === 'confirmed' ? 'border-lime/40 text-lime bg-lime/10' :
+ booking.status === 'confirmed' ? 'border-saffron/40 text-saffron bg-saffron/10' :
  booking.status === 'pending' ? 'border-saffron/40 text-saffron bg-saffron/10' :
- booking.status === 'completed' ? 'border-lime/30 text-lime bg-lime/5' :
+ booking.status === 'completed' ? 'border-saffron/30 text-saffron bg-saffron/5' :
  'border-line text-floodlight bg-surface-2/40'
  }`}>
  <span className="w-1 h-1 rounded-full bg-current" />
@@ -292,7 +292,7 @@ const CoachDashboard = () => {
  </span>
  </td>
  <td className="px-5 py-3.5 text-right">
- <Link href={`/coach/bookings/${booking._id}`} className="link-athletic text-lime">Open →</Link>
+ <Link href={`/coach/bookings/${booking._id}`} className="link-athletic text-saffron">Open →</Link>
  </td>
  </tr>
  ))}
@@ -303,7 +303,7 @@ const CoachDashboard = () => {
  <div className="px-5 py-14 text-center">
  <div className="text-muted font-mono text-xs uppercase tracking-[0.22em]">No bookings yet</div>
  <p className="mt-2 text-floodlight/60 text-sm">Open your availability and the requests roll in.</p>
- <Link href="/coach/availability" className="mt-5 inline-flex link-athletic text-lime">
+ <Link href="/coach/availability" className="mt-5 inline-flex link-athletic text-saffron">
  Set availability →
  </Link>
  </div>
@@ -319,7 +319,7 @@ const CoachDashboard = () => {
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ next up</div>
  <h2 className="mt-1 font-display text-floodlight text-2xl">Upcoming bookings</h2>
  </div>
- <Link href="/coach/bookings" className="link-athletic text-lime">View all →</Link>
+ <Link href="/coach/bookings" className="link-athletic text-saffron">View all →</Link>
  </div>
  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
  {upcomingBookings.slice(0, 3).map((booking: any) => (
@@ -341,14 +341,14 @@ const CoachDashboard = () => {
  </div>
  <div className="mt-5 flex justify-between items-center">
  <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
- booking.status === 'confirmed' ? 'border-lime/40 text-lime bg-lime/10' :
+ booking.status === 'confirmed' ? 'border-saffron/40 text-saffron bg-saffron/10' :
  booking.status === 'pending' ? 'border-saffron/40 text-saffron bg-saffron/10' :
  'border-line text-floodlight bg-surface-2/40'
  }`}>
  <span className="w-1 h-1 rounded-full bg-current" />
  {booking.status || 'Pending'}
  </span>
- <Link href={`/coach/bookings/${booking._id}`} className="link-athletic text-lime">Manage →</Link>
+ <Link href={`/coach/bookings/${booking._id}`} className="link-athletic text-saffron">Manage →</Link>
  </div>
  </div>
  ))}

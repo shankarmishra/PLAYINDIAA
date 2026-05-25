@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import Layout from '../../components/Layout';
+import CoachLayout from '../../components/CoachLayout';
 
 const CoachEarningsPage = () => {
  const [activeTab, setActiveTab] = useState('overview');
@@ -23,7 +23,7 @@ const CoachEarningsPage = () => {
  ];
 
  return (
- <Layout title="Coach Earnings Dashboard - TeamUp India" description="Track your earnings and payouts as a coach">
+ <CoachLayout title="Coach Earnings Dashboard - TeamUp India" description="Track your earnings and payouts as a coach">
  <Head>
  <title>Coach Earnings Dashboard - TeamUp India</title>
  <meta name="description" content="Track your earnings and payouts as a coach" />
@@ -34,7 +34,7 @@ const CoachEarningsPage = () => {
  <header className="sticky top-0 z-40 border-b border-line bg-base/85 backdrop-blur-md">
  <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-3.5 flex items-center gap-6">
  <Link href="/coach" className="flex items-center gap-2.5">
- <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">/ coach</span>
+ <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron">/ coach</span>
  <span className="font-display text-floodlight text-lg leading-none">PlayIndia</span>
  </Link>
  <nav className="flex items-center gap-1 ml-4 flex-1 overflow-x-auto -mx-1 px-1">
@@ -44,7 +44,7 @@ const CoachEarningsPage = () => {
  href={l.href}
  className={`flex-shrink-0 px-3 py-2 text-xs font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
  l.active
- ? 'text-base bg-lime'
+ ? 'text-base bg-saffron'
  : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
  }`}
  >
@@ -58,7 +58,7 @@ const CoachEarningsPage = () => {
  <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
  {/* Header */}
  <div className="mb-10">
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ coach · earnings</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ coach · earnings</div>
  <h1 className="display text-floodlight text-5xl lg:text-6xl">Money in.</h1>
  <p className="mt-3 text-floodlight/70 max-w-xl">
  Track payouts, sessions, and the channels paying you the most.
@@ -78,12 +78,12 @@ const CoachEarningsPage = () => {
  {s.idx} · {s.sub}
  </div>
  <div className={`mt-4 font-display tnum text-4xl lg:text-5xl leading-none ${
- s.tone === 'lime' ? 'text-lime' : s.tone === 'saffron' ? 'text-saffron' : 'text-floodlight'
+ s.tone === 'lime' ? 'text-saffron' : s.tone === 'saffron' ? 'text-saffron' : 'text-floodlight'
  }`}>
  {s.value}
  </div>
  <div className="mt-3 text-floodlight/75 text-sm">{s.label}</div>
- <div className="mt-5 h-px bg-line group-hover:bg-lime transition-colors" />
+ <div className="mt-5 h-px bg-line group-hover:bg-saffron transition-colors" />
  </div>
  ))}
  </div>
@@ -97,8 +97,8 @@ const CoachEarningsPage = () => {
  onClick={() => setActiveTab(t.id)}
  className={`flex-shrink-0 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] transition-colors border ${
  activeTab === t.id
- ? 'bg-lime text-base border-lime'
- : 'bg-base text-floodlight/80 border-line hover:border-lime/60'
+ ? 'bg-saffron text-base border-saffron'
+ : 'bg-base text-floodlight/80 border-line hover:border-saffron/60'
  }`}
  >
  {t.label}
@@ -108,7 +108,7 @@ const CoachEarningsPage = () => {
  <select
  value={dateRange}
  onChange={(e) => setDateRange(e.target.value)}
- className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors"
+ className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-saffron transition-colors"
  >
  <option value="today">Today</option>
  <option value="this-week">This week</option>
@@ -148,7 +148,7 @@ const CoachEarningsPage = () => {
  <div className="text-sm text-floodlight">{row.label}</div>
  <div className="text-xs font-mono text-muted mt-0.5">{row.sub}</div>
  </div>
- <div className="font-display tnum text-lime text-lg">{row.value}</div>
+ <div className="font-display tnum text-saffron text-lg">{row.value}</div>
  </div>
  ))}
  </div>
@@ -217,7 +217,7 @@ const CoachEarningsPage = () => {
  <td className="px-5 py-3.5 text-sm font-display tnum text-floodlight">{row.amt}</td>
  <td className="px-5 py-3.5 text-sm text-floodlight">{row.method}</td>
  <td className="px-5 py-3.5">
- <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border border-lime/40 text-lime bg-lime/10">
+ <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border border-saffron/40 text-saffron bg-saffron/10">
  <span className="w-1 h-1 rounded-full bg-current" />
  Completed
  </span>
@@ -283,7 +283,7 @@ const CoachEarningsPage = () => {
  ].map((m) => (
  <div key={m.idx} className="bg-base p-6 text-center">
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{m.idx}</div>
- <div className={`mt-3 font-display tnum text-4xl ${m.tone === 'lime' ? 'text-lime' : 'text-floodlight'}`}>
+ <div className={`mt-3 font-display tnum text-4xl ${m.tone === 'lime' ? 'text-saffron' : 'text-floodlight'}`}>
  {m.value}
  </div>
  <div className="mt-2 text-floodlight/70 text-sm">{m.label}</div>
@@ -295,7 +295,7 @@ const CoachEarningsPage = () => {
  )}
  </div>
  </div>
- </Layout>
+ </CoachLayout>
  );
 };
 

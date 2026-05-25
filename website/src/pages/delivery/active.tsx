@@ -41,7 +41,7 @@ const DELIVERIES = [
 const statusClass = (s: string) => {
  if (s === 'On the way') return 'border-saffron/40 text-saffron bg-saffron/10';
  if (s === 'Pending pickup') return 'border-saffron/40 text-saffron bg-saffron/10';
- if (s === 'Delivered') return 'border-lime/40 text-lime bg-lime/10';
+ if (s === 'Delivered') return 'border-saffron/40 text-saffron bg-saffron/10';
  return 'border-line text-floodlight bg-surface-2/40';
 };
 
@@ -99,7 +99,7 @@ export default function DeliveryActive() {
  </div>
  <div className="mt-5 flex flex-wrap justify-between gap-3 pt-4 border-t border-line">
  <div className="flex flex-wrap gap-2">
- <button className="px-3.5 py-2 rounded-full text-[10px] font-mono uppercase tracking-[0.18em] border border-lime/40 text-lime hover:bg-lime/10 transition-colors">
+ <button className="px-3.5 py-2 rounded-full text-[10px] font-mono uppercase tracking-[0.18em] border border-saffron/40 text-saffron hover:bg-saffron/10 transition-colors">
  {d.primaryAction}
  </button>
  <button className="px-3.5 py-2 rounded-full text-[10px] font-mono uppercase tracking-[0.18em] border border-line text-floodlight hover:border-saffron hover:text-saffron transition-colors">

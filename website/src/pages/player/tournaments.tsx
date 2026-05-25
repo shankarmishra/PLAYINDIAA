@@ -28,9 +28,9 @@ const MINE = [
 ];
 
 const statusClass = (s: string) => {
- if (s === 'Confirmed' || s === 'Open' || s === 'Champion') return 'border-lime/40 text-lime bg-lime/10';
+ if (s === 'Confirmed' || s === 'Open' || s === 'Champion') return 'border-saffron/40 text-saffron bg-saffron/10';
  if (s === 'Pending' || s === 'Ends soon') return 'border-saffron/40 text-saffron bg-saffron/10';
- if (s === 'Upcoming') return 'border-lime/30 text-lime bg-lime/5';
+ if (s === 'Upcoming') return 'border-saffron/30 text-saffron bg-saffron/5';
  return 'border-line text-floodlight bg-surface-2/40';
 };
 
@@ -56,13 +56,13 @@ const PlayerTournamentsPage = () => {
  <header className="sticky top-0 z-40 border-b border-line bg-base/85 backdrop-blur-md">
  <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-3.5 flex items-center gap-6">
  <Link href="/profile" className="flex items-center gap-2.5">
- <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">/ player</span>
+ <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron">/ player</span>
  <span className="font-display text-floodlight text-lg leading-none">PlayIndia</span>
  </Link>
  <nav className="flex items-center gap-1 ml-4 flex-1 overflow-x-auto -mx-1 px-1">
  {NAV_LINKS.map((l) => (
  <Link key={l.label} href={l.href} className={`flex-shrink-0 px-3 py-2 text-xs font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
- l.active ? 'text-base bg-lime' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
+ l.active ? 'text-base bg-saffron' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
  }`}>
  {l.label}
  </Link>
@@ -74,7 +74,7 @@ const PlayerTournamentsPage = () => {
  <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
  {/* Header */}
  <div className="mb-10">
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ player · tournaments</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ player · tournaments</div>
  <h1 className="display text-floodlight text-5xl lg:text-6xl">Get on the bracket.</h1>
  <p className="mt-3 text-floodlight/70 max-w-xl">
  Find tournaments near you, lock in registrations, and track every result.
@@ -94,10 +94,10 @@ const PlayerTournamentsPage = () => {
  placeholder="Search tournaments…"
  value={searchTerm}
  onChange={(e) => setSearchTerm(e.target.value)}
- className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted text-sm focus:outline-none focus:border-lime transition-colors"
+ className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted text-sm focus:outline-none focus:border-saffron transition-colors"
  />
  </div>
- <select className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors">
+ <select className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-saffron transition-colors">
  <option>All sports</option>
  <option>Cricket</option>
  <option>Football</option>
@@ -106,7 +106,7 @@ const PlayerTournamentsPage = () => {
  <option>Basketball</option>
  <option>Volleyball</option>
  </select>
- <select className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors">
+ <select className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-saffron transition-colors">
  <option>All locations</option>
  <option>New Delhi</option>
  <option>Mumbai</option>
@@ -125,8 +125,8 @@ const PlayerTournamentsPage = () => {
  onClick={() => setActiveTab(t.id)}
  className={`flex-shrink-0 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] transition-colors border ${
  activeTab === t.id
- ? 'bg-lime text-base border-lime'
- : 'bg-base text-floodlight/80 border-line hover:border-lime/60'
+ ? 'bg-saffron text-base border-saffron'
+ : 'bg-base text-floodlight/80 border-line hover:border-saffron/60'
  }`}
  >
  {t.label}
@@ -155,7 +155,7 @@ const PlayerTournamentsPage = () => {
  <div className="mt-5 pt-4 border-t border-line flex items-center justify-between">
  <div>
  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">Entry</div>
- <div className="font-display tnum text-lime text-xl">{t.fee}</div>
+ <div className="font-display tnum text-saffron text-xl">{t.fee}</div>
  </div>
  <button className="btn-lime !py-2 !px-4 text-[10px]">Register</button>
  </div>
@@ -218,7 +218,7 @@ const PlayerTournamentsPage = () => {
  {row.result}
  </span>
  </td>
- <td className="px-5 py-3.5 text-sm font-display tnum text-lime">{row.prize}</td>
+ <td className="px-5 py-3.5 text-sm font-display tnum text-saffron">{row.prize}</td>
  </tr>
  ))}
  </tbody>

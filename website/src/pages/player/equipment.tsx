@@ -38,7 +38,7 @@ const CART = [
 ];
 
 const statusClass = (s: string) => {
- if (s === 'Delivered') return 'border-lime/40 text-lime bg-lime/10';
+ if (s === 'Delivered') return 'border-saffron/40 text-saffron bg-saffron/10';
  if (s === 'Shipped' || s === 'Processing') return 'border-saffron/40 text-saffron bg-saffron/10';
  return 'border-line text-floodlight bg-surface-2/40';
 };
@@ -47,7 +47,7 @@ const Stars: React.FC<{ rating: number }> = ({ rating }) => {
  const full = Math.round(rating);
  return (
  <span className="font-mono text-xs">
- <span className="text-lime">{'★'.repeat(full)}</span>
+ <span className="text-saffron">{'★'.repeat(full)}</span>
  <span className="text-muted">{'★'.repeat(5 - full)}</span>
  <span className="ml-1.5 text-muted">({rating.toFixed(1)})</span>
  </span>
@@ -76,13 +76,13 @@ const PlayerEquipmentPage = () => {
  <header className="sticky top-0 z-40 border-b border-line bg-base/85 backdrop-blur-md">
  <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-3.5 flex items-center gap-6">
  <Link href="/profile" className="flex items-center gap-2.5">
- <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">/ player</span>
+ <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron">/ player</span>
  <span className="font-display text-floodlight text-lg leading-none">PlayIndia</span>
  </Link>
  <nav className="flex items-center gap-1 ml-4 flex-1 overflow-x-auto -mx-1 px-1">
  {NAV_LINKS.map((l) => (
  <Link key={l.label} href={l.href} className={`flex-shrink-0 px-3 py-2 text-xs font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
- l.active ? 'text-base bg-lime' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
+ l.active ? 'text-base bg-saffron' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
  }`}>
  {l.label}
  </Link>
@@ -94,7 +94,7 @@ const PlayerEquipmentPage = () => {
  <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
  {/* Header */}
  <div className="mb-10">
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ player · equipment</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ player · equipment</div>
  <h1 className="display text-floodlight text-5xl lg:text-6xl">Gear up.</h1>
  <p className="mt-3 text-floodlight/70 max-w-xl">
  Quality equipment from verified stores, shipped to your door.
@@ -109,8 +109,8 @@ const PlayerEquipmentPage = () => {
  onClick={() => setActiveTab(t.id)}
  className={`flex-shrink-0 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] transition-colors border ${
  activeTab === t.id
- ? 'bg-lime text-base border-lime'
- : 'bg-base text-floodlight/80 border-line hover:border-lime/60'
+ ? 'bg-saffron text-base border-saffron'
+ : 'bg-base text-floodlight/80 border-line hover:border-saffron/60'
  }`}
  >
  {t.label}
@@ -133,13 +133,13 @@ const PlayerEquipmentPage = () => {
  placeholder="Search equipment by name, brand, or sport…"
  value={searchTerm}
  onChange={(e) => setSearchTerm(e.target.value)}
- className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted text-sm focus:outline-none focus:border-lime transition-colors"
+ className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted text-sm focus:outline-none focus:border-saffron transition-colors"
  />
  </div>
  <select
  value={selectedCategory}
  onChange={(e) => setSelectedCategory(e.target.value)}
- className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors"
+ className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-saffron transition-colors"
  >
  <option value="">All categories</option>
  <option value="cricket">Cricket</option>
@@ -150,7 +150,7 @@ const PlayerEquipmentPage = () => {
  <option value="athletic">Athletic wear</option>
  <option value="accessories">Accessories</option>
  </select>
- <select className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors">
+ <select className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-saffron transition-colors">
  <option>Price · Low to high</option>
  <option>Price · High to low</option>
  <option>Top rated</option>
@@ -171,7 +171,7 @@ const PlayerEquipmentPage = () => {
  <p className="text-xs font-mono uppercase tracking-[0.18em] text-muted mt-1">{p.brand}</p>
  <div className="mt-2"><Stars rating={p.rating} /></div>
  <div className="mt-5 flex items-center justify-between pt-4 border-t border-line">
- <span className="font-display tnum text-lime text-xl">{p.price}</span>
+ <span className="font-display tnum text-saffron text-xl">{p.price}</span>
  <button className="btn-lime !py-1.5 !px-3 text-[10px]">Add</button>
  </div>
  </div>
@@ -210,7 +210,7 @@ const PlayerEquipmentPage = () => {
  </td>
  <td className="px-5 py-3.5 whitespace-nowrap">
  {o.actions.map((a, i) => (
- <button key={a} className={`link-athletic ${i === 0 ? 'text-lime' : 'text-floodlight/70'} ${i > 0 ? 'ml-4' : ''}`}>
+ <button key={a} className={`link-athletic ${i === 0 ? 'text-saffron' : 'text-floodlight/70'} ${i > 0 ? 'ml-4' : ''}`}>
  {a} →
  </button>
  ))}
@@ -235,11 +235,11 @@ const PlayerEquipmentPage = () => {
  <h4 className="font-display text-floodlight">{c.name}</h4>
  <p className="text-xs font-mono uppercase tracking-[0.18em] text-muted mt-1">{c.sub}</p>
  <div className="mt-2 flex items-center gap-4">
- <span className="font-display tnum text-lime">{c.price}</span>
+ <span className="font-display tnum text-saffron">{c.price}</span>
  <div className="flex items-center gap-2">
- <button className="w-7 h-7 rounded-full border border-line text-floodlight text-sm hover:border-lime hover:text-lime transition-colors">−</button>
+ <button className="w-7 h-7 rounded-full border border-line text-floodlight text-sm hover:border-saffron hover:text-saffron transition-colors">−</button>
  <span className="font-mono text-sm text-floodlight w-4 text-center">1</span>
- <button className="w-7 h-7 rounded-full border border-line text-floodlight text-sm hover:border-lime hover:text-lime transition-colors">+</button>
+ <button className="w-7 h-7 rounded-full border border-line text-floodlight text-sm hover:border-saffron hover:text-saffron transition-colors">+</button>
  </div>
  </div>
  </div>
@@ -258,7 +258,7 @@ const PlayerEquipmentPage = () => {
  <div className="flex justify-between"><dt className="text-floodlight/60">Tax</dt><dd className="font-display tnum text-floodlight"></dd></div>
  <div className="flex justify-between pt-3 border-t border-line">
  <dt className="text-floodlight font-medium">Total</dt>
- <dd className="font-display tnum text-lime text-2xl"></dd>
+ <dd className="font-display tnum text-saffron text-2xl"></dd>
  </div>
  </dl>
  <button className="btn-lime w-full justify-center mt-6">Checkout</button>

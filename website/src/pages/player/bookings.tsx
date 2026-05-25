@@ -29,7 +29,7 @@ const MY_BOOKINGS = [
 ];
 
 const statusClass = (s: string) => {
- if (s === 'Confirmed' || s === 'Completed') return 'border-lime/40 text-lime bg-lime/10';
+ if (s === 'Confirmed' || s === 'Completed') return 'border-saffron/40 text-saffron bg-saffron/10';
  if (s === 'Pending') return 'border-saffron/40 text-saffron bg-saffron/10';
  if (s === 'Cancelled') return 'border-saffron/40 text-saffron bg-saffron/10';
  return 'border-line text-floodlight bg-surface-2/40';
@@ -39,7 +39,7 @@ const Stars: React.FC<{ rating: number }> = ({ rating }) => {
  const full = Math.round(rating);
  return (
  <span className="font-mono text-sm">
- <span className="text-lime">{'★'.repeat(full)}</span>
+ <span className="text-saffron">{'★'.repeat(full)}</span>
  <span className="text-muted">{'★'.repeat(5 - full)}</span>
  <span className="ml-2 text-xs text-muted">({rating.toFixed(1)})</span>
  </span>
@@ -68,13 +68,13 @@ const PlayerBookingsPage = () => {
  <header className="sticky top-0 z-40 border-b border-line bg-base/85 backdrop-blur-md">
  <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-3.5 flex items-center gap-6">
  <Link href="/profile" className="flex items-center gap-2.5">
- <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">/ player</span>
+ <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron">/ player</span>
  <span className="font-display text-floodlight text-lg leading-none">PlayIndia</span>
  </Link>
  <nav className="flex items-center gap-1 ml-4 flex-1 overflow-x-auto -mx-1 px-1">
  {NAV_LINKS.map((l) => (
  <Link key={l.label} href={l.href} className={`flex-shrink-0 px-3 py-2 text-xs font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
- l.active ? 'text-base bg-lime' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
+ l.active ? 'text-base bg-saffron' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
  }`}>
  {l.label}
  </Link>
@@ -86,7 +86,7 @@ const PlayerBookingsPage = () => {
  <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
  {/* Header */}
  <div className="mb-10">
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ player · bookings</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ player · bookings</div>
  <h1 className="display text-floodlight text-5xl lg:text-6xl">Book a coach.</h1>
  <p className="mt-3 text-floodlight/70 max-w-xl">
  Verified coaches for every sport, with live availability and instant booking.
@@ -101,8 +101,8 @@ const PlayerBookingsPage = () => {
  onClick={() => setActiveTab(t.id)}
  className={`flex-shrink-0 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] transition-colors border ${
  activeTab === t.id
- ? 'bg-lime text-base border-lime'
- : 'bg-base text-floodlight/80 border-line hover:border-lime/60'
+ ? 'bg-saffron text-base border-saffron'
+ : 'bg-base text-floodlight/80 border-line hover:border-saffron/60'
  }`}
  >
  {t.label}
@@ -125,13 +125,13 @@ const PlayerBookingsPage = () => {
  placeholder="Search coaches by name, location, or expertise…"
  value={searchTerm}
  onChange={(e) => setSearchTerm(e.target.value)}
- className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted text-sm focus:outline-none focus:border-lime transition-colors"
+ className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted text-sm focus:outline-none focus:border-saffron transition-colors"
  />
  </div>
  <select
  value={selectedSport}
  onChange={(e) => setSelectedSport(e.target.value)}
- className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors"
+ className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-saffron transition-colors"
  >
  <option value="">All sports</option>
  <option value="cricket">Cricket</option>
@@ -141,7 +141,7 @@ const PlayerBookingsPage = () => {
  <option value="basketball">Basketball</option>
  <option value="volleyball">Volleyball</option>
  </select>
- <select className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors">
+ <select className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-saffron transition-colors">
  <option>All locations</option>
  <option>New Delhi</option>
  <option>Mumbai</option>
@@ -168,7 +168,7 @@ const PlayerBookingsPage = () => {
  </div>
  <div className="mt-5 flex items-center justify-between text-xs font-mono text-muted">
  <span>Exp · {c.exp}</span>
- <span className="text-lime">{c.rate}</span>
+ <span className="text-saffron">{c.rate}</span>
  </div>
  <p className="mt-4 text-sm text-floodlight/70 line-clamp-2 min-h-[2.5rem]">{c.tagline}</p>
  <div className="mt-5 flex gap-2">
@@ -214,7 +214,7 @@ const PlayerBookingsPage = () => {
  <td className="px-5 py-3.5 text-sm font-display tnum text-floodlight">{row.amount}</td>
  <td className="px-5 py-3.5 whitespace-nowrap">
  {row.actions.map((a, i) => (
- <button key={a} className={`link-athletic ${i === 0 ? 'text-lime' : 'text-floodlight/70'} ${i > 0 ? 'ml-4' : ''}`}>
+ <button key={a} className={`link-athletic ${i === 0 ? 'text-saffron' : 'text-floodlight/70'} ${i > 0 ? 'ml-4' : ''}`}>
  {a} →
  </button>
  ))}
@@ -242,7 +242,7 @@ const PlayerBookingsPage = () => {
  <label key={day} className="flex items-center gap-2 cursor-pointer text-sm text-floodlight/85 hover:text-floodlight">
  <input
  type="checkbox"
- className="w-4 h-4 rounded border-line bg-base text-lime focus:ring-lime focus:ring-offset-base"
+ className="w-4 h-4 rounded border-line bg-base text-saffron focus:ring-saffron focus:ring-offset-base"
  />
  {day}
  </label>
@@ -261,7 +261,7 @@ const PlayerBookingsPage = () => {
  <label key={s.id} className="flex items-center gap-2 cursor-pointer text-sm text-floodlight/85 hover:text-floodlight">
  <input
  type="checkbox"
- className="w-4 h-4 rounded border-line bg-base text-lime focus:ring-lime focus:ring-offset-base"
+ className="w-4 h-4 rounded border-line bg-base text-saffron focus:ring-saffron focus:ring-offset-base"
  />
  {s.label}
  </label>
@@ -286,7 +286,7 @@ const PlayerBookingsPage = () => {
  'Thursday · Afternoon, Evening',
  'Saturday · Morning',
  ].map((chip) => (
- <span key={chip} className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-1.5 rounded-full border border-lime/40 text-lime bg-lime/10">
+ <span key={chip} className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-1.5 rounded-full border border-saffron/40 text-saffron bg-saffron/10">
  <span className="w-1 h-1 rounded-full bg-current" />
  {chip}
  </span>

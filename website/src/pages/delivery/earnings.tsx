@@ -200,7 +200,7 @@ const DeliveryEarningsPage = () => {
  <td className="px-5 py-3.5 text-sm font-display tnum text-floodlight">{row.amt}</td>
  <td className="px-5 py-3.5 text-sm text-floodlight">{row.method}</td>
  <td className="px-5 py-3.5">
- <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border border-lime/40 text-lime bg-lime/10">
+ <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border border-saffron/40 text-saffron bg-saffron/10">
  <span className="w-1 h-1 rounded-full bg-current" />
  Completed
  </span>

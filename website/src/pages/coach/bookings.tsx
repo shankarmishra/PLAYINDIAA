@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import Layout from '@/components/Layout';
+import CoachLayout from '@/components/CoachLayout';
 
 const TABS = ['New', 'Upcoming', 'Completed', 'Cancelled'];
 
@@ -11,24 +11,18 @@ const SAMPLE = [
 ];
 
 const statusClass = (s: string) => {
-  if (s === 'Confirmed' || s === 'Completed') return 'border-lime/40 text-lime bg-lime/10';
+  if (s === 'Confirmed' || s === 'Completed') return 'border-saffron/40 text-saffron bg-saffron/10';
   if (s === 'Pending') return 'border-saffron/40 text-saffron bg-saffron/10';
   return 'border-line text-floodlight bg-surface-2/40';
 };
 
 export default function CoachBookings() {
   return (
-    <Layout title="Coach Bookings - TeamUp India" description="Manage your coaching bookings and sessions">
-      <Head>
-        <title>Coach Bookings - TeamUp India</title>
-        <meta name="description" content="Manage your coaching bookings and sessions" />
-      </Head>
-
-      <div className="min-h-screen bg-base text-floodlight">
-        <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
+    <CoachLayout title="Bookings — PlayIndia Coach" description="Manage your coaching bookings and sessions">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
           {/* Header */}
           <div className="mb-10">
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ coach · bookings</div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ coach · bookings</div>
             <h1 className="display text-floodlight text-5xl lg:text-6xl">Bookings desk.</h1>
             <p className="mt-3 text-floodlight/70 max-w-xl">
               Accept, reschedule, and track every coaching slot on your calendar.
@@ -42,8 +36,8 @@ export default function CoachBookings() {
                 key={tab}
                 className={`flex-shrink-0 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] transition-colors border ${
                   idx === 0
-                    ? 'bg-lime text-base border-lime'
-                    : 'bg-base text-floodlight/80 border-line hover:border-lime/60'
+                    ? 'bg-saffron text-base border-saffron'
+                    : 'bg-base text-floodlight/80 border-line hover:border-saffron/60'
                 }`}
               >
                 {tab}
@@ -90,12 +84,12 @@ export default function CoachBookings() {
                       <td className="px-5 py-3.5 whitespace-nowrap">
                         {row.status === 'Pending' ? (
                           <>
-                            <button className="link-athletic text-lime mr-4">Accept →</button>
+                            <button className="link-athletic text-saffron mr-4">Accept →</button>
                             <button className="link-athletic text-saffron">Reject →</button>
                           </>
                         ) : (
                           <>
-                            <button className="link-athletic text-lime mr-4">View →</button>
+                            <button className="link-athletic text-saffron mr-4">View →</button>
                             <button className="link-athletic text-floodlight/70">Reschedule →</button>
                           </>
                         )}
@@ -117,17 +111,17 @@ export default function CoachBookings() {
                 { title: 'Calendar', body: 'See the week, drag to adjust, or open new slots.', cta: 'Open calendar', href: '/coach/availability', icon: 'M3 12h18M12 3v18' },
               ].map((c) => (
                 <div key={c.title} className="card p-6">
-                  <svg viewBox="0 0 24 24" className="w-6 h-6 text-lime" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <svg viewBox="0 0 24 24" className="w-6 h-6 text-saffron" fill="none" stroke="currentColor" strokeWidth="1.8">
                     <path d={c.icon} />
                   </svg>
                   <h3 className="mt-4 font-display text-floodlight text-lg">{c.title}</h3>
                   <p className="mt-2 text-sm text-floodlight/70">{c.body}</p>
                   {c.href ? (
-                    <Link href={c.href} className="mt-5 inline-flex link-athletic text-lime">
+                    <Link href={c.href} className="mt-5 inline-flex link-athletic text-saffron">
                       {c.cta} →
                     </Link>
                   ) : (
-                    <button className="mt-5 link-athletic text-lime">
+                    <button className="mt-5 link-athletic text-saffron">
                       {c.cta} →
                     </button>
                   )}
@@ -141,7 +135,7 @@ export default function CoachBookings() {
             <div className="floodlight absolute inset-0 pointer-events-none opacity-50" />
             <div className="relative flex flex-col md:flex-row md:items-center gap-6">
               <div className="flex-1">
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime">/ optimize</div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron">/ optimize</div>
                 <h2 className="mt-2 display text-floodlight text-3xl">Get more bookings.</h2>
                 <p className="mt-2 text-floodlight/70 max-w-xl">
                   Open up your availability and pricing — players see live slots and book in seconds.
@@ -153,8 +147,7 @@ export default function CoachBookings() {
               </div>
             </div>
           </div>
-        </div>
       </div>
-    </Layout>
+    </CoachLayout>
   );
 }

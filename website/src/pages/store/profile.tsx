@@ -81,7 +81,7 @@ const StoreProfilePage = () => {
 
  const statusChipClass = (status?: string) => {
  const s = status?.toLowerCase();
- if (s === 'active') return 'border-lime/40 text-lime bg-lime/10';
+ if (s === 'active') return 'border-saffron/40 text-saffron bg-saffron/10';
  if (s === 'pending') return 'border-saffron/40 text-saffron bg-saffron/10';
  return 'border-saffron/40 text-saffron bg-saffron/10';
  };
@@ -130,7 +130,7 @@ const StoreProfilePage = () => {
  {storeProfile.status || 'pending'}
  </span>
  {storeProfile.verified && (
- <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-1.5 rounded-full border border-lime/40 text-lime bg-lime/10">
+ <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-1.5 rounded-full border border-saffron/40 text-saffron bg-saffron/10">
  ✓ Verified
  </span>
  )}

@@ -13,7 +13,7 @@ const NAV_LINKS = [
 ];
 
 const intensityClass = (s: string) => {
-  if (s === 'High') return 'border-lime/40 text-lime bg-lime/10';
+  if (s === 'High') return 'border-saffron/40 text-saffron bg-saffron/10';
   if (s === 'Medium') return 'border-saffron/40 text-saffron bg-saffron/10';
   return 'border-line text-floodlight bg-surface-2/40';
 };
@@ -39,13 +39,13 @@ const PlayerFitnessPage = () => {
         <header className="sticky top-0 z-40 border-b border-line bg-base/85 backdrop-blur-md">
           <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-3.5 flex items-center gap-6">
             <Link href="/profile" className="flex items-center gap-2.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-lime">/ player</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron">/ player</span>
               <span className="font-display text-floodlight text-lg leading-none">PlayIndia</span>
             </Link>
             <nav className="flex items-center gap-1 ml-4 flex-1 overflow-x-auto -mx-1 px-1">
               {NAV_LINKS.map((l) => (
                 <Link key={l.label} href={l.href} className={`flex-shrink-0 px-3 py-2 text-xs font-mono uppercase tracking-[0.18em] rounded-full transition-colors ${
-                  l.active ? 'text-base bg-lime' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
+                  l.active ? 'text-base bg-saffron' : 'text-floodlight/70 hover:text-floodlight hover:bg-surface-2/60'
                 }`}>
                   {l.label}
                 </Link>
@@ -57,7 +57,7 @@ const PlayerFitnessPage = () => {
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
           {/* Header */}
           <div className="mb-10">
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ player · fitness</div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ player · fitness</div>
             <h1 className="display text-floodlight text-5xl lg:text-6xl">Train smart.</h1>
             <p className="mt-3 text-floodlight/70 max-w-xl">
               Track your fitness, log every session, and crush every goal.
@@ -76,12 +76,12 @@ const PlayerFitnessPage = () => {
                 <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
                   {s.idx} · {s.sub}
                 </div>
-                <div className={`mt-4 font-display tnum leading-none ${s.tone === 'lime' ? 'text-lime' : 'text-floodlight'}`}>
+                <div className={`mt-4 font-display tnum leading-none ${s.tone === 'lime' ? 'text-saffron' : 'text-floodlight'}`}>
                   <span className="text-4xl lg:text-5xl">{s.value}</span>
                   <span className="text-muted text-xl ml-1">{s.suffix}</span>
                 </div>
                 <div className="mt-3 text-floodlight/75 text-sm">{s.label}</div>
-                <div className="mt-5 h-px bg-line group-hover:bg-lime transition-colors" />
+                <div className="mt-5 h-px bg-line group-hover:bg-saffron transition-colors" />
               </div>
             ))}
           </div>
@@ -95,8 +95,8 @@ const PlayerFitnessPage = () => {
                   onClick={() => setActiveTab(t.id)}
                   className={`flex-shrink-0 px-3.5 py-2 rounded-full text-[11px] font-mono uppercase tracking-[0.18em] transition-colors border ${
                     activeTab === t.id
-                      ? 'bg-lime text-base border-lime'
-                      : 'bg-base text-floodlight/80 border-line hover:border-lime/60'
+                      ? 'bg-saffron text-base border-saffron'
+                      : 'bg-base text-floodlight/80 border-line hover:border-saffron/60'
                   }`}
                 >
                   {t.label}
@@ -106,7 +106,7 @@ const PlayerFitnessPage = () => {
             <select
               value={dateRange}
               onChange={(e) => setDateRange(e.target.value)}
-              className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-lime transition-colors"
+              className="px-3 py-2 rounded-lg bg-base border border-line text-floodlight text-xs font-mono uppercase tracking-[0.18em] focus:outline-none focus:border-saffron transition-colors"
             >
               <option value="today">Today</option>
               <option value="this-week">This week</option>
@@ -142,7 +142,7 @@ const PlayerFitnessPage = () => {
                           <div className="text-sm text-floodlight">{row.name}</div>
                           <div className="text-xs font-mono text-muted mt-0.5">{row.when}</div>
                         </div>
-                        <div className="font-display tnum text-lime text-lg">{row.delta}</div>
+                        <div className="font-display tnum text-saffron text-lg">{row.delta}</div>
                       </div>
                     ))}
                   </div>
@@ -227,7 +227,7 @@ const PlayerFitnessPage = () => {
                               {row.intensity}
                             </span>
                           </td>
-                          <td className="px-5 py-3.5 font-display tnum text-lime">{row.delta}</td>
+                          <td className="px-5 py-3.5 font-display tnum text-saffron">{row.delta}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -257,7 +257,7 @@ const PlayerFitnessPage = () => {
                     <div className="flex items-start justify-between gap-3">
                       <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">/ goal</div>
                       <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
-                        g.status === 'Completed' ? 'border-lime/40 text-lime bg-lime/10' : 'border-saffron/40 text-saffron bg-saffron/10'
+                        g.status === 'Completed' ? 'border-saffron/40 text-saffron bg-saffron/10' : 'border-saffron/40 text-saffron bg-saffron/10'
                       }`}>
                         <span className="w-1 h-1 rounded-full bg-current" />
                         {g.status}
@@ -291,8 +291,8 @@ const PlayerFitnessPage = () => {
                     { label: 'Badminton Pro', sub: 'Level 6' },
                     { label: 'Fitness', sub: 'Level 7' },
                   ].map((a) => (
-                    <div key={a.label} className="rounded-xl border border-line bg-base p-5 text-center hover:border-lime/40 transition-colors">
-                      <div className="w-10 h-10 mx-auto rounded-full bg-lime/10 border border-lime/30 flex items-center justify-center font-display text-lime">
+                    <div key={a.label} className="rounded-xl border border-line bg-base p-5 text-center hover:border-saffron/40 transition-colors">
+                      <div className="w-10 h-10 mx-auto rounded-full bg-saffron/10 border border-saffron/30 flex items-center justify-center font-display text-saffron">
                         ★
                       </div>
                       <div className="mt-3 font-display text-floodlight text-sm">{a.label}</div>

@@ -180,8 +180,8 @@ const StoreOrdersPage = () => {
 
  const statusChipClass = (status: string) => {
  const s = status?.toLowerCase();
- if (s === 'delivered') return 'border-lime/40 text-lime bg-lime/10';
- if (s === 'shipped' || s === 'confirmed') return 'border-lime/30 text-lime bg-lime/5';
+ if (s === 'delivered') return 'border-saffron/40 text-saffron bg-saffron/10';
+ if (s === 'shipped' || s === 'confirmed') return 'border-saffron/30 text-saffron bg-saffron/5';
  if (s === 'processing' || s === 'pending') return 'border-saffron/40 text-saffron bg-saffron/10';
  if (s === 'cancelled') return 'border-saffron/40 text-saffron bg-saffron/10';
  return 'border-line text-floodlight bg-surface-2/40';
@@ -276,7 +276,7 @@ const StoreOrdersPage = () => {
  {getNextStatus(order.status) && (
  <button
  onClick={() => handleStatusUpdate(order._id, getNextStatus(order.status)!)}
- className="link-athletic text-lime"
+ className="link-athletic text-saffron"
  >
  Advance →
  </button>
