@@ -1,197 +1,185 @@
 import React from 'react';
 import Head from 'next/head';
-import Link from 'next/link';
 import DeliveryLayout from '../../components/DeliveryLayout';
 
+const PACKAGES = [
+  {
+    code: 'P1',
+    name: 'Starter drop',
+    duration: '1 month',
+    sports: '1 sport',
+    note: 'Single-sport intro pack — perfect for first-time customers trying immersive practice.',
+  },
+  {
+    code: 'P2',
+    name: 'Pro kit',
+    duration: '3 months',
+    sports: '3 sports',
+    note: 'Cross-train across three sports. Most popular pick for active households.',
+    highlight: true,
+  },
+  {
+    code: 'P3',
+    name: 'Elite season',
+    duration: '6 months',
+    sports: 'All sports',
+    note: 'Full catalogue access. Skip the upgrades, get every module unlocked.',
+  },
+  {
+    code: 'P4',
+    name: 'Team locker',
+    duration: '3 months',
+    sports: 'Up to 10 users',
+    note: 'Built for academies and apartment teams — one drop, many seats.',
+  },
+];
+
+const RECENT = [
+  { id: 'ORD-001234', customer: 'Rahul Sharma',  pack: 'Pro kit',       status: 'delivered',  date: '15 May' },
+  { id: 'ORD-001233', customer: 'Priya Patel',   pack: 'Starter drop',  status: 'in_transit', date: '14 May' },
+  { id: 'ORD-001232', customer: 'Amit Kumar',    pack: 'Elite season',  status: 'processing', date: '12 May' },
+  { id: 'ORD-001231', customer: 'Sneha Gupta',   pack: 'Team locker',   status: 'delivered',  date: '10 May' },
+];
+
+const STATUS_STYLES: Record<string, { dot: string; chip: string; label: string }> = {
+  delivered:  { dot: 'bg-pitch',    chip: 'bg-pitch/15 text-pitch',       label: 'Delivered' },
+  in_transit: { dot: 'bg-saffron',  chip: 'bg-saffron/15 text-saffron',   label: 'In transit' },
+  processing: { dot: 'bg-floodlight', chip: 'bg-floodlight/10 text-floodlight', label: 'Processing' },
+};
+
 const Delivery3DPackagesPage = () => {
- return (
- <DeliveryLayout title="3D Packages - TeamUp India Delivery" description="Manage 3D sports experience packages for deliveries">
- <Head>
- <title>3D Packages - TeamUp India Delivery</title>
- <meta name="description" content="Manage 3D sports experience packages for deliveries" />
- </Head>
+  return (
+    <DeliveryLayout title="3D packages — Delivery panel" description="Deliver immersive 3D sport experiences along with equipment">
+      <Head>
+        <title>3D packages — Delivery panel</title>
+      </Head>
 
- <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
- <div className="mb-8">
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ delivery · 3d packages</div>
- <h1 className="display text-floodlight text-3xl lg:text-5xl">3D experience packages.</h1>
- <p className="mt-3 text-floodlight/70 max-w-xl">Deliver immersive 3D sports experiences to customers with their equipment.</p>
- </div>
+      <section className="relative overflow-hidden border-b border-line">
+        <div className="floodlight absolute inset-0" aria-hidden="true" />
+        <div className="pitch-grid absolute inset-0 opacity-40" aria-hidden="true" />
+        <div className="relative max-w-7xl mx-auto px-5 lg:px-8 pt-10 pb-12 lg:pt-14 lg:pb-16">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ delivery · 3d packages</div>
+          <h1 className="display-tight text-floodlight text-4xl lg:text-6xl leading-[0.92]">
+            More than<br /><span className="text-saffron">a parcel.</span>
+          </h1>
+          <p className="mt-5 text-floodlight/70 text-base max-w-xl">
+            Hand over a bat. Then hand over the booth code. PlayIndia 3D packs ride along with every equipment drop — same trip, double the value.
+          </p>
+        </div>
+      </section>
 
- <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
- <div className="lg:col-span-2">
- <div className="bg-white p-6 rounded-lg shadow-md">
- <h2 className="text-xl font-bold text-gray-900 mb-4">3D Experience Packages</h2>
- <p className="text-gray-600 mb-6">Enhance your delivery service by providing customers with access to immersive 3D sports experiences along with their equipment</p>
- 
- <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
- <div className="border rounded-lg p-4">
- <h3 className="font-bold text-lg">Starter Package</h3>
- <p className="text-gray-600 text-sm mt-2">Basic 3D experience with 1 sport access</p>
- <div className="mt-4">
- <p className="text-sm"><span className="font-semibold">Duration:</span> 1 month</p>
- <p className="text-sm"><span className="font-semibold">Sports:</span> 1</p>
- <p className="text-sm"><span className="font-semibold">Cost:</span> </p>
- </div>
- </div>
- 
- <div className="border rounded-lg p-4">
- <h3 className="font-bold text-lg">Pro Package</h3>
- <p className="text-gray-600 text-sm mt-2">Advanced 3D experience with 3 sport access</p>
- <div className="mt-4">
- <p className="text-sm"><span className="font-semibold">Duration:</span> 3 months</p>
- <p className="text-sm"><span className="font-semibold">Sports:</span> 3</p>
- <p className="text-sm"><span className="font-semibold">Cost:</span> </p>
- </div>
- </div>
- 
- <div className="border rounded-lg p-4">
- <h3 className="font-bold text-lg">Elite Package</h3>
- <p className="text-gray-600 text-sm mt-2">Premium 3D experience with all sport access</p>
- <div className="mt-4">
- <p className="text-sm"><span className="font-semibold">Duration:</span> 6 months</p>
- <p className="text-sm"><span className="font-semibold">Sports:</span> All</p>
- <p className="text-sm"><span className="font-semibold">Cost:</span> </p>
- </div>
- </div>
- 
- <div className="border rounded-lg p-4">
- <h3 className="font-bold text-lg">Team Package</h3>
- <p className="text-gray-600 text-sm mt-2">Multi-user 3D experience for teams</p>
- <div className="mt-4">
- <p className="text-sm"><span className="font-semibold">Duration:</span> 3 months</p>
- <p className="text-sm"><span className="font-semibold">Users:</span> Up to 10</p>
- <p className="text-sm"><span className="font-semibold">Cost:</span> </p>
- </div>
- </div>
- </div>
- </div>
- </div>
- 
- <div>
- <div className="bg-white p-6 rounded-lg shadow-md">
- <h2 className="text-xl font-bold text-gray-900 mb-4">Benefits</h2>
- <ul className="space-y-3">
- <li className="flex items-start">
- <span className="text-green-500 mr-2">✓</span>
- <span>Higher delivery value proposition</span>
- </li>
- <li className="flex items-start">
- <span className="text-green-500 mr-2">✓</span>
- <span>Additional income opportunities</span>
- </li>
- <li className="flex items-start">
- <span className="text-green-500 mr-2">✓</span>
- <span>Enhanced customer satisfaction</span>
- </li>
- <li className="flex items-start">
- <span className="text-green-500 mr-2">✓</span>
- <span>Competitive advantage</span>
- </li>
- <li className="flex items-start">
- <span className="text-green-500 mr-2">✓</span>
- <span>Partnership with sports ecosystem</span>
- </li>
- </ul>
- </div>
- 
- <div className="bg-white p-6 rounded-lg shadow-md mt-6">
- <h2 className="text-xl font-bold text-gray-900 mb-4">Statistics</h2>
- <div className="space-y-4">
- <div>
- <div className="flex justify-between mb-1">
- <span>Packages delivered</span>
- <span>842</span>
- </div>
- <div className="w-full bg-gray-200 rounded-full h-2">
- <div className="bg-green-600 h-2 rounded-full" style={{ width: '72%' }}></div>
- </div>
- </div>
- <div>
- <div className="flex justify-between mb-1">
- <span>Customer satisfaction</span>
- <span>4.7/5</span>
- </div>
- <div className="w-full bg-gray-200 rounded-full h-2">
- <div className="bg-blue-600 h-2 rounded-full" style={{ width: '94%' }}></div>
- </div>
- </div>
- <div>
- <div className="flex justify-between mb-1">
- <span>Repeat customers</span>
- <span>68%</span>
- </div>
- <div className="w-full bg-gray-200 rounded-full h-2">
- <div className="bg-purple-600 h-2 rounded-full" style={{ width: '68%' }}></div>
- </div>
- </div>
- </div>
- </div>
- </div>
- </div>
+      <section className="max-w-7xl mx-auto px-5 lg:px-8 py-12 lg:py-16">
+        <div className="grid lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-8">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-4">/ shelf · 04 packs</div>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {PACKAGES.map((p) => (
+                <article key={p.code} className={`card p-6 relative ${p.highlight ? 'ring-2 ring-saffron' : ''}`}>
+                  {p.highlight && (
+                    <span className="absolute -top-2.5 left-6 text-[10px] font-mono uppercase tracking-[0.22em] bg-saffron text-base px-2 py-0.5 rounded-full">Most picked</span>
+                  )}
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">{p.code} · pack</span>
+                    <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-saffron">Live</span>
+                  </div>
+                  <h3 className="mt-3 font-display text-floodlight text-xl leading-tight">{p.name}</h3>
+                  <p className="mt-2 text-floodlight/70 text-sm leading-relaxed">{p.note}</p>
+                  <dl className="mt-5 grid grid-cols-2 gap-3 pt-4 border-t border-line text-[11px] font-mono">
+                    <div>
+                      <dt className="uppercase tracking-[0.18em] text-muted mb-0.5">Duration</dt>
+                      <dd className="text-floodlight">{p.duration}</dd>
+                    </div>
+                    <div>
+                      <dt className="uppercase tracking-[0.18em] text-muted mb-0.5">Access</dt>
+                      <dd className="text-floodlight">{p.sports}</dd>
+                    </div>
+                  </dl>
+                </article>
+              ))}
+            </div>
+          </div>
 
- <div className="bg-white p-6 rounded-lg shadow-md">
- <h2 className="text-xl font-bold text-gray-900 mb-4">Recent 3D Package Deliveries</h2>
- <div className="overflow-x-auto">
- <table className="min-w-full divide-y divide-gray-200">
- <thead className="bg-gray-50">
- <tr>
- <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Order ID</th>
- <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customer</th>
- <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Package</th>
- <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
- <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Delivery Date</th>
- <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Earnings</th>
- </tr>
- </thead>
- <tbody className="bg-white divide-y divide-gray-200">
- <tr>
- <td className="px-6 py-4 whitespace-nowrap">ORD-001234</td>
- <td className="px-6 py-4 whitespace-nowrap">Rahul Sharma</td>
- <td className="px-6 py-4 whitespace-nowrap">Pro Package</td>
- <td className="px-6 py-4 whitespace-nowrap">
- <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Delivered</span>
- </td>
- <td className="px-6 py-4 whitespace-nowrap">May 15, 2024</td>
- <td className="px-6 py-4 whitespace-nowrap"></td>
- </tr>
- <tr>
- <td className="px-6 py-4 whitespace-nowrap">ORD-001233</td>
- <td className="px-6 py-4 whitespace-nowrap">Priya Patel</td>
- <td className="px-6 py-4 whitespace-nowrap">Starter Package</td>
- <td className="px-6 py-4 whitespace-nowrap">
- <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">In Transit</span>
- </td>
- <td className="px-6 py-4 whitespace-nowrap">May 14, 2024</td>
- <td className="px-6 py-4 whitespace-nowrap"></td>
- </tr>
- <tr>
- <td className="px-6 py-4 whitespace-nowrap">ORD-001232</td>
- <td className="px-6 py-4 whitespace-nowrap">Amit Kumar</td>
- <td className="px-6 py-4 whitespace-nowrap">Elite Package</td>
- <td className="px-6 py-4 whitespace-nowrap">
- <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Processing</span>
- </td>
- <td className="px-6 py-4 whitespace-nowrap">May 12, 2024</td>
- <td className="px-6 py-4 whitespace-nowrap"></td>
- </tr>
- <tr>
- <td className="px-6 py-4 whitespace-nowrap">ORD-001231</td>
- <td className="px-6 py-4 whitespace-nowrap">Sneha Gupta</td>
- <td className="px-6 py-4 whitespace-nowrap">Team Package</td>
- <td className="px-6 py-4 whitespace-nowrap">
- <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Delivered</span>
- </td>
- <td className="px-6 py-4 whitespace-nowrap">May 10, 2024</td>
- <td className="px-6 py-4 whitespace-nowrap"></td>
- </tr>
- </tbody>
- </table>
- </div>
- </div>
- </div>
- </DeliveryLayout>
- );
+          <aside className="lg:col-span-4 space-y-4">
+            <div className="card p-6">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ rider upside</div>
+              <ul className="space-y-3 text-sm text-floodlight/85 leading-relaxed">
+                <li className="flex gap-2.5"><span className="text-saffron">→</span> Bigger ticket per drop = bigger payout</li>
+                <li className="flex gap-2.5"><span className="text-saffron">→</span> Extra bundle attached, same route</li>
+                <li className="flex gap-2.5"><span className="text-saffron">→</span> Higher tip rate from happy customers</li>
+                <li className="flex gap-2.5"><span className="text-saffron">→</span> Edge over generic courier riders</li>
+                <li className="flex gap-2.5"><span className="text-saffron">→</span> Plug into PlayIndia community</li>
+              </ul>
+            </div>
+
+            <div className="card p-6">
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-4">/ this quarter</div>
+              <Bar label="Packs delivered" value={842} max={1200} />
+              <Bar label="Customer sat" value={94} max={100} suffix="%" />
+              <Bar label="Repeat customers" value={68} max={100} suffix="%" />
+            </div>
+          </aside>
+        </div>
+
+        <div className="mt-14">
+          <div className="flex items-baseline justify-between mb-5">
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-1">/ recent drops</div>
+              <h2 className="display text-floodlight text-2xl lg:text-3xl">Your last four packages.</h2>
+            </div>
+            <button className="link-athletic text-saffron text-[10px]">All drops</button>
+          </div>
+          <div className="card overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="min-w-full">
+                <thead className="bg-surface/60 border-b border-line">
+                  <tr className="text-left font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                    <th className="px-5 py-3.5">Order</th>
+                    <th className="px-5 py-3.5">Customer</th>
+                    <th className="px-5 py-3.5">Pack</th>
+                    <th className="px-5 py-3.5">Status</th>
+                    <th className="px-5 py-3.5">Date</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {RECENT.map((r) => {
+                    const s = STATUS_STYLES[r.status];
+                    return (
+                      <tr key={r.id} className="text-sm hover:bg-surface/40 transition-colors">
+                        <td className="px-5 py-4 font-mono text-saffron">{r.id}</td>
+                        <td className="px-5 py-4 text-floodlight">{r.customer}</td>
+                        <td className="px-5 py-4 text-floodlight">{r.pack}</td>
+                        <td className="px-5 py-4">
+                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-[0.18em] ${s.chip}`}>
+                            <span className={`w-1.5 h-1.5 rounded-full ${s.dot}`} />{s.label}
+                          </span>
+                        </td>
+                        <td className="px-5 py-4 font-mono text-floodlight/80">{r.date}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </DeliveryLayout>
+  );
+};
+
+const Bar: React.FC<{ label: string; value: number; max: number; suffix?: string }> = ({ label, value, max, suffix }) => {
+  const pct = Math.min(100, Math.round((value / max) * 100));
+  return (
+    <div className="mb-4 last:mb-0">
+      <div className="flex justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-floodlight/85 mb-1.5">
+        <span>{label}</span>
+        <span className="text-saffron">{value.toLocaleString('en-IN')}{suffix || ''}</span>
+      </div>
+      <div className="h-1.5 bg-base rounded-full border border-line overflow-hidden">
+        <div className="h-full bg-saffron rounded-full" style={{ width: `${pct}%` }} />
+      </div>
+    </div>
+  );
 };
 
 export default Delivery3DPackagesPage;
