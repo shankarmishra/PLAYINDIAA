@@ -88,7 +88,7 @@ const AdminReports = () => {
     return out;
   };
 
-  const inputCls = "w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30";
+  const inputCls = "w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30";
   const labelCls = "block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2";
 
   return (
@@ -102,7 +102,7 @@ const AdminReports = () => {
 
       <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
         <div className="mb-10">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ reports · operator view</div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ reports · operator view</div>
           <h1 className="display text-floodlight text-5xl lg:text-6xl">Data printouts.</h1>
           <p className="mt-3 text-floodlight/70 text-base">Generate, preview and export operator reports by date range.</p>
         </div>
@@ -168,19 +168,19 @@ const AdminReports = () => {
                   <div className="space-y-2">
                     <button
                       onClick={() => exportReport('csv')}
-                      className="w-full bg-base hover:bg-surface-2/60 border border-line hover:border-lime/40 text-floodlight font-display text-xs uppercase tracking-wider py-2.5 px-4 rounded-lg transition-colors"
+                      className="w-full bg-base hover:bg-surface-2/60 border border-line hover:border-saffron/40 text-floodlight font-display text-xs uppercase tracking-wider py-2.5 px-4 rounded-lg transition-colors"
                     >
                       Export as CSV
                     </button>
                     <button
                       onClick={() => exportReport('pdf')}
-                      className="w-full bg-base hover:bg-surface-2/60 border border-line hover:border-lime/40 text-floodlight font-display text-xs uppercase tracking-wider py-2.5 px-4 rounded-lg transition-colors"
+                      className="w-full bg-base hover:bg-surface-2/60 border border-line hover:border-saffron/40 text-floodlight font-display text-xs uppercase tracking-wider py-2.5 px-4 rounded-lg transition-colors"
                     >
                       Export as PDF
                     </button>
                     <button
                       onClick={() => exportReport('excel')}
-                      className="w-full bg-base hover:bg-surface-2/60 border border-line hover:border-lime/40 text-floodlight font-display text-xs uppercase tracking-wider py-2.5 px-4 rounded-lg transition-colors"
+                      className="w-full bg-base hover:bg-surface-2/60 border border-line hover:border-saffron/40 text-floodlight font-display text-xs uppercase tracking-wider py-2.5 px-4 rounded-lg transition-colors"
                     >
                       Export as Excel
                     </button>
@@ -198,7 +198,7 @@ const AdminReports = () => {
 
               {loading ? (
                 <div className="text-center py-12">
-                  <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+                  <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
                   <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Generating report…</p>
                 </div>
               ) : reportData ? (
@@ -217,7 +217,7 @@ const AdminReports = () => {
                 </div>
               ) : (
                 <div className="text-center py-16 text-muted">
-                  <div className="font-display text-lime text-4xl mb-3">—</div>
+                  <div className="font-display text-saffron text-4xl mb-3">—</div>
                   <p className="font-mono text-xs uppercase tracking-[0.22em]">No report yet</p>
                   <p className="mt-2 text-floodlight/60 text-sm">Configure and generate a report to see preview</p>
                 </div>

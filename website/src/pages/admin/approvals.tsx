@@ -1094,7 +1094,7 @@ const AdminApprovals = () => {
  <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
  <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
  <div>
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ approvals · queue</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ approvals · queue</div>
  <h1 className="display text-floodlight text-5xl lg:text-6xl">Operator queue.</h1>
  <p className="mt-3 text-floodlight/70 text-base">Review and clear new coach, store and delivery registrations.</p>
  </div>
@@ -1142,13 +1142,13 @@ const AdminApprovals = () => {
  onClick={() => setActiveTab(tab.key as any)}
  className={`px-5 py-3 rounded-full font-display text-sm uppercase tracking-wider transition-all flex items-center gap-3 ${
  active
- ? 'bg-lime text-base shadow-[0_0_30px_-6px_rgba(202,255,51,0.6)]'
- : 'bg-surface border border-line text-floodlight hover:border-lime/40'
+ ? 'bg-saffron text-base shadow-[0_0_30px_-6px_rgba(202,255,51,0.6)]'
+ : 'bg-surface border border-line text-floodlight hover:border-saffron/40'
  }`}
  >
  <span>{tab.label}</span>
  <span className={`tnum text-xs px-2 py-0.5 rounded-full ${
- active ? 'bg-base/20 text-base' : 'bg-base text-lime border border-line'
+ active ? 'bg-base/20 text-base' : 'bg-base text-saffron border border-line'
  }`}>
  {tab.count}
  </span>
@@ -1160,7 +1160,7 @@ const AdminApprovals = () => {
 
  {loading ? (
  <div className="border border-line rounded-2xl py-20 text-center">
- <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+ <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
  <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Loading queue…</p>
  </div>
  ) : (
@@ -1183,7 +1183,7 @@ const AdminApprovals = () => {
  <td className="px-5 py-4 whitespace-nowrap">
  <div className="flex items-center gap-3">
  <div className="shrink-0 h-10 w-10 bg-surface-2 border border-line rounded-full flex items-center justify-center">
- <span className="text-lime font-display text-base">{user.name.charAt(0).toUpperCase()}</span>
+ <span className="text-saffron font-display text-base">{user.name.charAt(0).toUpperCase()}</span>
  </div>
  <div>
  <div className="text-sm font-semibold text-floodlight">{user.name}</div>
@@ -1216,7 +1216,7 @@ const AdminApprovals = () => {
  <button
  onClick={() => fetchUserFullDetails(user)}
  disabled={loadingDetails}
- className="bg-surface-2 hover:bg-surface border border-line hover:border-lime/40 text-floodlight font-mono text-[11px] uppercase tracking-wider px-3 py-2 rounded-lg transition-colors flex items-center justify-center gap-1.5"
+ className="bg-surface-2 hover:bg-surface border border-line hover:border-saffron/40 text-floodlight font-mono text-[11px] uppercase tracking-wider px-3 py-2 rounded-lg transition-colors flex items-center justify-center gap-1.5"
  >
  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
  <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -1230,7 +1230,7 @@ const AdminApprovals = () => {
  <div className="flex gap-2">
  <button
  onClick={() => handleApprove(user._id)}
- className="flex-1 bg-lime hover:brightness-110 text-base font-display text-[11px] uppercase tracking-wider px-3 py-2 rounded-lg transition-all"
+ className="flex-1 bg-saffron hover:brightness-110 text-base font-display text-[11px] uppercase tracking-wider px-3 py-2 rounded-lg transition-all"
  >
  Approve
  </button>
@@ -1250,7 +1250,7 @@ const AdminApprovals = () => {
  <tr>
  <td colSpan={6} className="px-5 py-16 text-center">
  <div className="flex flex-col items-center justify-center">
- <div className="font-display text-lime text-5xl mb-4">00</div>
+ <div className="font-display text-saffron text-5xl mb-4">00</div>
  <p className="font-display text-floodlight text-xl uppercase mb-2 tracking-wide">
  Queue clear
  </p>
@@ -1279,7 +1279,7 @@ const AdminApprovals = () => {
  <div className="bg-surface border border-line rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto text-floodlight" onClick={(e) => e.stopPropagation()}>
  <div className="sticky top-0 bg-base border-b border-line px-6 py-4 flex justify-between items-center rounded-t-2xl z-10">
  <div>
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime">/ profile · operator review</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron">/ profile · operator review</div>
  <h2 className="display text-floodlight text-2xl mt-1">User dossier</h2>
  </div>
  <button
@@ -1522,7 +1522,7 @@ const AdminApprovals = () => {
  <div>
  <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Front</p>
  <a href={aadhaar.front} target="_blank" rel="noopener noreferrer" className="block">
- <img src={aadhaar.front} alt="Aadhaar Front" className="w-full h-48 object-cover rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+ <img src={aadhaar.front} alt="Aadhaar Front" className="w-full h-48 object-cover rounded-lg border border-line hover:border-saffron/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
  </a>
  </div>
  )}
@@ -1530,7 +1530,7 @@ const AdminApprovals = () => {
  <div>
  <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Back</p>
  <a href={aadhaar.back} target="_blank" rel="noopener noreferrer" className="block">
- <img src={aadhaar.back} alt="Aadhaar Back" className="w-full h-48 object-cover rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+ <img src={aadhaar.back} alt="Aadhaar Back" className="w-full h-48 object-cover rounded-lg border border-line hover:border-saffron/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
  </a>
  </div>
  )}
@@ -1538,7 +1538,7 @@ const AdminApprovals = () => {
  {aadhaar.verified !== undefined && (
  <p className="text-sm mt-2">
  <span className="font-semibold">Verified:</span> 
- <span className={aadhaar.verified ? 'text-lime font-bold ml-1' : 'text-saffron font-bold ml-1'}>
+ <span className={aadhaar.verified ? 'text-saffron font-bold ml-1' : 'text-saffron font-bold ml-1'}>
  {aadhaar.verified ? 'Yes ✓' : 'No ✗'}
  </span>
  </p>
@@ -1555,12 +1555,12 @@ const AdminApprovals = () => {
  <div className="bg-base border border-line p-4 rounded-lg">
  <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">PAN Card</h4>
  <a href={pan.file} target="_blank" rel="noopener noreferrer" className="block">
- <img src={pan.file} alt="PAN Card" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+ <img src={pan.file} alt="PAN Card" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-saffron/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
  </a>
  {pan.verified !== undefined && (
  <p className="text-sm mt-2">
  <span className="font-semibold">Verified:</span> 
- <span className={pan.verified ? 'text-lime font-bold ml-1' : 'text-saffron font-bold ml-1'}>
+ <span className={pan.verified ? 'text-saffron font-bold ml-1' : 'text-saffron font-bold ml-1'}>
  {pan.verified ? 'Yes ✓' : 'No ✗'}
  </span>
  </p>
@@ -1639,7 +1639,7 @@ const AdminApprovals = () => {
  <div className="bg-base border border-line p-4 rounded-lg">
  <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">GST Certificate</h4>
  <a href={gstCertUrl} target="_blank" rel="noopener noreferrer" className="block">
- <img src={gstCertUrl} alt="GST Certificate" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+ <img src={gstCertUrl} alt="GST Certificate" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-saffron/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
  </a>
  </div>
  )}
@@ -1647,7 +1647,7 @@ const AdminApprovals = () => {
  <div className="bg-base border border-line p-4 rounded-lg">
  <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">Shop License</h4>
  <a href={shopLicenseUrl} target="_blank" rel="noopener noreferrer" className="block">
- <img src={shopLicenseUrl} alt="Shop License" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+ <img src={shopLicenseUrl} alt="Shop License" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-saffron/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
  </a>
  </div>
  )}
@@ -1659,7 +1659,7 @@ const AdminApprovals = () => {
  <div>
  <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Front</p>
  <a href={ownerIDFront} target="_blank" rel="noopener noreferrer" className="block">
- <img src={ownerIDFront} alt="Owner ID Front" className="w-full h-48 object-cover rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+ <img src={ownerIDFront} alt="Owner ID Front" className="w-full h-48 object-cover rounded-lg border border-line hover:border-saffron/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
  </a>
  </div>
  )}
@@ -1667,7 +1667,7 @@ const AdminApprovals = () => {
  <div>
  <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Back</p>
  <a href={ownerIDBack} target="_blank" rel="noopener noreferrer" className="block">
- <img src={ownerIDBack} alt="Owner ID Back" className="w-full h-48 object-cover rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+ <img src={ownerIDBack} alt="Owner ID Back" className="w-full h-48 object-cover rounded-lg border border-line hover:border-saffron/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
  </a>
  </div>
  )}
@@ -1683,7 +1683,7 @@ const AdminApprovals = () => {
  <div key={index}>
  <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted mb-2">Document {index + 1}</p>
  <a href={docUrl} target="_blank" rel="noopener noreferrer" className="block">
- <img src={docUrl} alt={`Additional Document ${index + 1}`} className="w-full h-48 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+ <img src={docUrl} alt={`Additional Document ${index + 1}`} className="w-full h-48 object-contain rounded-lg border border-line hover:border-saffron/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
  </a>
  </div>
  ))}
@@ -1703,7 +1703,7 @@ const AdminApprovals = () => {
  <div className="bg-base border border-line p-4 rounded-lg">
  <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">Driving License</h4>
  <a href={docs.drivingLicense.file} target="_blank" rel="noopener noreferrer" className="block">
- <img src={docs.drivingLicense.file} alt="Driving License" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+ <img src={docs.drivingLicense.file} alt="Driving License" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-saffron/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
  </a>
  {docs.drivingLicense.number && (
  <p className="text-sm mt-2">
@@ -1716,7 +1716,7 @@ const AdminApprovals = () => {
  <div className="bg-base border border-line p-4 rounded-lg">
  <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">Vehicle RC</h4>
  <a href={docs.vehicleRC.file} target="_blank" rel="noopener noreferrer" className="block">
- <img src={docs.vehicleRC.file} alt="Vehicle RC" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+ <img src={docs.vehicleRC.file} alt="Vehicle RC" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-saffron/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
  </a>
  </div>
  )}
@@ -1724,7 +1724,7 @@ const AdminApprovals = () => {
  <div className="bg-base border border-line p-4 rounded-lg">
  <h4 className="font-display text-floodlight mb-3 uppercase text-sm tracking-wide">Insurance</h4>
  <a href={docs.insurance.file} target="_blank" rel="noopener noreferrer" className="block">
- <img src={docs.insurance.file} alt="Insurance" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+ <img src={docs.insurance.file} alt="Insurance" className="w-full max-w-md h-64 object-contain rounded-lg border border-line hover:border-saffron/60 transition-colors cursor-pointer bg-surface-2" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
  </a>
  </div>
  )}
@@ -1741,7 +1741,7 @@ const AdminApprovals = () => {
  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
  {docs.additionalDocs.map((doc: string, index: number) => (
  <a key={index} href={doc} target="_blank" rel="noopener noreferrer" className="block">
- <img src={doc} alt={`Additional Doc ${index + 1}`} className="w-full h-32 object-cover rounded-lg border border-line hover:border-lime/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
+ <img src={doc} alt={`Additional Doc ${index + 1}`} className="w-full h-32 object-cover rounded-lg border border-line hover:border-saffron/60 transition-colors cursor-pointer" onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder-image.png'; }} />
  </a>
  ))}
  </div>

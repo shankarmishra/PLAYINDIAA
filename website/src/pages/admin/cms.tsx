@@ -190,7 +190,7 @@ const AdminCMSPage = () => {
 
       <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
         <div className="mb-10">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ cms · operator view</div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ cms · operator view</div>
           <h1 className="display text-floodlight text-5xl lg:text-6xl">Content desk.</h1>
           <p className="mt-3 text-floodlight/70 text-base">Banners, announcements and promotions across every surface.</p>
         </div>
@@ -208,7 +208,7 @@ const AdminCMSPage = () => {
                 onClick={() => setActiveTab(tab.key)}
                 className={`py-4 px-1 border-b-2 font-display uppercase tracking-wider text-sm transition-colors ${
                   activeTab === tab.key
-                    ? 'border-lime text-lime'
+                    ? 'border-saffron text-saffron'
                     : 'border-transparent text-muted hover:text-floodlight hover:border-line'
                 }`}
               >
@@ -237,13 +237,13 @@ const AdminCMSPage = () => {
 
               {loading ? (
                 <div className="text-center py-16">
-                  <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+                  <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
                   <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Loading banners…</p>
                 </div>
               ) : banners.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   {banners.map((banner) => (
-                    <div key={banner._id || banner.id} className="bg-base border border-line rounded-xl overflow-hidden hover:border-lime/40 transition-colors">
+                    <div key={banner._id || banner.id} className="bg-base border border-line rounded-xl overflow-hidden hover:border-saffron/40 transition-colors">
                       <div className="relative w-full h-48 bg-surface-2">
                         {banner.image ? (
                           <img
@@ -261,7 +261,7 @@ const AdminCMSPage = () => {
                         )}
                         <div className="absolute top-2 right-2">
                           <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
-                            banner.status === 'active' ? 'border-lime/40 text-lime bg-lime/10' :
+                            banner.status === 'active' ? 'border-saffron/40 text-saffron bg-saffron/10' :
                             banner.status === 'scheduled' ? 'border-saffron/40 text-saffron bg-saffron/10' :
                             'border-line text-muted bg-base/80'
                           }`}>
@@ -274,13 +274,13 @@ const AdminCMSPage = () => {
                         <h3 className="font-display text-floodlight text-lg mb-1 uppercase tracking-wide">{banner.title}</h3>
                         <p className="text-sm text-floodlight/70 mb-3">{banner.subtitle}</p>
                         <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted mb-4 space-y-0.5">
-                          <p>Priority · <span className="text-lime tnum">{banner.priority}</span></p>
+                          <p>Priority · <span className="text-saffron tnum">{banner.priority}</span></p>
                           <p>Clicks <span className="text-floodlight tnum">{banner.clicks || 0}</span> · Views <span className="text-floodlight tnum">{banner.views || 0}</span></p>
                         </div>
                         <div className="mt-4 flex gap-2">
                           <button
                             onClick={() => handleEditBanner(banner)}
-                            className="text-xs font-mono uppercase tracking-wider bg-surface-2 hover:bg-surface border border-line hover:border-lime/40 text-floodlight py-1.5 px-3 rounded-lg transition-colors"
+                            className="text-xs font-mono uppercase tracking-wider bg-surface-2 hover:bg-surface border border-line hover:border-saffron/40 text-floodlight py-1.5 px-3 rounded-lg transition-colors"
                           >
                             Edit
                           </button>
@@ -297,7 +297,7 @@ const AdminCMSPage = () => {
                 </div>
               ) : (
                 <div className="text-center py-16 text-muted">
-                  <div className="font-display text-lime text-4xl mb-3">00</div>
+                  <div className="font-display text-saffron text-4xl mb-3">00</div>
                   <p className="font-mono text-xs uppercase tracking-[0.22em]">No banners yet</p>
                   <p className="mt-2 text-floodlight/60 text-sm">Click "Add banner" to create one</p>
                 </div>
@@ -334,14 +334,14 @@ const AdminCMSPage = () => {
                           <td className="px-5 py-3.5 text-xs font-mono text-muted">{announcement.date}</td>
                           <td className="px-5 py-3.5">
                             <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
-                              announcement.status === 'active' ? 'border-lime/40 text-lime bg-lime/10' : 'border-line text-muted'
+                              announcement.status === 'active' ? 'border-saffron/40 text-saffron bg-saffron/10' : 'border-line text-muted'
                             }`}>
                               <span className="w-1 h-1 rounded-full bg-current" />
                               {announcement.status}
                             </span>
                           </td>
                           <td className="px-5 py-3.5">
-                            <button className="text-xs font-mono uppercase tracking-wider bg-surface-2 hover:bg-surface border border-line hover:border-lime/40 text-floodlight py-1.5 px-3 rounded-lg mr-2 transition-colors">Edit</button>
+                            <button className="text-xs font-mono uppercase tracking-wider bg-surface-2 hover:bg-surface border border-line hover:border-saffron/40 text-floodlight py-1.5 px-3 rounded-lg mr-2 transition-colors">Edit</button>
                             <button className="text-xs font-mono uppercase tracking-wider bg-saffron/10 hover:bg-saffron/20 border border-saffron/40 text-saffron py-1.5 px-3 rounded-lg transition-colors">Delete</button>
                           </td>
                         </tr>
@@ -351,7 +351,7 @@ const AdminCMSPage = () => {
                 </div>
               ) : (
                 <div className="text-center py-16 text-muted">
-                  <div className="font-display text-lime text-4xl mb-3">00</div>
+                  <div className="font-display text-saffron text-4xl mb-3">00</div>
                   <p className="font-mono text-xs uppercase tracking-[0.22em]">No announcements yet</p>
                   <p className="mt-2 text-floodlight/60 text-sm">Click "Add announcement" to create one</p>
                 </div>
@@ -374,20 +374,20 @@ const AdminCMSPage = () => {
               {promotions.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {promotions.map((promo) => (
-                    <div key={promo.id} className="bg-base border border-line rounded-xl p-5 hover:border-lime/40 transition-colors">
+                    <div key={promo.id} className="bg-base border border-line rounded-xl p-5 hover:border-saffron/40 transition-colors">
                       <h3 className="font-display text-floodlight text-lg uppercase tracking-wide">{promo.title}</h3>
                       <p className="text-floodlight/70 text-sm mt-1">{promo.description}</p>
                       <div className="mt-4 space-y-1.5 font-mono text-xs">
                         <p className="text-muted uppercase tracking-wider"><span className="text-floodlight/80">Start:</span> <span className="text-floodlight">{promo.startDate}</span></p>
                         <p className="text-muted uppercase tracking-wider"><span className="text-floodlight/80">End:</span> <span className="text-floodlight">{promo.endDate}</span></p>
                         <p className="text-muted uppercase tracking-wider"><span className="text-floodlight/80">Status:</span>
-                          <span className={`ml-2 ${promo.status === 'active' ? 'text-lime' : 'text-muted'}`}>
+                          <span className={`ml-2 ${promo.status === 'active' ? 'text-saffron' : 'text-muted'}`}>
                             {promo.status}
                           </span>
                         </p>
                       </div>
                       <div className="mt-4 flex gap-2">
-                        <button className="text-xs font-mono uppercase tracking-wider bg-surface-2 hover:bg-surface border border-line hover:border-lime/40 text-floodlight py-1.5 px-3 rounded-lg transition-colors">Edit</button>
+                        <button className="text-xs font-mono uppercase tracking-wider bg-surface-2 hover:bg-surface border border-line hover:border-saffron/40 text-floodlight py-1.5 px-3 rounded-lg transition-colors">Edit</button>
                         <button className="text-xs font-mono uppercase tracking-wider bg-saffron/10 hover:bg-saffron/20 border border-saffron/40 text-saffron py-1.5 px-3 rounded-lg transition-colors">Deactivate</button>
                       </div>
                     </div>
@@ -395,7 +395,7 @@ const AdminCMSPage = () => {
                 </div>
               ) : (
                 <div className="text-center py-16 text-muted">
-                  <div className="font-display text-lime text-4xl mb-3">00</div>
+                  <div className="font-display text-saffron text-4xl mb-3">00</div>
                   <p className="font-mono text-xs uppercase tracking-[0.22em]">No promotions yet</p>
                   <p className="mt-2 text-floodlight/60 text-sm">Click "Add promotion" to create one</p>
                 </div>
@@ -411,7 +411,7 @@ const AdminCMSPage = () => {
           <div className="bg-surface border border-line text-floodlight rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-6 pb-4 border-b border-line">
               <div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime">/ banner · {editingBanner ? 'edit' : 'create'}</div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron">/ banner · {editingBanner ? 'edit' : 'create'}</div>
                 <h2 className="display text-floodlight text-2xl mt-1">{editingBanner ? 'Edit Banner' : 'New Banner'}</h2>
               </div>
               <button
@@ -432,7 +432,7 @@ const AdminCMSPage = () => {
                   type="text"
                   value={bannerForm.title}
                   onChange={(e) => setBannerForm({ ...bannerForm, title: e.target.value })}
-                  className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                  className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
                   placeholder="Banner title"
                 />
               </div>
@@ -443,7 +443,7 @@ const AdminCMSPage = () => {
                   type="text"
                   value={bannerForm.subtitle}
                   onChange={(e) => setBannerForm({ ...bannerForm, subtitle: e.target.value })}
-                  className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                  className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
                   placeholder="Banner subtitle"
                 />
               </div>
@@ -454,7 +454,7 @@ const AdminCMSPage = () => {
                   type="url"
                   value={bannerForm.image}
                   onChange={(e) => setBannerForm({ ...bannerForm, image: e.target.value })}
-                  className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                  className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
                   placeholder="https://example.com/image.jpg"
                 />
                 {bannerForm.image && (
@@ -474,7 +474,7 @@ const AdminCMSPage = () => {
                 <select
                   value={bannerForm.linkType}
                   onChange={(e) => setBannerForm({ ...bannerForm, linkType: e.target.value })}
-                  className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                  className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
                 >
                   <option value="none">None</option>
                   <option value="tournament">Tournament</option>
@@ -499,7 +499,7 @@ const AdminCMSPage = () => {
                         setBannerForm({ ...bannerForm, linkId: e.target.value });
                       }
                     }}
-                    className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                    className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
                     placeholder={bannerForm.linkType === 'external' ? 'https://example.com' : 'Enter ID'}
                   />
                 </div>
@@ -510,7 +510,7 @@ const AdminCMSPage = () => {
                 <select
                   value={bannerForm.bannerType}
                   onChange={(e) => setBannerForm({ ...bannerForm, bannerType: e.target.value })}
-                  className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                  className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
                 >
                   <option value="general">General</option>
                   <option value="home">Home Page</option>
@@ -525,7 +525,7 @@ const AdminCMSPage = () => {
                   <select
                     value={bannerForm.status}
                     onChange={(e) => setBannerForm({ ...bannerForm, status: e.target.value })}
-                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
                   >
                     <option value="active">Active</option>
                     <option value="inactive">Inactive</option>
@@ -541,7 +541,7 @@ const AdminCMSPage = () => {
                     max="100"
                     value={bannerForm.priority}
                     onChange={(e) => setBannerForm({ ...bannerForm, priority: parseInt(e.target.value) || 0 })}
-                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
                   />
                 </div>
               </div>
@@ -553,7 +553,7 @@ const AdminCMSPage = () => {
                     type="date"
                     value={bannerForm.startDate}
                     onChange={(e) => setBannerForm({ ...bannerForm, startDate: e.target.value })}
-                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
                   />
                 </div>
 
@@ -563,7 +563,7 @@ const AdminCMSPage = () => {
                     type="date"
                     value={bannerForm.endDate}
                     onChange={(e) => setBannerForm({ ...bannerForm, endDate: e.target.value })}
-                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
                   />
                 </div>
               </div>

@@ -82,7 +82,7 @@ const AdminCommissions = () => {
 
       <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
         <div className="mb-10">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ commissions · operator view</div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ commissions · operator view</div>
           <h1 className="display text-floodlight text-5xl lg:text-6xl">Revenue split.</h1>
           <p className="mt-3 text-floodlight/70 text-base">Tune commission rates per stream and pull payout reports.</p>
         </div>
@@ -101,7 +101,7 @@ const AdminCommissions = () => {
               ].map((row) => (
                 <div key={row.label} className="flex justify-between items-center py-3 border-b border-line last:border-0">
                   <span className="text-floodlight text-sm">{row.label}</span>
-                  <span className="font-display tnum text-2xl text-lime">{row.value}<span className="text-muted text-sm">%</span></span>
+                  <span className="font-display tnum text-2xl text-saffron">{row.value}<span className="text-muted text-sm">%</span></span>
                 </div>
               ))}
             </div>
@@ -126,7 +126,7 @@ const AdminCommissions = () => {
                       max="50"
                       value={commissionRates[field.key]}
                       onChange={(e) => setCommissionRates({ ...commissionRates, [field.key]: parseInt(e.target.value) || 0 })}
-                      className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 font-display tnum text-xl"
+                      className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 font-display tnum text-xl"
                     />
                   </div>
                 ))}
@@ -143,7 +143,7 @@ const AdminCommissions = () => {
                   {error ? (
                     <span className="text-saffron">⚠ {error}</span>
                   ) : savedAt ? (
-                    <span className="text-lime">✓ Saved · {new Date(savedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span>
+                    <span className="text-saffron">✓ Saved · {new Date(savedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}</span>
                   ) : (
                     <span className="text-muted">Live config · /api/admin/config/commissions</span>
                   )}
@@ -163,11 +163,11 @@ const AdminCommissions = () => {
               { title: 'Commission report', sub: 'Per-role earnings · cuts' },
               { title: 'Full financial data', sub: 'Settlements · taxes · payouts' },
             ].map((card) => (
-              <button key={card.title} className="bg-base hover:bg-surface-2/40 border border-line hover:border-lime/40 p-5 rounded-xl text-left transition-colors group">
+              <button key={card.title} className="bg-base hover:bg-surface-2/40 border border-line hover:border-saffron/40 p-5 rounded-xl text-left transition-colors group">
                 <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">Download</div>
                 <h3 className="mt-2 font-display text-floodlight text-base uppercase tracking-wide">{card.title}</h3>
                 <p className="mt-1 text-floodlight/60 text-xs">{card.sub}</p>
-                <div className="mt-3 font-mono text-[10px] text-lime uppercase tracking-[0.22em]">CSV →</div>
+                <div className="mt-3 font-mono text-[10px] text-saffron uppercase tracking-[0.22em]">CSV →</div>
               </button>
             ))}
           </div>

@@ -190,7 +190,7 @@ const AdminAnalytics = () => {
  <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
  <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
  <div>
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ analytics · {timeRange}d</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ analytics · {timeRange}d</div>
  <h1 className="display text-floodlight text-5xl lg:text-6xl">Stadium pulse.</h1>
  <p className="mt-3 text-floodlight/70 text-base">Network composition, role mix and roster trends.</p>
  </div>
@@ -198,7 +198,7 @@ const AdminAnalytics = () => {
  <select
  value={timeRange}
  onChange={(e) => setTimeRange(e.target.value)}
- className="bg-base border border-line text-floodlight px-4 py-2.5 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 text-sm"
+ className="bg-base border border-line text-floodlight px-4 py-2.5 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 text-sm"
  >
  <option value="7">Last 7 days</option>
  <option value="30">Last 30 days</option>
@@ -231,7 +231,7 @@ const AdminAnalytics = () => {
 
  {loading ? (
  <div className="border border-line rounded-2xl py-20 text-center">
- <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+ <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
  <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Polling the network…</p>
  </div>
  ) : (
@@ -303,7 +303,7 @@ const AdminAnalytics = () => {
  ].map((row) => (
  <div key={row.label} className="flex justify-between items-center py-3 border-b border-line last:border-0">
  <span className="text-floodlight text-sm">{row.label}</span>
- <span className={`font-display tnum text-xl ${row.accent ? 'text-lime' : 'text-floodlight'}`}>{row.value}</span>
+ <span className={`font-display tnum text-xl ${row.accent ? 'text-saffron' : 'text-floodlight'}`}>{row.value}</span>
  </div>
  ))}
  </div>

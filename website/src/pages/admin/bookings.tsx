@@ -168,7 +168,7 @@ const AdminBookings = () => {
  {/* Page header */}
  <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
  <div>
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ bookings · operator view</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ bookings · operator view</div>
  <h1 className="display text-floodlight text-5xl lg:text-6xl">Session board.</h1>
  <p className="mt-3 text-floodlight/70 text-base">Monitor and direct every coach booking on the network.</p>
  </div>
@@ -211,7 +211,7 @@ const AdminBookings = () => {
  </div>
  <div className="relative bg-base p-6">
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S03 · confirmed</div>
- <div className="mt-4 font-display tnum text-3xl lg:text-4xl leading-none text-lime">{stats.confirmed}</div>
+ <div className="mt-4 font-display tnum text-3xl lg:text-4xl leading-none text-saffron">{stats.confirmed}</div>
  <div className="mt-3 text-floodlight/75 text-sm">Confirmed</div>
  </div>
  <div className="relative bg-base p-6">
@@ -237,7 +237,7 @@ const AdminBookings = () => {
  value={searchTerm}
  onChange={(e) => setSearchTerm(e.target.value)}
  placeholder="User, coach or booking ID"
- className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+ className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
  />
  </div>
  <div>
@@ -245,7 +245,7 @@ const AdminBookings = () => {
  <select
  value={statusFilter}
  onChange={(e) => setStatusFilter(e.target.value)}
- className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+ className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
  >
  <option value="all">All status</option>
  <option value="pending">Pending</option>
@@ -268,7 +268,7 @@ const AdminBookings = () => {
 
  {loading ? (
  <div className="border border-line rounded-2xl py-20 text-center">
- <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+ <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
  <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Loading bookings…</p>
  </div>
  ) : (
@@ -286,7 +286,7 @@ const AdminBookings = () => {
  {filteredBookings.length > 0 ? (
  filteredBookings.map((booking) => (
  <tr key={booking._id} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
- <td className="px-5 py-3.5 whitespace-nowrap text-xs font-mono text-lime">
+ <td className="px-5 py-3.5 whitespace-nowrap text-xs font-mono text-saffron">
  {booking._id.substring(0, 8)}…
  </td>
  <td className="px-5 py-3.5 whitespace-nowrap">
@@ -306,7 +306,7 @@ const AdminBookings = () => {
  </td>
  <td className="px-5 py-3.5 whitespace-nowrap">
  <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
- booking.status === 'confirmed' || booking.status === 'completed' ? 'border-lime/40 text-lime bg-lime/10' :
+ booking.status === 'confirmed' || booking.status === 'completed' ? 'border-saffron/40 text-saffron bg-saffron/10' :
  booking.status === 'pending' ? 'border-saffron/40 text-saffron bg-saffron/10' :
  booking.status === 'cancelled' || booking.status === 'rejected' ? 'border-saffron/40 text-saffron bg-saffron/10' :
  'border-line text-muted'
@@ -319,7 +319,7 @@ const AdminBookings = () => {
  <select
  value={booking.status}
  onChange={(e) => updateBookingStatus(booking._id, e.target.value)}
- className="text-xs font-mono uppercase tracking-wider bg-base border border-line text-floodlight px-3 py-2 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+ className="text-xs font-mono uppercase tracking-wider bg-base border border-line text-floodlight px-3 py-2 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
  >
  <option value="pending">Pending</option>
  <option value="confirmed">Confirmed</option>

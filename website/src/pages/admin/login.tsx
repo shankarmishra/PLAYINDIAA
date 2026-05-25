@@ -93,8 +93,8 @@ const AdminLogin = () => {
 
       {/* Diagonal sliver */}
       <div className="absolute top-0 right-0 w-1/2 h-2 bg-saffron" aria-hidden="true" />
-      <div className="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-lime" aria-hidden="true" />
-      <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-lime" aria-hidden="true" />
+      <div className="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-saffron" aria-hidden="true" />
+      <div className="absolute bottom-0 right-0 w-12 h-12 border-b-2 border-r-2 border-saffron" aria-hidden="true" />
 
       <div className="relative max-w-md w-full">
         {/* Floating brand */}
@@ -189,7 +189,7 @@ const AdminLogin = () => {
         </div>
 
         <div className="mt-6 flex items-center justify-between text-xs text-muted">
-          <Link href="/login" className="hover:text-lime transition-colors">
+          <Link href="/login" className="hover:text-saffron transition-colors">
             ← Player / coach login
           </Link>
           <span className="font-mono uppercase tracking-[0.18em]">Authorised personnel only</span>

@@ -207,9 +207,9 @@ const AdminSupport = () => {
 
   const statusPill = (status: string) => {
     const map: any = {
-      open: 'border-lime/40 text-lime bg-lime/10',
+      open: 'border-saffron/40 text-saffron bg-saffron/10',
       in_progress: 'border-saffron/40 text-saffron bg-saffron/10',
-      resolved: 'border-lime/40 text-lime bg-lime/10',
+      resolved: 'border-saffron/40 text-saffron bg-saffron/10',
       closed: 'border-line text-muted bg-base',
     };
     return map[status] || 'border-line text-muted';
@@ -217,7 +217,7 @@ const AdminSupport = () => {
 
   const priorityPill = (priority: string) => {
     const map: any = {
-      low: 'border-lime/40 text-lime bg-lime/10',
+      low: 'border-saffron/40 text-saffron bg-saffron/10',
       medium: 'border-saffron/40 text-saffron bg-saffron/10',
       high: 'border-saffron/40 text-saffron bg-saffron/10',
       urgent: 'border-saffron/40 text-saffron bg-saffron/10',
@@ -237,7 +237,7 @@ const AdminSupport = () => {
       <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
         <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ support · operator view</div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ support · operator view</div>
             <h1 className="display text-floodlight text-5xl lg:text-6xl">Help desk.</h1>
             <p className="mt-3 text-floodlight/70 text-base">Triage and resolve every player, coach and store ticket.</p>
           </div>
@@ -275,7 +275,7 @@ const AdminSupport = () => {
           </div>
           <div className="relative bg-base p-6">
             <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S02 · open</div>
-            <div className={`mt-4 font-display tnum text-3xl lg:text-4xl leading-none ${stats.open > 0 ? 'text-lime' : 'text-floodlight'}`}>{stats.open}</div>
+            <div className={`mt-4 font-display tnum text-3xl lg:text-4xl leading-none ${stats.open > 0 ? 'text-saffron' : 'text-floodlight'}`}>{stats.open}</div>
             <div className="mt-3 text-floodlight/75 text-sm">Open</div>
           </div>
           <div className="relative bg-base p-6">
@@ -304,7 +304,7 @@ const AdminSupport = () => {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
               >
                 <option value="all">All status</option>
                 <option value="open">Open</option>
@@ -318,7 +318,7 @@ const AdminSupport = () => {
               <select
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
-                className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
               >
                 <option value="all">All priorities</option>
                 <option value="low">Low</option>
@@ -343,7 +343,7 @@ const AdminSupport = () => {
           <div className="lg:col-span-2">
             {loading ? (
               <div className="border border-line rounded-2xl py-20 text-center">
-                <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+                <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
                 <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Loading tickets…</p>
               </div>
             ) : (
@@ -364,10 +364,10 @@ const AdminSupport = () => {
                             key={ticket._id}
                             onClick={() => setSelectedTicket(ticket)}
                             className={`cursor-pointer border-b border-line last:border-0 transition-colors ${
-                              selectedTicket?._id === ticket._id ? 'bg-lime/10' : 'hover:bg-surface-2/40'
+                              selectedTicket?._id === ticket._id ? 'bg-saffron/10' : 'hover:bg-surface-2/40'
                             }`}
                           >
-                            <td className="px-5 py-3.5 whitespace-nowrap text-xs font-mono text-lime">
+                            <td className="px-5 py-3.5 whitespace-nowrap text-xs font-mono text-saffron">
                               {ticket._id.substring(0, 8)}…
                             </td>
                             <td className="px-5 py-3.5 whitespace-nowrap">
@@ -415,7 +415,7 @@ const AdminSupport = () => {
             {selectedTicket ? (
               <div className="card p-6">
                 <div className="mb-5 pb-4 border-b border-line">
-                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-2">/ ticket · {selectedTicket._id.substring(0, 8)}</div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-2">/ ticket · {selectedTicket._id.substring(0, 8)}</div>
                   <h3 className="font-display text-floodlight text-xl mb-3 uppercase tracking-wide">{selectedTicket.subject}</h3>
                   <div className="flex flex-wrap gap-2 mb-4">
                     <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${statusPill(selectedTicket.status)}`}>
@@ -439,7 +439,7 @@ const AdminSupport = () => {
                   <select
                     value={selectedTicket.status}
                     onChange={(e) => updateTicketStatus(selectedTicket._id, e.target.value)}
-                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                    className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
                   >
                     <option value="open">Open</option>
                     <option value="in_progress">In Progress</option>
@@ -454,7 +454,7 @@ const AdminSupport = () => {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     rows={4}
-                    className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 resize-none"
+                    className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 resize-none"
                     placeholder="Type your reply…"
                   />
                   <button

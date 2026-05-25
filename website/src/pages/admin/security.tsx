@@ -91,7 +91,7 @@ const SecurityPage = () => {
   const Toggle = ({ on, onChange }: { on: boolean; onChange: () => void }) => (
     <label className="relative inline-flex items-center cursor-pointer">
       <input type="checkbox" checked={on} onChange={onChange} className="sr-only" />
-      <span className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${on ? 'bg-lime' : 'bg-line'}`}>
+      <span className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${on ? 'bg-saffron' : 'bg-line'}`}>
         <span className={`inline-block h-5 w-5 rounded-full bg-base transition-transform ${on ? 'translate-x-5' : 'translate-x-0.5'}`} />
       </span>
     </label>
@@ -108,7 +108,7 @@ const SecurityPage = () => {
 
       <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
         <div className="mb-10">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ security · operator view</div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ security · operator view</div>
           <h1 className="display text-floodlight text-5xl lg:text-6xl">Perimeter watch.</h1>
           <p className="mt-3 text-floodlight/70 text-base">Guards, alerts and audit trail for the control room.</p>
         </div>
@@ -152,7 +152,7 @@ const SecurityPage = () => {
                   type="email"
                   value={securityEmail}
                   onChange={(e) => setSecurityEmail(e.target.value)}
-                  className="w-full bg-surface border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                  className="w-full bg-surface border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
                   placeholder="Enter security email address"
                 />
                 <p className="text-muted text-xs mt-3">
@@ -183,7 +183,7 @@ const SecurityPage = () => {
                             <td className="px-5 py-3 text-sm text-floodlight">{log.user}</td>
                             <td className="px-5 py-3 text-sm text-floodlight">{log.action}</td>
                             <td className="px-5 py-3 text-xs font-mono text-muted">{log.time}</td>
-                            <td className="px-5 py-3 text-xs font-mono text-lime">{log.ip}</td>
+                            <td className="px-5 py-3 text-xs font-mono text-saffron">{log.ip}</td>
                           </tr>
                         ))
                       ) : (

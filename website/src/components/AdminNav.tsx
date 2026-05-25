@@ -66,7 +66,7 @@ const AdminNav: React.FC<AdminNavProps> = ({ adminInfo, onLogout }) => {
                 key={l.href}
                 href={l.href}
                 className={`relative px-3 py-1.5 text-sm rounded-md transition-colors ${
-                  isActive(l.href) ? 'text-base bg-lime' : 'text-floodlight hover:text-lime'
+                  isActive(l.href) ? 'text-base bg-saffron' : 'text-floodlight hover:text-saffron'
                 }`}
               >
                 {l.label}
@@ -79,7 +79,7 @@ const AdminNav: React.FC<AdminNavProps> = ({ adminInfo, onLogout }) => {
                 onClick={() => setMoreOpen((v) => !v)}
                 onBlur={() => setTimeout(() => setMoreOpen(false), 150)}
                 className={`px-3 py-1.5 text-sm rounded-md transition-colors inline-flex items-center gap-1 ${
-                  SECONDARY.some((s) => isActive(s.href)) ? 'text-lime' : 'text-floodlight hover:text-lime'
+                  SECONDARY.some((s) => isActive(s.href)) ? 'text-saffron' : 'text-floodlight hover:text-saffron'
                 }`}
               >
                 More
@@ -94,7 +94,7 @@ const AdminNav: React.FC<AdminNavProps> = ({ adminInfo, onLogout }) => {
                       key={l.href}
                       href={l.href}
                       className={`block px-4 py-2.5 text-sm transition-colors ${
-                        isActive(l.href) ? 'text-lime bg-base' : 'text-floodlight hover:bg-base hover:text-lime'
+                        isActive(l.href) ? 'text-saffron bg-base' : 'text-floodlight hover:bg-base hover:text-saffron'
                       }`}
                     >
                       {l.label}
@@ -153,7 +153,7 @@ const AdminNav: React.FC<AdminNavProps> = ({ adminInfo, onLogout }) => {
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className={`px-3 py-2.5 rounded-md text-sm ${
-                  isActive(l.href) ? 'text-base bg-lime' : 'text-floodlight hover:bg-surface'
+                  isActive(l.href) ? 'text-base bg-saffron' : 'text-floodlight hover:bg-surface'
                 }`}
               >
                 {l.label}

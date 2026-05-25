@@ -166,7 +166,7 @@ const AdminOrders = () => {
  {/* Page header */}
  <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
  <div>
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ orders · operator view</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ orders · operator view</div>
  <h1 className="display text-floodlight text-5xl lg:text-6xl">Order book.</h1>
  <p className="mt-3 text-floodlight/70 text-base">Track and dispatch every store order across the network.</p>
  </div>
@@ -204,7 +204,7 @@ const AdminOrders = () => {
  </div>
  <div className="relative bg-base p-6 lg:p-7">
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S02 · revenue</div>
- <div className="mt-4 font-display tnum text-4xl lg:text-5xl leading-none text-lime">{stats.totalRevenue.toLocaleString()}</div>
+ <div className="mt-4 font-display tnum text-4xl lg:text-5xl leading-none text-saffron">{stats.totalRevenue.toLocaleString()}</div>
  <div className="mt-3 text-floodlight/75 text-sm">Gross revenue</div>
  </div>
  <div className="relative bg-base p-6 lg:p-7">
@@ -230,7 +230,7 @@ const AdminOrders = () => {
  value={searchTerm}
  onChange={(e) => setSearchTerm(e.target.value)}
  placeholder="User, store or order ID"
- className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+ className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
  />
  </div>
  <div>
@@ -238,7 +238,7 @@ const AdminOrders = () => {
  <select
  value={statusFilter}
  onChange={(e) => setStatusFilter(e.target.value)}
- className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+ className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
  >
  <option value="all">All status</option>
  <option value="pending">Pending</option>
@@ -262,7 +262,7 @@ const AdminOrders = () => {
 
  {loading ? (
  <div className="border border-line rounded-2xl py-20 text-center">
- <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+ <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
  <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Loading orders…</p>
  </div>
  ) : (
@@ -280,7 +280,7 @@ const AdminOrders = () => {
  {filteredOrders.length > 0 ? (
  filteredOrders.map((order) => (
  <tr key={order._id} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
- <td className="px-5 py-3.5 whitespace-nowrap text-xs font-mono text-lime">
+ <td className="px-5 py-3.5 whitespace-nowrap text-xs font-mono text-saffron">
  {order._id.substring(0, 8)}…
  </td>
  <td className="px-5 py-3.5 whitespace-nowrap">
@@ -301,9 +301,9 @@ const AdminOrders = () => {
  </td>
  <td className="px-5 py-3.5 whitespace-nowrap">
  <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
- order.status === 'delivered' ? 'border-lime/40 text-lime bg-lime/10' :
+ order.status === 'delivered' ? 'border-saffron/40 text-saffron bg-saffron/10' :
  order.status === 'pending' || order.status === 'processing' ? 'border-saffron/40 text-saffron bg-saffron/10' :
- order.status === 'shipped' ? 'border-lime/40 text-lime bg-lime/10' :
+ order.status === 'shipped' ? 'border-saffron/40 text-saffron bg-saffron/10' :
  order.status === 'cancelled' || order.status === 'returned' ? 'border-saffron/40 text-saffron bg-saffron/10' :
  'border-line text-muted'
  }`}>
@@ -315,7 +315,7 @@ const AdminOrders = () => {
  <select
  value={order.status}
  onChange={(e) => updateOrderStatus(order._id, e.target.value)}
- className="text-xs font-mono uppercase tracking-wider bg-base border border-line text-floodlight px-3 py-2 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+ className="text-xs font-mono uppercase tracking-wider bg-base border border-line text-floodlight px-3 py-2 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
  >
  <option value="pending">Pending</option>
  <option value="processing">Processing</option>

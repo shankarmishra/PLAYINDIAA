@@ -139,7 +139,7 @@ const AdminShopPage = () => {
  <AdminNav />
  <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
  <div className="border border-line rounded-2xl py-20 text-center">
- <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+ <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
  <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Loading shop analytics…</p>
  </div>
  </div>
@@ -161,7 +161,7 @@ const AdminShopPage = () => {
  toastMessage.type === 'error'
  ? 'border-saffron/40 bg-saffron/20 text-saffron'
  : toastMessage.type === 'success'
- ? 'border-lime/40 bg-lime/20 text-lime'
+ ? 'border-saffron/40 bg-saffron/20 text-saffron'
  : 'border-line bg-surface text-floodlight'
  }`}
  >
@@ -171,7 +171,7 @@ const AdminShopPage = () => {
 
  <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
  <div>
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ shop · operator view</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ shop · operator view</div>
  <h1 className="display text-floodlight text-5xl lg:text-6xl">Store grid.</h1>
  <p className="mt-3 text-floodlight/70 text-base">Network of stores, top inventory and order pipeline.</p>
  </div>
@@ -197,7 +197,7 @@ const AdminShopPage = () => {
  type="date"
  value={dateRange.startDate}
  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDateRange({ ...dateRange, startDate: e.target.value })}
- className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+ className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
  />
  </div>
  <div>
@@ -207,7 +207,7 @@ const AdminShopPage = () => {
  type="date"
  value={dateRange.endDate}
  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setDateRange({ ...dateRange, endDate: e.target.value })}
- className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+ className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
  />
  </div>
  <div>
@@ -215,7 +215,7 @@ const AdminShopPage = () => {
  <select
  value={selectedStore}
  onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setSelectedStore(e.target.value)}
- className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+ className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
  >
  <option value="">All Stores</option>
  {analytics?.storeAnalytics.map((store) => (
@@ -247,7 +247,7 @@ const AdminShopPage = () => {
  </div>
  <div className="relative bg-base p-6">
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">S04 · revenue</div>
- <div className="mt-4 font-display tnum text-2xl lg:text-3xl leading-none text-lime">{analytics?.overview.totalRevenue?.toLocaleString() || 0}</div>
+ <div className="mt-4 font-display tnum text-2xl lg:text-3xl leading-none text-saffron">{analytics?.overview.totalRevenue?.toLocaleString() || 0}</div>
  <div className="mt-3 text-floodlight/75 text-sm">Total revenue</div>
  </div>
  <div className="relative bg-base p-6">
@@ -277,14 +277,14 @@ const AdminShopPage = () => {
  <td className="px-5 py-3.5 whitespace-nowrap text-xs font-mono text-muted">{store.storeEmail}</td>
  <td className="px-5 py-3.5 whitespace-nowrap text-right font-display tnum text-floodlight">{store.totalProducts}</td>
  <td className="px-5 py-3.5 whitespace-nowrap text-right font-display tnum text-floodlight">{store.totalOrders}</td>
- <td className="px-5 py-3.5 whitespace-nowrap text-right font-display tnum text-lime">{store.totalRevenue?.toLocaleString() || 0}</td>
+ <td className="px-5 py-3.5 whitespace-nowrap text-right font-display tnum text-saffron">{store.totalRevenue?.toLocaleString() || 0}</td>
  <td className="px-5 py-3.5 whitespace-nowrap text-xs font-mono text-muted">
  {store.lastProductAdded ? new Date(store.lastProductAdded).toLocaleDateString() : 'N/A'}
  </td>
  <td className="px-5 py-3.5 whitespace-nowrap">
  <button
  onClick={() => viewStoreDetails(store._id)}
- className="p-2 text-lime hover:bg-lime/10 rounded-lg transition-colors border border-line hover:border-lime/40"
+ className="p-2 text-saffron hover:bg-saffron/10 rounded-lg transition-colors border border-line hover:border-saffron/40"
  aria-label="View Details"
  >
  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
@@ -318,11 +318,11 @@ const AdminShopPage = () => {
  <tr key={product._id} className="border-b border-line last:border-0 hover:bg-surface-2/40 transition-colors">
  <td className="px-5 py-3.5 whitespace-nowrap font-semibold text-floodlight">{product.name}</td>
  <td className="px-5 py-3.5 whitespace-nowrap">
- <span className="inline-flex items-center text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border border-line text-lime bg-lime/5">{product.category}</span>
+ <span className="inline-flex items-center text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border border-line text-saffron bg-saffron/5">{product.category}</span>
  </td>
  <td className="px-5 py-3.5 whitespace-nowrap text-sm text-floodlight">{product.storeId?.storeName || 'N/A'}</td>
  <td className="px-5 py-3.5 whitespace-nowrap text-right font-display tnum text-floodlight">{product.inventory?.totalSold || 0}</td>
- <td className="px-5 py-3.5 whitespace-nowrap text-right font-display tnum text-lime">{product.revenue?.toLocaleString() || 0}</td>
+ <td className="px-5 py-3.5 whitespace-nowrap text-right font-display tnum text-saffron">{product.revenue?.toLocaleString() || 0}</td>
  </tr>
  ))}
  </tbody>
@@ -336,9 +336,9 @@ const AdminShopPage = () => {
  <h2 className="mt-1 font-display text-floodlight text-2xl mb-5">Order status breakdown</h2>
  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
  {analytics?.orderStatusBreakdown.map((status) => (
- <div key={status._id} className="p-5 bg-base border border-line rounded-xl hover:border-lime/40 transition-colors">
+ <div key={status._id} className="p-5 bg-base border border-line rounded-xl hover:border-saffron/40 transition-colors">
  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted mb-2">{status._id.toUpperCase()}</p>
- <p className="font-display tnum text-3xl text-lime">{status.count}</p>
+ <p className="font-display tnum text-3xl text-saffron">{status.count}</p>
  <p className="text-sm text-floodlight/70 mt-1 font-mono">{status.totalAmount.toLocaleString()}</p>
  </div>
  ))}
@@ -351,7 +351,7 @@ const AdminShopPage = () => {
  <div className="bg-surface border border-line rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto text-floodlight" onClick={(e) => e.stopPropagation()}>
  <div className="p-6 border-b border-line flex justify-between items-center">
  <div>
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime">/ store · details</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron">/ store · details</div>
  <h3 className="display text-floodlight text-2xl mt-1">Store dossier</h3>
  </div>
  <button
@@ -383,7 +383,7 @@ const AdminShopPage = () => {
  ].map((stat) => (
  <div key={stat.label} className="bg-base border border-line p-4 rounded-lg">
  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">{stat.label}</p>
- <p className={`font-display tnum text-xl mt-2 ${stat.accent ? 'text-lime' : 'text-floodlight'}`}>{stat.value}</p>
+ <p className={`font-display tnum text-xl mt-2 ${stat.accent ? 'text-saffron' : 'text-floodlight'}`}>{stat.value}</p>
  </div>
  ))}
  </div>
@@ -391,10 +391,10 @@ const AdminShopPage = () => {
  <p className="font-display text-floodlight text-base mb-3 uppercase tracking-wide">Recent products ({selectedStoreDetails.products.length})</p>
  <div className="max-h-60 overflow-y-auto space-y-2">
  {selectedStoreDetails.products.slice(0, 5).map((product: any) => (
- <div key={product._id} className="p-3 bg-base border border-line rounded-lg hover:border-lime/40 transition-colors">
+ <div key={product._id} className="p-3 bg-base border border-line rounded-lg hover:border-saffron/40 transition-colors">
  <p className="font-semibold text-floodlight text-sm">{product.name}</p>
  <p className="text-xs font-mono text-muted mt-1">
- <span className="text-lime">{product.price.selling}</span> · Added {new Date(product.createdAt).toLocaleDateString()}
+ <span className="text-saffron">{product.price.selling}</span> · Added {new Date(product.createdAt).toLocaleDateString()}
  </p>
  </div>
  ))}

@@ -255,7 +255,7 @@ const AdminUsers = () => {
         {/* Page header */}
         <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ users · operator view</div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ users · operator view</div>
             <h1 className="display text-floodlight text-5xl lg:text-6xl">User registry.</h1>
             <p className="mt-3 text-floodlight/70 text-base">Manage every player, coach, store and delivery account on the network.</p>
           </div>
@@ -324,7 +324,7 @@ const AdminUsers = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Name, email or mobile"
-                className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                className="w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
               />
             </div>
             <div>
@@ -332,7 +332,7 @@ const AdminUsers = () => {
               <select
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value)}
-                className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
               >
                 <option value="all">All roles</option>
                 <option value="user">Player</option>
@@ -346,7 +346,7 @@ const AdminUsers = () => {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                className="w-full bg-base border border-line text-floodlight px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
               >
                 <option value="all">All status</option>
                 <option value="active">Active</option>
@@ -369,7 +369,7 @@ const AdminUsers = () => {
 
         {loading ? (
           <div className="border border-line rounded-2xl py-20 text-center">
-            <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+            <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
             <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Loading registry…</p>
           </div>
         ) : (
@@ -377,7 +377,7 @@ const AdminUsers = () => {
             <div className="border-b border-line px-5 py-4 flex justify-between items-center">
               <div>
                 <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ roster</div>
-                <h3 className="mt-1 font-display text-floodlight text-xl">User list <span className="text-lime tnum">({filteredUsers.length})</span></h3>
+                <h3 className="mt-1 font-display text-floodlight text-xl">User list <span className="text-saffron tnum">({filteredUsers.length})</span></h3>
               </div>
             </div>
             <div className="overflow-x-auto">
@@ -396,7 +396,7 @@ const AdminUsers = () => {
                         <td className="px-5 py-3.5 whitespace-nowrap">
                           <div className="flex items-center gap-3">
                             <div className="flex-shrink-0 h-10 w-10 bg-surface-2 border border-line rounded-full flex items-center justify-center">
-                              <span className="text-lime font-display text-base">{user.name.charAt(0).toUpperCase()}</span>
+                              <span className="text-saffron font-display text-base">{user.name.charAt(0).toUpperCase()}</span>
                             </div>
                             <div>
                               <div className="text-sm font-semibold text-floodlight">{user.name}</div>
@@ -411,7 +411,7 @@ const AdminUsers = () => {
                         </td>
                         <td className="px-5 py-3.5 whitespace-nowrap">
                           <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
-                            user.status === 'active' ? 'border-lime/40 text-lime bg-lime/10' :
+                            user.status === 'active' ? 'border-saffron/40 text-saffron bg-saffron/10' :
                             user.status === 'pending' ? 'border-saffron/40 text-saffron bg-saffron/10' :
                             user.status === 'rejected' || user.status === 'suspended' ? 'border-saffron/40 text-saffron bg-saffron/10' :
                             'border-line text-muted'
@@ -427,7 +427,7 @@ const AdminUsers = () => {
                           <select
                             value={user.status}
                             onChange={(e) => updateUserStatus(user._id, e.target.value)}
-                            className="text-xs font-mono uppercase tracking-wider bg-base border border-line text-floodlight px-3 py-2 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30"
+                            className="text-xs font-mono uppercase tracking-wider bg-base border border-line text-floodlight px-3 py-2 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30"
                           >
                             <option value="pending">Pending</option>
                             <option value="active">Active</option>

@@ -75,7 +75,7 @@ const AdminSettings = () => {
  }
  };
 
- const inputCls = "w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30";
+ const inputCls = "w-full bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3 rounded-lg focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30";
  const labelCls = "block text-[11px] font-mono uppercase tracking-[0.22em] text-muted mb-2";
 
  return (
@@ -89,7 +89,7 @@ const AdminSettings = () => {
 
  <div className="max-w-[1600px] mx-auto px-5 lg:px-8 py-10">
  <div className="mb-10">
- <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ settings · operator view</div>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ settings · operator view</div>
  <h1 className="display text-floodlight text-5xl lg:text-6xl">Control deck.</h1>
  <p className="mt-3 text-floodlight/70 text-base">Platform identity, commission baselines and feature toggles.</p>
  </div>
@@ -187,11 +187,11 @@ const AdminSettings = () => {
  key={feat.id}
  htmlFor={feat.id}
  className={`flex items-center justify-between p-4 bg-base rounded-xl border cursor-pointer transition-colors ${
- on ? 'border-lime/40' : 'border-line hover:border-lime/30'
+ on ? 'border-saffron/40' : 'border-line hover:border-saffron/30'
  }`}
  >
  <span className="font-display text-floodlight text-sm uppercase tracking-wide">{feat.label}</span>
- <span className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${on ? 'bg-lime' : 'bg-line'}`}>
+ <span className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${on ? 'bg-saffron' : 'bg-line'}`}>
  <input
  type="checkbox"
  id={feat.id}

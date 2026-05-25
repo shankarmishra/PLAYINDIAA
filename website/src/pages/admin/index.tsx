@@ -346,7 +346,7 @@ const AdminDashboard = () => {
         {/* Page header */}
         <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime mb-3">/ overview · {new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ overview · {new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</div>
             <h1 className="display text-floodlight text-5xl lg:text-6xl">
               Control room.
             </h1>
@@ -384,7 +384,7 @@ const AdminDashboard = () => {
 
         {loading ? (
           <div className="border border-line rounded-2xl py-20 text-center">
-            <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-lime animate-spin" />
+            <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
             <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Polling the network…</p>
           </div>
         ) : (
@@ -440,7 +440,7 @@ const AdminDashboard = () => {
                   ))}
                 </div>
 
-                <Link href="/admin/approvals" className="mt-5 inline-flex link-athletic text-lime">
+                <Link href="/admin/approvals" className="mt-5 inline-flex link-athletic text-saffron">
                   Open queue →
                 </Link>
               </div>
@@ -458,7 +458,7 @@ const AdminDashboard = () => {
                   { href: '/admin/analytics', label: 'Analytics', icon: 'M5 26V8M5 26h22M9 22l5-6 4 4 8-10' },
                 ].map((a) => (
                   <Link key={a.href} href={a.href} className="card p-5 group">
-                    <svg viewBox="0 0 32 32" className="w-6 h-6 text-lime group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" strokeWidth="1.8">
+                    <svg viewBox="0 0 32 32" className="w-6 h-6 text-saffron group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" strokeWidth="1.8">
                       <path d={a.icon} />
                     </svg>
                     <div className="mt-3 font-display text-floodlight text-base">{a.label}</div>
@@ -496,7 +496,7 @@ const AdminDashboard = () => {
                         <td className="px-5 py-3.5">
                           <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2 py-1 rounded-full border ${
                             a.status === 'Pending' ? 'border-saffron/40 text-saffron bg-saffron/10' :
-                            a.status === 'Approved' || a.status === 'active' ? 'border-lime/40 text-lime bg-lime/10' :
+                            a.status === 'Approved' || a.status === 'active' ? 'border-saffron/40 text-saffron bg-saffron/10' :
                             a.status === 'rejected' ? 'border-saffron/40 text-saffron bg-saffron/10' :
                             'border-line text-floodlight'
                           }`}>
@@ -506,7 +506,7 @@ const AdminDashboard = () => {
                         </td>
                         <td className="px-5 py-3.5 text-right">
                           {a.status === 'Pending' && (
-                            <Link href={`/admin/approvals?type=${a.type}`} className="link-athletic text-lime">
+                            <Link href={`/admin/approvals?type=${a.type}`} className="link-athletic text-saffron">
                               Review →
                             </Link>
                           )}
@@ -542,7 +542,7 @@ const StatCell: React.FC<{ index: string; label: string; value: string; sub: str
       {value}
     </div>
     <div className="mt-3 text-floodlight/75 text-sm">{label}</div>
-    <div className={`mt-5 h-px bg-line transition-colors ${tone === 'saffron' ? 'group-hover:bg-saffron' : 'group-hover:bg-lime'}`} />
+    <div className={`mt-5 h-px bg-line transition-colors ${tone === 'saffron' ? 'group-hover:bg-saffron' : 'group-hover:bg-saffron'}`} />
   </div>
 );
 
