@@ -124,8 +124,8 @@ const FindPlayersPage: React.FC = () => {
  onClick={() => setActiveSport(s.id)}
  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm border transition-all ${
  activeSport === s.id
- ? 'bg-lime text-base border-lime'
- : 'bg-base text-floodlight border-line hover:border-lime'
+ ? 'bg-saffron text-base border-saffron'
+ : 'bg-base text-floodlight border-line hover:border-saffron'
  }`}
  >
  {s.label}
@@ -289,7 +289,7 @@ const PlayerCard: React.FC<{ player: typeof PLAYERS[number] }> = ({ player }) =>
  <div className="flex items-start gap-4">
  <div className="relative flex-shrink-0">
  <img src={player.img} alt={player.name} loading="lazy" className="w-16 h-16 rounded-full border-2 border-line object-cover" />
- <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-lime border-2 border-base" title="Online now" />
+ <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-saffron border-2 border-base" title="Online now" />
  </div>
  <div className="flex-1 min-w-0">
  <div className="flex items-baseline justify-between gap-2">
@@ -297,7 +297,7 @@ const PlayerCard: React.FC<{ player: typeof PLAYERS[number] }> = ({ player }) =>
  <span className="font-mono text-xs text-saffron tnum flex-shrink-0">{player.km}km</span>
  </div>
  <div className="font-mono text-[10px] uppercase tracking-wider text-muted">{player.handle}</div>
- <div className="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-lime/10 border border-lime/30 text-[10px] font-mono uppercase tracking-wider text-saffron">
+ <div className="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-saffron/10 border border-saffron/30 text-[10px] font-mono uppercase tracking-wider text-saffron">
  {player.sport} · {player.skill}
  </div>
  </div>

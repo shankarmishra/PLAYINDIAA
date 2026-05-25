@@ -228,7 +228,7 @@ const BracketPreview: React.FC = () => (
  {/* Final */}
  <div className="flex flex-col justify-center">
  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted mb-2">Final · Sat 6:00 PM</div>
- <div className="border-2 border-lime rounded-lg p-4 bg-lime/10 text-xs font-mono text-floodlight leading-snug">
+ <div className="border-2 border-saffron rounded-lg p-4 bg-saffron/10 text-xs font-mono text-floodlight leading-snug">
  Semi 1 winner
  <div className="text-muted text-[10px] my-1">vs</div>
  Semi 2 winner
@@ -346,7 +346,7 @@ const RegisterWidget: React.FC = () => {
  return (
  <div id="register" className="lg:sticky lg:top-24">
  <div className="card p-6 relative overflow-hidden">
- <div className="absolute -top-12 -right-12 w-40 h-40 bg-lime/15 blur-3xl rounded-full" />
+ <div className="absolute -top-12 -right-12 w-40 h-40 bg-saffron/15 blur-3xl rounded-full" />
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-4 inline-flex items-center gap-2">
  <span className="chip-dot" />
  {T.status}
@@ -430,7 +430,7 @@ const SponsorsStrip: React.FC = () => (
  <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-line border border-line rounded-2xl overflow-hidden">
  {SPONSORS.map((s) => (
  <div key={s.name} className="bg-base p-6 text-center">
- <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-floodlight text-lime font-display text-xl mb-3">
+ <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-floodlight text-saffron font-display text-xl mb-3">
  {s.letter}
  </div>
  <div className="font-display text-floodlight text-sm">{s.name}</div>

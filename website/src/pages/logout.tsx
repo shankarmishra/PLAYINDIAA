@@ -72,7 +72,7 @@ const LogoutPage = () => {
           <div className="mt-12 card p-7 lg:p-10">
             <div className="grid sm:grid-cols-12 gap-6 items-start">
               <div className="sm:col-span-2">
-                <div className="w-14 h-14 rounded-full bg-lime/15 border border-lime/40 flex items-center justify-center">
+                <div className="w-14 h-14 rounded-full bg-saffron/15 border border-saffron/40 flex items-center justify-center">
                   <svg viewBox="0 0 24 24" className="w-7 h-7 text-saffron" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
                   </svg>
@@ -113,15 +113,15 @@ const LogoutPage = () => {
 
           {/* Footer hints */}
           <div className="mt-10 grid sm:grid-cols-3 gap-3 text-sm">
-            <Link href="/find-players" className="border border-line rounded-xl p-4 hover:border-lime transition-colors">
+            <Link href="/find-players" className="border border-line rounded-xl p-4 hover:border-saffron transition-colors">
               <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">/ explore</div>
               <div className="mt-1 text-floodlight">Find players</div>
             </Link>
-            <Link href="/help" className="border border-line rounded-xl p-4 hover:border-lime transition-colors">
+            <Link href="/help" className="border border-line rounded-xl p-4 hover:border-saffron transition-colors">
               <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">/ self-serve</div>
               <div className="mt-1 text-floodlight">Help centre</div>
             </Link>
-            <Link href="/contact" className="border border-line rounded-xl p-4 hover:border-lime transition-colors">
+            <Link href="/contact" className="border border-line rounded-xl p-4 hover:border-saffron transition-colors">
               <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">/ reach us</div>
               <div className="mt-1 text-floodlight">Contact the team</div>
             </Link>

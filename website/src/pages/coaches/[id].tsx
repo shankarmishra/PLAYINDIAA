@@ -193,7 +193,7 @@ const HeroStrip: React.FC = () => (
  />
  {COACH.verified && (
  <span
- className="absolute -bottom-3 -right-3 w-12 h-12 rounded-full bg-lime border-4 border-base flex items-center justify-center"
+ className="absolute -bottom-3 -right-3 w-12 h-12 rounded-full bg-saffron border-4 border-base flex items-center justify-center"
  title="KYC verified"
  >
  <svg viewBox="0 0 24 24" className="w-6 h-6 text-base" fill="none" stroke="currentColor" strokeWidth="3">
@@ -345,7 +345,7 @@ const ScheduleGrid: React.FC<{
  }
  if (isPicked) {
  return (
- <button key={s.time} onClick={() => setPicked(null)} className={`${base} border-floodlight bg-floodlight text-lime`}>
+ <button key={s.time} onClick={() => setPicked(null)} className={`${base} border-floodlight bg-floodlight text-saffron`}>
  {s.time} ✓
  </button>
  );
@@ -420,7 +420,7 @@ const BookingWidget: React.FC<{
 }> = ({ picked, total }) => (
  <div className="lg:sticky lg:top-24">
  <div className="card p-6 relative overflow-hidden">
- <div className="absolute -top-12 -right-12 w-40 h-40 bg-lime/15 blur-3xl rounded-full" />
+ <div className="absolute -top-12 -right-12 w-40 h-40 bg-saffron/15 blur-3xl rounded-full" />
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-4">
  / your selection
  </div>

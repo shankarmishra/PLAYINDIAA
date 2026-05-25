@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import Layout from '../../components/Layout';
+import DeliveryLayout from '../../components/DeliveryLayout';
 
 const DeliveryEarningsPage = () => {
  const [activeTab, setActiveTab] = useState('overview');
@@ -22,7 +22,7 @@ const DeliveryEarningsPage = () => {
  ];
 
  return (
- <Layout title="Delivery Earnings Dashboard - TeamUp India" description="Track your delivery earnings and performance">
+ <DeliveryLayout title="Delivery Earnings Dashboard - TeamUp India" description="Track your delivery earnings and performance">
  <Head>
  <title>Delivery Earnings Dashboard - TeamUp India</title>
  <meta name="description" content="Track your delivery earnings and performance" />
@@ -301,7 +301,7 @@ const DeliveryEarningsPage = () => {
  )}
  </div>
  </div>
- </Layout>
+ </DeliveryLayout>
  );
 };
 

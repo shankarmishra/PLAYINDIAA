@@ -212,7 +212,7 @@ const SupportPage = () => {
             <div className="card p-7 lg:p-10">
               {submitted ? (
                 <div className="text-center py-8">
-                  <div className="w-16 h-16 rounded-full bg-lime/15 border border-lime/40 flex items-center justify-center mx-auto mb-6">
+                  <div className="w-16 h-16 rounded-full bg-saffron/15 border border-saffron/40 flex items-center justify-center mx-auto mb-6">
                     <svg viewBox="0 0 24 24" className="w-8 h-8 text-saffron" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="m5 12 5 5L20 7" />
                     </svg>
@@ -224,7 +224,7 @@ const SupportPage = () => {
                     <span className="text-floodlight font-mono">{email || 'your email'}</span>{' '}
                     within the day.
                   </p>
-                  <div className="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-lime/50 bg-lime/10">
+                  <div className="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-saffron/50 bg-saffron/10">
                     <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron">ticket</span>
                     <span className="font-display tnum text-floodlight text-xl">{ticketId}</span>
                   </div>
@@ -260,7 +260,7 @@ const SupportPage = () => {
                         required
                         value={category}
                         onChange={(e) => setCategory(e.target.value)}
-                        className="w-full rounded-lg bg-base border border-line text-floodlight px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition appearance-none"
+                        className="w-full rounded-lg bg-base border border-line text-floodlight px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition appearance-none"
                         style={{
                           backgroundImage:
                             'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'8\' viewBox=\'0 0 12 8\' fill=\'none\' stroke=\'%23caff33\' stroke-width=\'2\'><path d=\'M1 1l5 5 5-5\'/></svg>")',
@@ -287,7 +287,7 @@ const SupportPage = () => {
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="What were you trying to do? What happened instead? Booking id, order id, screenshots — paste whatever you have."
-                        className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition resize-none"
+                        className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition resize-none"
                       />
                       <div className="mt-2 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em] text-muted">
                         <span>tip: longer is better — saves a follow-up</span>
@@ -361,7 +361,7 @@ const SupportPage = () => {
                   'For KYC issues, mention which document failed',
                 ].map((t) => (
                   <li key={t} className="flex items-start gap-2.5">
-                    <span className="mt-1.5 inline-block w-1.5 h-1.5 rounded-full bg-lime shrink-0" />
+                    <span className="mt-1.5 inline-block w-1.5 h-1.5 rounded-full bg-saffron shrink-0" />
                     <span>{t}</span>
                   </li>
                 ))}
@@ -406,7 +406,7 @@ const Field: React.FC<{
       value={value}
       placeholder={placeholder}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+      className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition"
     />
   </div>
 );

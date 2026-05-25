@@ -234,7 +234,7 @@ const CoachesPage: React.FC = () => {
  <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
  <div>
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3 flex items-center gap-2">
- <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+ <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />
  / verified roster
  </div>
  <h2 className="display text-floodlight text-5xl lg:text-7xl">
@@ -356,7 +356,7 @@ const CoachesPage: React.FC = () => {
  {/* Coach earnings card */}
  <div className="lg:col-span-5">
  <div className="card p-6 lg:p-7 relative overflow-hidden">
- <div className="absolute -top-12 -right-12 w-40 h-40 bg-lime/15 blur-3xl rounded-full" />
+ <div className="absolute -top-12 -right-12 w-40 h-40 bg-saffron/15 blur-3xl rounded-full" />
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-4">
  / coach · weekly settlement preview
  </div>
@@ -431,7 +431,7 @@ const FilterDropdown: React.FC<{
  <select
  value={value}
  onChange={(e) => onChange(e.target.value)}
- className="w-full appearance-none bg-base border border-line rounded-lg pl-3 pr-9 py-2.5 text-sm text-floodlight focus:border-lime focus:outline-none transition-colors"
+ className="w-full appearance-none bg-base border border-line rounded-lg pl-3 pr-9 py-2.5 text-sm text-floodlight focus:border-saffron focus:outline-none transition-colors"
  >
  {options.map((o) => (
  <option key={o} value={o} className="bg-base">{o}</option>
@@ -467,7 +467,7 @@ const CoachCard: React.FC<{ c: Coach; idx: number }> = ({ c, idx }) => (
  />
  {c.verified && (
  <span
- className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-lime border-2 border-base flex items-center justify-center"
+ className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-saffron border-2 border-base flex items-center justify-center"
  title="KYC verified"
  >
  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-base" fill="none" stroke="currentColor" strokeWidth="3">

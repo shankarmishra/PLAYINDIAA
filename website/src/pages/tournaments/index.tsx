@@ -269,7 +269,7 @@ const TournamentsPage: React.FC = () => {
  <div className="grid lg:grid-cols-12 gap-10 items-end mb-10">
  <div className="lg:col-span-7">
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3 flex items-center gap-2">
- <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+ <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />
  / open brackets
  </div>
  <h2 className="display text-floodlight text-5xl lg:text-7xl">
@@ -291,8 +291,8 @@ const TournamentsPage: React.FC = () => {
  onClick={() => setFilter(s)}
  className={`px-4 py-2 rounded-full text-sm border transition-all ${
  filter === s
- ? 'bg-lime text-base border-lime'
- : 'bg-base text-floodlight border-line hover:border-lime'
+ ? 'bg-saffron text-base border-saffron'
+ : 'bg-base text-floodlight border-line hover:border-saffron'
  }`}
  >
  {s}
@@ -477,7 +477,7 @@ const TournamentsPage: React.FC = () => {
 
 const STATUS_TONE: Record<Status, { bg: string; text: string; dot: string }> = {
  'Open': { bg: 'bg-pitch/15', text: 'text-pitch', dot: 'bg-pitch' },
- 'Filling fast': { bg: 'bg-lime/15', text: 'text-saffron', dot: 'bg-lime' },
+ 'Filling fast': { bg: 'bg-saffron/15', text: 'text-saffron', dot: 'bg-saffron' },
  'Closing soon': { bg: 'bg-saffron/15', text: 'text-saffron', dot: 'bg-saffron' },
  'Almost full': { bg: 'bg-saffron/20', text: 'text-saffron', dot: 'bg-saffron' },
 };
@@ -548,7 +548,7 @@ const TournamentCard: React.FC<{ t: Tournament; idx: number }> = ({ t, idx }) =>
  </div>
  <div className="h-1.5 rounded-full bg-line overflow-hidden">
  <div
- className={`h-full rounded-full ${pct >= 90 ? 'bg-saffron' : 'bg-lime'}`}
+ className={`h-full rounded-full ${pct >= 90 ? 'bg-saffron' : 'bg-saffron'}`}
  style={{ width: `${pct}%` }}
  />
  </div>

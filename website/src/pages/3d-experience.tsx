@@ -249,7 +249,7 @@ const Experience3DPage = () => {
               type="email"
               required
               placeholder="you@playindia.com"
-              className="flex-1 rounded-full bg-base border border-line text-floodlight placeholder:text-muted px-5 py-4 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+              className="flex-1 rounded-full bg-base border border-line text-floodlight placeholder:text-muted px-5 py-4 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition"
             />
             <button type="submit" className="btn-lime !py-4 !px-6 justify-center">
               Join waitlist

@@ -105,7 +105,7 @@ const ContactPage: React.FC = () => {
             <div className="card p-7 lg:p-10">
               {sent ? (
                 <div className="text-center py-8">
-                  <div className="w-14 h-14 rounded-full bg-lime/15 border border-lime/40 flex items-center justify-center mx-auto mb-5">
+                  <div className="w-14 h-14 rounded-full bg-saffron/15 border border-saffron/40 flex items-center justify-center mx-auto mb-5">
                     <svg viewBox="0 0 24 24" className="w-7 h-7 text-saffron" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
                     </svg>
@@ -140,7 +140,7 @@ const ContactPage: React.FC = () => {
                         value={form.message}
                         onChange={(e) => setForm({ ...form, message: e.target.value })}
                         placeholder="Tell us what you’re after…"
-                        className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition resize-none"
+                        className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition resize-none"
                       />
                     </div>
                     <button type="submit" className="btn-lime !py-3.5">
@@ -181,7 +181,7 @@ const Field: React.FC<{
       required
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+      className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition"
     />
   </div>
 );

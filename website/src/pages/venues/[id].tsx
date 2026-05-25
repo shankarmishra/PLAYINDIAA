@@ -412,7 +412,7 @@ const MapPlaceholder: React.FC = () => (
  </svg>
  </span>
  </div>
- <div className="mt-3 px-4 py-2 rounded-lg bg-floodlight text-lime font-mono text-xs uppercase tracking-[0.14em] shadow-xl">
+ <div className="mt-3 px-4 py-2 rounded-lg bg-floodlight text-saffron font-mono text-xs uppercase tracking-[0.14em] shadow-xl">
  {V.area} · {V.pincode}
  </div>
  </div>
@@ -428,7 +428,7 @@ const MapPlaceholder: React.FC = () => (
 const BookingWidget: React.FC = () => (
  <div className="lg:sticky lg:top-24">
  <div className="card p-6 relative overflow-hidden">
- <div className="absolute -top-12 -right-12 w-40 h-40 bg-lime/15 blur-3xl rounded-full" />
+ <div className="absolute -top-12 -right-12 w-40 h-40 bg-saffron/15 blur-3xl rounded-full" />
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted mb-4">/ quick book</div>
 
  <label className="block mb-3">
@@ -454,7 +454,7 @@ const BookingWidget: React.FC = () => (
  <button
  key={d}
  className={`flex-1 py-2 rounded-lg border text-xs font-mono uppercase tracking-[0.12em] ${
- i === 0 ? 'border-floodlight bg-floodlight text-lime' : 'border-line bg-surface text-floodlight'
+ i === 0 ? 'border-floodlight bg-floodlight text-saffron' : 'border-line bg-surface text-floodlight'
  }`}
  >
  {d}

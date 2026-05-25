@@ -159,7 +159,7 @@ const HelpPage = () => {
  <button
  key={t}
  onClick={() => setQuery(t)}
- className="px-2 py-0.5 rounded-full border border-line hover:border-lime hover:text-saffron transition"
+ className="px-2 py-0.5 rounded-full border border-line hover:border-saffron hover:text-saffron transition"
  >
  {t}
  </button>
@@ -287,7 +287,7 @@ const FaqRow: React.FC<{ idx: number; q: string; a: string }> = ({ idx, q, a }) 
  <span className="font-display text-saffron text-2xl tnum leading-none mt-0.5">{String(idx + 1).padStart(2, '0')}</span>
  <h3 className="font-display text-floodlight text-lg lg:text-xl leading-tight">{q}</h3>
  </div>
- <span className={`shrink-0 mt-1 w-7 h-7 rounded-full border border-line flex items-center justify-center transition-transform ${open ? 'rotate-45 border-lime bg-lime/10' : ''}`}>
+ <span className={`shrink-0 mt-1 w-7 h-7 rounded-full border border-line flex items-center justify-center transition-transform ${open ? 'rotate-45 border-saffron bg-saffron/10' : ''}`}>
  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-saffron" fill="none" stroke="currentColor" strokeWidth="2.5">
  <path d="M12 5v14M5 12h14" />
  </svg>
@@ -301,7 +301,7 @@ const FaqRow: React.FC<{ idx: number; q: string; a: string }> = ({ idx, q, a }) 
 };
 
 const ContactStrip: React.FC<{ code: string; tone: 'lime' | 'saffron' | 'floodlight'; head: string; sub: string }> = ({ code, tone, head, sub }) => (
- <div className="border border-line rounded-xl p-4 bg-base/40 hover:border-lime transition-colors">
+ <div className="border border-line rounded-xl p-4 bg-base/40 hover:border-saffron transition-colors">
  <div className="flex items-center justify-between">
  <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">{code} / channel</span>
  <span

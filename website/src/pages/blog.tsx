@@ -134,8 +134,8 @@ const BlogPage = () => {
  />
  <div className="absolute inset-0 bg-gradient-to-r from-base/40 via-transparent to-transparent lg:from-transparent lg:to-base/40" />
  <div className="absolute top-5 left-5">
- <span className="chip bg-lime/15 border-lime/40 text-saffron">
- <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+ <span className="chip bg-saffron/15 border-saffron/40 text-saffron">
+ <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />
  featured
  </span>
  </div>
@@ -180,8 +180,8 @@ const BlogPage = () => {
  onClick={() => setActive(c)}
  className={`px-3 py-1.5 rounded-full text-sm border transition-all ${
  active === c
- ? 'bg-lime text-base border-lime'
- : 'bg-base text-floodlight border-line hover:border-lime'
+ ? 'bg-saffron text-base border-saffron'
+ : 'bg-base text-floodlight border-line hover:border-saffron'
  }`}
  >
  {c}
@@ -273,7 +273,7 @@ const BlogPage = () => {
  type="email"
  required
  placeholder="you@playindia.com"
- className="flex-1 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+ className="flex-1 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition"
  />
  <button type="submit" className="btn-lime !py-3.5 justify-center">
  Subscribe

@@ -197,8 +197,8 @@ const VenuesPage: React.FC = () => {
  onClick={() => setCity(c)}
  className={`px-4 py-2 rounded-full text-sm border transition-all inline-flex items-center gap-2 ${
  city === c
- ? 'bg-lime text-base border-lime'
- : 'bg-base text-floodlight border-line hover:border-lime'
+ ? 'bg-saffron text-base border-saffron'
+ : 'bg-base text-floodlight border-line hover:border-saffron'
  }`}
  >
  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2">
@@ -235,7 +235,7 @@ const VenuesPage: React.FC = () => {
  <div className="flex items-end justify-between gap-6 mb-10 flex-wrap">
  <div>
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3 flex items-center gap-2">
- <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
+ <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />
  / open in {city}
  </div>
  <h2 className="display text-floodlight text-5xl lg:text-7xl">
@@ -441,7 +441,7 @@ const VenuesPage: React.FC = () => {
 
 const STATUS_TONE: Record<VenueStatus, { bg: string; text: string; dot: string }> = {
  'Available now': { bg: 'bg-pitch/15', text: 'text-pitch', dot: 'bg-pitch' },
- 'Open evenings': { bg: 'bg-lime/15', text: 'text-saffron', dot: 'bg-lime' },
+ 'Open evenings': { bg: 'bg-saffron/15', text: 'text-saffron', dot: 'bg-saffron' },
  'Few slots left': { bg: 'bg-saffron/15', text: 'text-saffron', dot: 'bg-saffron' },
  'Booked till 7 PM': { bg: 'bg-muted/15', text: 'text-muted', dot: 'bg-muted' },
  'Booked till 9 PM': { bg: 'bg-muted/15', text: 'text-muted', dot: 'bg-muted' },

@@ -267,7 +267,7 @@ const Login = () => {
                     onChange={(e) => setPassword(e.target.value)}
                     required
                     placeholder="••••••••"
-                    className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 pr-12 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+                    className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 pr-12 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition"
                   />
                   <button
                     type="button"
@@ -292,7 +292,7 @@ const Login = () => {
               <label className="flex items-center gap-2.5 text-sm text-floodlight/80 cursor-pointer select-none">
                 <input
                   type="checkbox"
-                  className="appearance-none w-4 h-4 rounded border border-line bg-base checked:bg-lime checked:border-lime transition"
+                  className="appearance-none w-4 h-4 rounded border border-line bg-base checked:bg-saffron checked:border-saffron transition"
                 />
                 Stay signed in on this device
               </label>
@@ -367,7 +367,7 @@ const Field: React.FC<{
       onChange={(e) => onChange(e.target.value)}
       required
       placeholder={placeholder}
-      className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+      className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition"
     />
   </div>
 );

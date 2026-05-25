@@ -325,7 +325,7 @@ const RegistrationStatusPage = () => {
                   value={searchEmail}
                   onChange={(e) => setSearchEmail(e.target.value)}
                   placeholder="you@playindia.com"
-                  className="flex-1 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+                  className="flex-1 rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition"
                 />
                 <button type="submit" disabled={searching} className="btn-lime !py-3.5 justify-center disabled:opacity-50 disabled:cursor-not-allowed">
                   {searching ? 'Looking…' : 'Track status'}
@@ -353,7 +353,7 @@ const RegistrationStatusPage = () => {
           {/* Loading */}
           {loading && (
             <div className="card p-12 text-center">
-              <div className="inline-block w-10 h-10 border-2 border-line border-t-lime rounded-full animate-spin" />
+              <div className="inline-block w-10 h-10 border-2 border-line border-t-saffron rounded-full animate-spin" />
               <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">/ syncing with the network</div>
             </div>
           )}

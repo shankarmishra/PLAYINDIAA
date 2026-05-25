@@ -1,3 +1,4 @@
+import DeliveryLayout from '../../components/DeliveryLayout';
 import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -162,20 +163,20 @@ const DeliveryDashboard = () => {
 
  if (loading) {
  return (
- <DeliveryShell>
+ <DeliveryLayout title="Delivery panel — PlayIndia">
  <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16">
  <div className="border border-line rounded-2xl py-20 text-center">
  <div className="inline-block w-10 h-10 rounded-full border-2 border-line border-t-saffron animate-spin" />
  <p className="mt-4 text-muted font-mono text-xs uppercase tracking-[0.22em]">Locating the next drop…</p>
  </div>
  </div>
- </DeliveryShell>
+ </DeliveryLayout>
  );
  }
 
  if (error) {
  return (
- <DeliveryShell>
+ <DeliveryLayout title="Delivery panel — PlayIndia">
  <div className="max-w-3xl mx-auto px-5 lg:px-8 py-16">
  <div className="card p-8 lg:p-10">
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ delivery · error</div>
@@ -184,12 +185,12 @@ const DeliveryDashboard = () => {
  <Link href="/login" className="btn-lime" style={{ background: 'var(--color-saffron)' }}>Go to login</Link>
  </div>
  </div>
- </DeliveryShell>
+ </DeliveryLayout>
  );
  }
 
  return (
- <DeliveryShell>
+ <DeliveryLayout title="Delivery panel — PlayIndia">
  <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
  {/* Header */}
  <div className="mb-10">
@@ -338,7 +339,7 @@ const DeliveryDashboard = () => {
  )}
  </div>
  </div>
- </DeliveryShell>
+ </DeliveryLayout>
  );
 };
 

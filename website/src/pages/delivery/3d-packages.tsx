@@ -1,34 +1,21 @@
 import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import Layout from '../../components/Layout';
+import DeliveryLayout from '../../components/DeliveryLayout';
 
 const Delivery3DPackagesPage = () => {
  return (
- <Layout title="3D Packages - TeamUp India Delivery" description="Manage 3D sports experience packages for deliveries">
+ <DeliveryLayout title="3D Packages - TeamUp India Delivery" description="Manage 3D sports experience packages for deliveries">
  <Head>
  <title>3D Packages - TeamUp India Delivery</title>
  <meta name="description" content="Manage 3D sports experience packages for deliveries" />
  </Head>
 
- {/* Delivery Navigation */}
- <nav className="bg-gray-900 text-white py-4 px-6 flex justify-between items-center">
- <div className="text-xl font-bold text-red-400">TeamUp India Delivery</div>
- <div className="flex space-x-6">
- <Link href="/delivery" className="hover:text-red-400">Dashboard</Link>
- <Link href="/delivery/active" className="hover:text-red-400">Active Deliveries</Link>
- <Link href="/delivery/history" className="hover:text-red-400">History</Link>
- <Link href="/delivery/earnings" className="hover:text-red-400">Earnings</Link>
- <Link href="/delivery/3d-packages" className="hover:text-red-400 font-medium underline">3D Packages</Link>
- <Link href="/profile" className="hover:text-red-400">Profile</Link>
- <Link href="/logout" className="hover:text-red-400">Logout</Link>
- </div>
- </nav>
-
- <div className="max-w-7xl mx-auto py-8 px-6">
+ <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
  <div className="mb-8">
- <h1 className="text-3xl font-bold text-gray-900">3D Sports Experience Packages</h1>
- <p className="text-gray-600">Deliver immersive 3D sports experiences to customers with their equipment</p>
+ <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3">/ delivery · 3d packages</div>
+ <h1 className="display text-floodlight text-3xl lg:text-5xl">3D experience packages.</h1>
+ <p className="mt-3 text-floodlight/70 max-w-xl">Deliver immersive 3D sports experiences to customers with their equipment.</p>
  </div>
 
  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
@@ -203,7 +190,7 @@ const Delivery3DPackagesPage = () => {
  </div>
  </div>
  </div>
- </Layout>
+ </DeliveryLayout>
  );
 };
 

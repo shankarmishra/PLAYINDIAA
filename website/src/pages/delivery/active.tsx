@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import Layout from '@/components/Layout';
+import DeliveryLayout from '@/components/DeliveryLayout';
 
 const DELIVERIES = [
  {
@@ -47,7 +47,7 @@ const statusClass = (s: string) => {
 
 export default function DeliveryActive() {
  return (
- <Layout title="Active Deliveries - TeamUp India" description="Manage your active deliveries and track progress">
+ <DeliveryLayout title="Active Deliveries - TeamUp India" description="Manage your active deliveries and track progress">
  <Head>
  <title>Active Deliveries - TeamUp India</title>
  <meta name="description" content="Manage your active deliveries and track progress" />
@@ -172,6 +172,6 @@ export default function DeliveryActive() {
  </div>
  </div>
  </div>
- </Layout>
+ </DeliveryLayout>
  );
 }

@@ -254,7 +254,7 @@ const PartnerPage = () => {
  { c: 'P2', t: '+91 80 4000 1100', s: 'Mon-Sat · 10:00–19:00 IST' },
  { c: 'P3', t: 'Bengaluru HQ · Indiranagar', s: 'Walk-in by appointment · Mon-Fri' },
  ].map((c) => (
- <div key={c.c} className="border border-line rounded-xl p-4 bg-surface/40 hover:border-lime transition-colors">
+ <div key={c.c} className="border border-line rounded-xl p-4 bg-surface/40 hover:border-saffron transition-colors">
  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">{c.c} / channel</div>
  <div className="mt-1 font-display text-floodlight text-lg break-all">{c.t}</div>
  <div className="mt-1 text-floodlight/70 text-xs">{c.s}</div>
@@ -267,7 +267,7 @@ const PartnerPage = () => {
  <div className="card p-7 lg:p-10">
  {sent ? (
  <div className="text-center py-8">
- <div className="w-16 h-16 rounded-full bg-lime/15 border border-lime/40 flex items-center justify-center mx-auto mb-6">
+ <div className="w-16 h-16 rounded-full bg-saffron/15 border border-saffron/40 flex items-center justify-center mx-auto mb-6">
  <svg viewBox="0 0 24 24" className="w-8 h-8 text-saffron" fill="none" stroke="currentColor" strokeWidth="2.5">
  <path d="m5 12 5 5L20 7" />
  </svg>
@@ -299,7 +299,7 @@ const PartnerPage = () => {
  required
  value={form.track}
  onChange={(e) => setForm({ ...form, track: e.target.value })}
- className="w-full rounded-lg bg-base border border-line text-floodlight px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition appearance-none"
+ className="w-full rounded-lg bg-base border border-line text-floodlight px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition appearance-none"
  style={{
  backgroundImage:
  'url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'8\' viewBox=\'0 0 12 8\' fill=\'none\' stroke=\'%23caff33\' stroke-width=\'2\'><path d=\'M1 1l5 5 5-5\'/></svg>")',
@@ -326,7 +326,7 @@ const PartnerPage = () => {
  value={form.message}
  onChange={(e) => setForm({ ...form, message: e.target.value })}
  placeholder="‘Two turfs in Bandra, want to plug into PlayPoints, 60% weekday occupancy gap…’"
- className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition resize-none"
+ className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition resize-none"
  />
  </div>
  <button type="submit" className="btn-lime !py-3.5">
@@ -363,7 +363,7 @@ const Field: React.FC<{
  required
  value={value}
  onChange={(e) => onChange(e.target.value)}
- className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-lime focus:ring-2 focus:ring-lime/30 transition"
+ className="w-full rounded-lg bg-base border border-line text-floodlight placeholder:text-muted px-4 py-3.5 focus:outline-none focus:border-saffron focus:ring-2 focus:ring-saffron/30 transition"
  />
  </div>
 );

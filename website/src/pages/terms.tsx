@@ -257,7 +257,7 @@ const List: React.FC<{ items: React.ReactNode[] }> = ({ items }) => (
  <ul className="space-y-2.5">
  {items.map((it, i) => (
  <li key={i} className="flex items-start gap-3">
- <span className="mt-2 inline-block w-1.5 h-1.5 rounded-full bg-lime shrink-0" />
+ <span className="mt-2 inline-block w-1.5 h-1.5 rounded-full bg-saffron shrink-0" />
  <span>{it}</span>
  </li>
  ))}

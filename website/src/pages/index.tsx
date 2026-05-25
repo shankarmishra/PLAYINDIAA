@@ -252,8 +252,8 @@ const Hero: React.FC = () => {
  onClick={() => setActiveSport(s)}
  className={`px-3 py-1.5 rounded-full text-sm border transition-all ${
  activeSport === s
- ? 'bg-lime text-base border-lime'
- : 'bg-base text-floodlight border-line hover:border-lime'
+ ? 'bg-saffron text-base border-saffron'
+ : 'bg-base text-floodlight border-line hover:border-saffron'
  }`}
  >
  {s}
@@ -775,7 +775,7 @@ const Scoreboard: React.FC = () => {
  <div className="flex items-end justify-between mb-10 gap-6">
  <div>
  <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-saffron mb-3 flex items-center gap-2">
- / scoreboard {live && <span className="inline-flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />live</span>}
+ / scoreboard {live && <span className="inline-flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />live</span>}
  </div>
  <h2 className="display text-floodlight text-5xl lg:text-7xl max-w-3xl">
  Honest numbers.
@@ -801,7 +801,7 @@ const Scoreboard: React.FC = () => {
  {s.value}
  </div>
  <div className="mt-3 text-floodlight/75 text-sm">{s.label}</div>
- <div className="mt-5 h-px bg-line group-hover:bg-lime transition-colors" />
+ <div className="mt-5 h-px bg-line group-hover:bg-saffron transition-colors" />
  </div>
  ))}
  </div>
@@ -941,7 +941,7 @@ const AppShowcase: React.FC = () => (
  </p>
 
  <div className="mt-8 flex flex-wrap gap-3">
- <a href="#" className="inline-flex items-center gap-3 px-5 py-3 rounded-xl border border-line bg-surface hover:border-lime transition-colors">
+ <a href="#" className="inline-flex items-center gap-3 px-5 py-3 rounded-xl border border-line bg-surface hover:border-saffron transition-colors">
  <svg viewBox="0 0 24 24" className="w-7 h-7 text-floodlight" fill="currentColor">
  <path d="M16.36 12.46c-.02-2.18 1.78-3.23 1.86-3.28-1.01-1.48-2.59-1.68-3.16-1.7-1.35-.14-2.63.79-3.31.79-.69 0-1.74-.77-2.86-.75-1.47.02-2.83.86-3.59 2.17-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.73 2.21 1.1-.04 1.52-.71 2.85-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.83-1.23 1.18-2.42 1.2-2.48-.03-.01-2.3-.88-2.33-3.56ZM14.4 5.27c.59-.72 1-1.72.89-2.71-.86.03-1.92.57-2.54 1.29-.55.64-1.04 1.66-.91 2.63.96.07 1.94-.49 2.56-1.21Z"/>
  </svg>
@@ -950,7 +950,7 @@ const AppShowcase: React.FC = () => (
  <div className="font-display text-floodlight text-base">App Store</div>
  </div>
  </a>
- <a href="#" className="inline-flex items-center gap-3 px-5 py-3 rounded-xl border border-line bg-surface hover:border-lime transition-colors">
+ <a href="#" className="inline-flex items-center gap-3 px-5 py-3 rounded-xl border border-line bg-surface hover:border-saffron transition-colors">
  <svg viewBox="0 0 24 24" className="w-7 h-7" fill="none">
  <path d="m3.5 2 12 10-12 10V2Z" fill="#caff33" />
  <path d="m15.5 12 4 4-12 6 8-10Z" fill="#ff6b35" />
