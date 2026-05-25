@@ -965,52 +965,153 @@ const AppShowcase: React.FC = () => (
         </div>
       </div>
 
-      {/* Faux phone frames */}
+      {/* Phone mockups — mirror the actual PlayIndia mobile screens */}
       <div className="lg:col-span-7 relative">
         <div className="absolute inset-0 floodlight" aria-hidden="true" />
-        <div className="relative grid grid-cols-3 gap-4 lg:gap-6">
-          <PhoneCard skew="-rotate-[6deg]" tone="lime">
-            <div className="text-[10px] font-mono uppercase tracking-widest text-muted">Pitch · Live</div>
-            <div className="display text-floodlight text-3xl mt-1">19:30</div>
-            <div className="mt-2 text-xs text-floodlight/70">Marine Lines turf</div>
-            <div className="mt-4 grid grid-cols-2 gap-1.5">
-              {Array.from({ length: 10 }).map((_, i) => (
-                <div key={i} className={`h-5 rounded-sm ${i < 9 ? 'bg-lime/80' : 'bg-line'}`} />
-              ))}
-            </div>
-            <div className="mt-3 text-[10px] font-mono text-muted">9/10 in</div>
-          </PhoneCard>
+        <div className="relative grid grid-cols-3 gap-3 lg:gap-5">
 
-          <PhoneCard skew="rotate-[1deg]" tone="floodlight" tall>
-            <div className="text-[10px] font-mono uppercase tracking-widest text-muted">Coach · Bookings</div>
-            <div className="display text-floodlight text-2xl mt-1">Tue · 6 sessions</div>
-            <div className="mt-3 space-y-1.5">
-              {['Aarav · 6:00', 'Diya · 7:00', 'U-14 batch · 8:00', 'Vikrant · 17:30', 'Mehek · 18:30', 'Imran · 19:30'].map((t) => (
-                <div key={t} className="flex items-center justify-between text-[11px] text-floodlight">
-                  <span className="truncate">{t}</span>
-                  <span className="text-saffron font-mono">●</span>
+          {/* Phone 1: UserHomeDashboard — greeting + quick actions + stats */}
+          <PhoneCard skew="-rotate-[5deg]">
+            <AppStatusBar />
+            <AppHeader location="Bandra W, Mumbai" />
+            <div className="px-3 pt-2 pb-2">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-muted">Namaste,</div>
+              <div className="font-display text-floodlight text-base leading-tight">Aarav</div>
+              <div className="mt-2 rounded-lg px-2 py-1.5 bg-saffron/10 border border-saffron/30 text-[9px] text-saffron font-mono">
+                ⚡ 12 players free near you · tap to play
+              </div>
+            </div>
+            <div className="px-3 grid grid-cols-2 gap-1.5">
+              {[
+                { icon: '🏏', label: 'Find players' },
+                { icon: '🎓', label: 'Coaches' },
+                { icon: '🏟️', label: 'Pitches' },
+                { icon: '🏆', label: 'Tournaments' },
+              ].map((q) => (
+                <div key={q.label} className="rounded-md bg-base border border-line p-1.5 text-center">
+                  <div className="text-base leading-none">{q.icon}</div>
+                  <div className="mt-0.5 text-[8px] font-medium text-floodlight">{q.label}</div>
                 </div>
               ))}
             </div>
-            <div className="mt-4 rounded-md bg-lime/10 border border-lime/30 p-2.5">
-              <div className="text-[10px] font-mono uppercase tracking-widest text-saffron">Today’s payout</div>
-              <div className="display text-floodlight text-2xl tnum">₹ 4,830</div>
+            <div className="px-3 mt-2">
+              <div className="text-[8px] font-mono uppercase tracking-wider text-muted mb-1">This week</div>
+              <div className="grid grid-cols-3 gap-1 text-center">
+                <div className="rounded bg-base border border-line p-1.5">
+                  <div className="font-display tnum text-floodlight text-sm leading-none">12</div>
+                  <div className="text-[7px] text-muted mt-0.5">matches</div>
+                </div>
+                <div className="rounded bg-base border border-line p-1.5">
+                  <div className="font-display tnum text-saffron text-sm leading-none">67%</div>
+                  <div className="text-[7px] text-muted mt-0.5">win rate</div>
+                </div>
+                <div className="rounded bg-base border border-line p-1.5">
+                  <div className="font-display tnum text-floodlight text-sm leading-none">5h</div>
+                  <div className="text-[7px] text-muted mt-0.5">on pitch</div>
+                </div>
+              </div>
             </div>
+            <AppBottomTabs active="home" />
           </PhoneCard>
 
-          <PhoneCard skew="rotate-[6deg]" tone="saffron">
-            <div className="text-[10px] font-mono uppercase tracking-widest text-muted">Store · Orders</div>
-            <div className="display text-floodlight text-3xl mt-1">+14</div>
-            <div className="mt-2 text-xs text-floodlight/70">Awaiting pickup</div>
-            <div className="mt-4 space-y-1">
-              {[{ n: 'SS-2841', t: 'Kookaburra Kahuna' }, { n: 'SS-2840', t: 'Yonex Astrox 99' }, { n: 'SS-2839', t: 'Nivia Storm' }].map((o) => (
-                <div key={o.n} className="text-[10.5px] flex items-center justify-between">
-                  <span className="font-mono text-muted">{o.n}</span>
-                  <span className="text-floodlight/85 truncate ml-2">{o.t}</span>
+          {/* Phone 2 (centre, tall): NearbyPlayersMap — live discovery */}
+          <PhoneCard skew="rotate-[1deg]" tall>
+            <AppStatusBar />
+            <div className="px-3 py-2 border-b border-line">
+              <div className="flex items-center justify-between">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-floodlight">Nearby</div>
+                <div className="text-[8px] font-mono text-saffron">● live</div>
+              </div>
+              <div className="mt-1 flex gap-1 overflow-hidden">
+                {['Cricket', 'Football', 'Badminton'].map((s, i) => (
+                  <span key={s} className={`text-[8px] px-1.5 py-0.5 rounded-full ${i === 0 ? 'bg-floodlight text-saffron' : 'bg-base border border-line text-muted'}`}>
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+            {/* Mini map */}
+            <div className="relative mx-2 mt-2 rounded-lg overflow-hidden border border-line h-24 bg-gradient-to-br from-base via-surface-2 to-base">
+              <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'linear-gradient(rgba(12,16,25,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(12,16,25,0.06) 1px,transparent 1px)', backgroundSize: '12px 12px' }} />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-saffron animate-pulse" />
+              <div className="absolute top-3 left-4 w-1.5 h-1.5 rounded-full bg-pitch" />
+              <div className="absolute top-7 right-6 w-1.5 h-1.5 rounded-full bg-pitch" />
+              <div className="absolute bottom-3 left-7 w-1.5 h-1.5 rounded-full bg-pitch" />
+              <div className="absolute bottom-5 right-4 w-1.5 h-1.5 rounded-full bg-pitch" />
+            </div>
+            <div className="px-3 mt-2 space-y-1.5">
+              {[
+                { name: 'Aarav', sport: 'Cricket', km: '0.8 km' },
+                { name: 'Priya', sport: 'Badminton', km: '1.4 km' },
+                { name: 'Imran', sport: 'Football', km: '2.1 km' },
+              ].map((p) => (
+                <div key={p.name} className="flex items-center gap-1.5 p-1.5 rounded-md bg-base border border-line">
+                  <img src={`https://api.dicebear.com/9.x/personas/svg?seed=${p.name}&backgroundColor=ffffff`} alt="" className="w-5 h-5 rounded-full bg-white" />
+                  <div className="flex-1 min-w-0">
+                    <div className="text-[10px] text-floodlight truncate leading-tight">{p.name}</div>
+                    <div className="text-[7.5px] font-mono text-muted uppercase tracking-wider">{p.sport}</div>
+                  </div>
+                  <div className="text-[8px] font-mono text-saffron tnum">{p.km}</div>
                 </div>
               ))}
             </div>
-            <div className="mt-3 text-[10px] font-mono text-saffron">Out for delivery · 4</div>
+            <div className="px-3 mt-2">
+              <div className="text-center py-1.5 rounded-md bg-floodlight text-saffron text-[9px] font-display uppercase tracking-wider">
+                Send squad call
+              </div>
+            </div>
+            <AppBottomTabs active="search" />
+          </PhoneCard>
+
+          {/* Phone 3: FindPlayersFormScreen — form */}
+          <PhoneCard skew="rotate-[5deg]">
+            <AppStatusBar />
+            <div className="px-3 py-2 border-b border-line flex items-center gap-2">
+              <div className="text-saffron text-sm">←</div>
+              <div className="text-[10px] font-display text-floodlight uppercase tracking-wider">New squad call</div>
+            </div>
+            <div className="px-3 py-2 space-y-2">
+              <div>
+                <div className="text-[8px] font-mono uppercase tracking-wider text-muted mb-1">Sport</div>
+                <div className="flex flex-wrap gap-1">
+                  {['Cricket', 'Football', 'Badminton', 'Tennis'].map((s, i) => (
+                    <span key={s} className={`text-[8px] px-1.5 py-0.5 rounded-full ${i === 0 ? 'bg-floodlight text-saffron' : 'bg-base border border-line text-muted'}`}>{s}</span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <div className="text-[8px] font-mono uppercase tracking-wider text-muted mb-1">When</div>
+                <div className="grid grid-cols-2 gap-1">
+                  <div className="px-1.5 py-1 rounded bg-floodlight text-saffron text-[8px] text-center">Today · 8 PM</div>
+                  <div className="px-1.5 py-1 rounded bg-base border border-line text-[8px] text-muted text-center">Tomorrow</div>
+                </div>
+              </div>
+              <div>
+                <div className="flex justify-between text-[8px] font-mono uppercase tracking-wider text-muted mb-1">
+                  <span>Radius</span><span className="text-saffron">5 km</span>
+                </div>
+                <div className="h-1 rounded-full bg-line">
+                  <div className="h-1 rounded-full bg-saffron" style={{ width: '45%' }} />
+                </div>
+              </div>
+              <div>
+                <div className="flex justify-between text-[8px] font-mono uppercase tracking-wider text-muted mb-1">
+                  <span>Players needed</span><span className="text-saffron">9</span>
+                </div>
+                <div className="h-1 rounded-full bg-line">
+                  <div className="h-1 rounded-full bg-saffron" style={{ width: '60%' }} />
+                </div>
+              </div>
+              <div className="rounded-md bg-base border border-line px-2 py-1.5 text-[8px] text-muted">
+                Marine Lines · ₹180/player
+              </div>
+            </div>
+            <div className="px-3 mt-1">
+              <div className="text-center py-1.5 rounded-md bg-floodlight text-saffron text-[9px] font-display uppercase tracking-wider">
+                Send to 12 players
+              </div>
+            </div>
+            <AppBottomTabs active="search" />
           </PhoneCard>
         </div>
       </div>
@@ -1018,17 +1119,61 @@ const AppShowcase: React.FC = () => (
   </section>
 );
 
-const PhoneCard: React.FC<{ children: React.ReactNode; skew: string; tone: 'lime' | 'saffron' | 'floodlight'; tall?: boolean }> = ({
-  children,
-  skew,
-  tone,
-  tall,
-}) => (
+/* ── Mobile-app mockup helpers ─────────────────────────────────────────── */
+
+const AppStatusBar: React.FC = () => (
+  <div className="px-3 py-1 flex items-center justify-between text-[7px] font-mono text-floodlight">
+    <span>9:41</span>
+    <div className="flex items-center gap-0.5">
+      <span>●●●●</span>
+      <span className="ml-1">📶</span>
+      <span className="ml-1">100%</span>
+    </div>
+  </div>
+);
+
+const AppHeader: React.FC<{ location: string }> = ({ location }) => (
+  <div className="px-3 py-2 flex items-center gap-1.5 border-b border-line">
+    <span className="inline-flex w-5 h-5 rounded bg-saffron items-center justify-center text-base text-[7px] font-display">PI</span>
+    <div className="flex-1 min-w-0">
+      <div className="text-[7px] font-mono uppercase tracking-wider text-muted leading-tight">📍 location</div>
+      <div className="text-[8.5px] text-floodlight truncate leading-tight">{location}</div>
+    </div>
+    <div className="text-saffron text-xs">🔔</div>
+  </div>
+);
+
+const AppBottomTabs: React.FC<{ active: 'home' | 'tournaments' | 'search' | 'shop' | 'profile' }> = ({ active }) => {
+  const tabs: { id: typeof active; icon: string; label: string }[] = [
+    { id: 'home',        icon: '⌂',  label: 'Home' },
+    { id: 'tournaments', icon: '🏆', label: 'Cups' },
+    { id: 'search',      icon: '◉',  label: 'Find' },
+    { id: 'shop',        icon: '🛒', label: 'Shop' },
+    { id: 'profile',     icon: '👤', label: 'Me' },
+  ];
+  return (
+    <div className="absolute bottom-1 inset-x-1 rounded-xl bg-base border border-line px-1 py-1 flex justify-around items-center">
+      {tabs.map((t) => (
+        <div key={t.id} className={`flex flex-col items-center gap-0.5 px-1 py-0.5 ${active === t.id ? 'text-saffron' : 'text-muted'}`}>
+          <span className="text-[10px] leading-none">{t.icon}</span>
+          <span className="text-[6.5px] font-mono leading-none">{t.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const PhoneCard: React.FC<{ children: React.ReactNode; skew: string; tall?: boolean }> = ({ children, skew, tall }) => (
   <div className={`relative ${skew} transition-transform hover:rotate-0 hover:-translate-y-2 duration-500`}>
-    <div className={`absolute -inset-1 rounded-[2rem] ${tone === 'lime' ? 'bg-lime/20' : tone === 'saffron' ? 'bg-saffron/20' : 'bg-line'} blur-xl`} aria-hidden="true" />
-    <div className={`relative rounded-[1.8rem] border-2 border-line bg-base p-2 ${tall ? 'aspect-[9/19.5]' : 'aspect-[9/17]'}`}>
-      <div className="absolute top-2 left-1/2 -translate-x-1/2 w-16 h-1.5 bg-line rounded-full" />
-      <div className="rounded-[1.4rem] bg-surface h-full p-4 pt-7 overflow-hidden">{children}</div>
+    <div className="absolute -inset-1 rounded-[2rem] bg-saffron/15 blur-xl" aria-hidden="true" />
+    <div className={`relative rounded-[1.8rem] border-[3px] border-floodlight bg-floodlight p-1.5 ${tall ? 'aspect-[9/19.5]' : 'aspect-[9/18]'} shadow-[0_20px_50px_-15px_rgba(12,16,25,0.45)]`}>
+      {/* Notch */}
+      <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-14 h-3.5 bg-floodlight rounded-b-xl z-20 flex items-center justify-center">
+        <span className="w-1.5 h-1.5 rounded-full bg-saffron/80" />
+      </div>
+      <div className="relative rounded-[1.4rem] bg-surface h-full overflow-hidden pt-3.5">
+        {children}
+      </div>
     </div>
   </div>
 );
