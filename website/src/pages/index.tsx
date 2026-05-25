@@ -165,15 +165,17 @@ const HomePage = () => {
 
 /* ── HERO ──────────────────────────────────────────────────────────────── */
 
-// Sample players that "live" on the discovery radar. Real avatars via randomuser.me
-// (same source the mobile app uses for mock players).
+// Players "near you" with real Mumbai coordinates — Bandra W is the centre.
 const NEARBY = [
-  { name: 'Aarav',  sport: 'Cricket',    skill: 'Pro',          km: '0.8 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Aarav&backgroundColor=1c2238&hair=shortCombover,sideShave&hairColor=000000,362a22',    x: 28, y: 38 },
-  { name: 'Priya',  sport: 'Badminton',  skill: 'Intermediate', km: '1.4 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Priya&backgroundColor=1c2238&hair=long&hairColor=000000,362a22',  x: 62, y: 24 },
-  { name: 'Imran',  sport: 'Football',   skill: 'Pro',          km: '2.1 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Imran&backgroundColor=1c2238&hair=shortCombover,buzzcut&hairColor=000000&facialHair=fullBeard',    x: 74, y: 70 },
-  { name: 'Mehek',  sport: 'Tennis',     skill: 'Intermediate', km: '1.9 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Mehek&backgroundColor=1c2238&hair=fro,long&hairColor=000000,362a22',  x: 22, y: 70 },
-  { name: 'Rohan',  sport: 'Cricket',    skill: 'Beginner',     km: '2.8 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Rohan&backgroundColor=1c2238&hair=shortCombover&hairColor=000000,362a22',    x: 50, y: 52 },
+  { name: 'Aarav',  sport: 'Cricket',    skill: 'Pro',          km: '0.8 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Aarav&backgroundColor=ffffff&hair=shortCombover,sideShave&hairColor=000000,362a22',    lat: 19.0596, lng: 72.8294, area: 'Bandra W' },
+  { name: 'Priya',  sport: 'Badminton',  skill: 'Intermediate', km: '1.4 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Priya&backgroundColor=ffffff&hair=long&hairColor=000000,362a22',                              lat: 19.0682, lng: 72.8362, area: 'Khar' },
+  { name: 'Imran',  sport: 'Football',   skill: 'Pro',          km: '3.2 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Imran&backgroundColor=ffffff&hair=shortCombover,buzzcut&hairColor=000000&facialHair=fullBeard', lat: 19.0825, lng: 72.8366, area: 'Santacruz' },
+  { name: 'Mehek',  sport: 'Tennis',     skill: 'Intermediate', km: '1.9 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Mehek&backgroundColor=ffffff&hair=fro,long&hairColor=000000,362a22',                           lat: 19.0508, lng: 72.8294, area: 'Bandra E' },
+  { name: 'Rohan',  sport: 'Cricket',    skill: 'Beginner',     km: '2.8 km', img: 'https://api.dicebear.com/9.x/personas/svg?seed=Rohan&backgroundColor=ffffff&hair=shortCombover&hairColor=000000,362a22',                       lat: 19.0454, lng: 72.8554, area: 'BKC' },
 ];
+
+// "You" — centred at Bandra Linking Road
+const YOU = { lat: 19.0680, lng: 72.8366 };
 
 const SPORT_PILLS = ['Cricket', 'Football', 'Badminton', 'Tennis', 'Basketball', 'Pickleball', 'Volleyball', 'Hockey'];
 
@@ -284,9 +286,9 @@ const Hero: React.FC = () => {
             </div>
           </div>
 
-          {/* Right — animated radar with character avatars */}
+          {/* Right — live Mumbai map with verified players nearby */}
           <div className="lg:col-span-6 rise-in" style={{ animationDelay: '.45s' }}>
-            <DiscoveryRadar players={NEARBY} sport={activeSport} />
+            <MumbaiMap players={NEARBY} sport={activeSport} />
           </div>
         </div>
       </div>
@@ -294,124 +296,224 @@ const Hero: React.FC = () => {
   );
 };
 
-/* ── DISCOVERY RADAR ──────────────────────────────────────────────────── */
+/* ── MUMBAI MAP — real OpenStreetMap (CartoDB Voyager) via Leaflet CDN ──── */
 
-const DiscoveryRadar: React.FC<{ players: typeof NEARBY; sport: string }> = ({ players, sport }) => (
-  <div className="relative">
-    {/* Glow */}
-    <div className="absolute -inset-6 bg-lime/10 rounded-full blur-3xl" aria-hidden="true" />
+declare global { interface Window { L: any; __leafletLoading?: Promise<void>; } }
 
-    <div className="relative card p-5 lg:p-6 overflow-hidden">
-      <div className="flex items-center justify-between mb-4">
-        <div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-saffron flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-lime animate-pulse" />
-            live · scanning · 5 km
+const loadLeaflet = (): Promise<void> => {
+  if (typeof window === 'undefined') return Promise.resolve();
+  if (window.L) return Promise.resolve();
+  if (window.__leafletLoading) return window.__leafletLoading;
+
+  window.__leafletLoading = new Promise((resolve, reject) => {
+    // CSS
+    if (!document.querySelector('link[data-leaflet]')) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      link.setAttribute('data-leaflet', 'true');
+      document.head.appendChild(link);
+    }
+    // JS
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error('Leaflet failed to load'));
+    document.head.appendChild(script);
+  });
+
+  return window.__leafletLoading;
+};
+
+const MumbaiMap: React.FC<{ players: typeof NEARBY; sport: string }> = ({ players, sport }) => {
+  const mapRef = React.useRef<HTMLDivElement | null>(null);
+  const instanceRef = React.useRef<any>(null);
+  const markersRef = React.useRef<any[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    loadLeaflet()
+      .then(() => {
+        if (cancelled || !mapRef.current || !window.L) return;
+        const L = window.L;
+
+        // Init once
+        if (!instanceRef.current) {
+          instanceRef.current = L.map(mapRef.current, {
+            center: [YOU.lat, YOU.lng],
+            zoom: 13,
+            zoomControl: false,
+            attributionControl: false,
+            scrollWheelZoom: false,
+            doubleClickZoom: false,
+            dragging: false,
+            touchZoom: false,
+          });
+          // CartoDB Voyager — clean light tiles, perfect for the day theme
+          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            subdomains: 'abcd',
+            maxZoom: 19,
+          }).addTo(instanceRef.current);
+
+          // Subtle attribution
+          L.control.attribution({ prefix: false, position: 'bottomright' })
+            .addAttribution('© OSM · CARTO')
+            .addTo(instanceRef.current);
+        }
+
+        // Clear previous markers
+        markersRef.current.forEach((m) => instanceRef.current.removeLayer(m));
+        markersRef.current = [];
+
+        // "You" marker — pulsing saffron dot
+        const youIcon = L.divIcon({
+          className: 'pi-you-icon',
+          html: `
+            <span style="position:relative;display:inline-block;width:18px;height:18px;">
+              <span style="position:absolute;inset:0;border-radius:9999px;background:#ea4f15;box-shadow:0 0 0 3px rgba(255,255,255,0.9),0 4px 12px rgba(234,79,21,0.5);"></span>
+              <span style="position:absolute;inset:-8px;border-radius:9999px;background:rgba(234,79,21,0.25);animation:chip-pulse 1.6s ease-in-out infinite;"></span>
+            </span>`,
+          iconSize: [18, 18],
+          iconAnchor: [9, 9],
+        });
+        const youMarker = L.marker([YOU.lat, YOU.lng], { icon: youIcon })
+          .addTo(instanceRef.current)
+          .bindTooltip('You · Bandra W', { direction: 'top', offset: [0, -10], permanent: false, className: 'pi-tooltip' });
+        markersRef.current.push(youMarker);
+
+        // 5 km radius ring around "you"
+        const ring = L.circle([YOU.lat, YOU.lng], {
+          radius: 4500,
+          color: '#ea4f15',
+          fillColor: '#ea4f15',
+          fillOpacity: 0.04,
+          weight: 1.2,
+          dashArray: '4 6',
+          interactive: false,
+        }).addTo(instanceRef.current);
+        markersRef.current.push(ring);
+
+        // Player markers — circular avatar in white halo
+        players.forEach((p) => {
+          const dim = sport && p.sport.toLowerCase() !== sport.toLowerCase();
+          const icon = L.divIcon({
+            className: 'pi-player-icon',
+            html: `
+              <span style="position:relative;display:inline-block;">
+                <img src="${p.img}" alt="" style="width:38px;height:38px;border-radius:9999px;border:2.5px solid #fff;background:#fff;box-shadow:0 4px 14px rgba(12,16,25,0.18);${dim ? 'filter:grayscale(0.7);opacity:0.55;' : ''}" />
+                <span style="position:absolute;bottom:-2px;right:-2px;width:11px;height:11px;border-radius:9999px;background:${dim ? '#9aa3bd' : '#1ea34c'};border:2px solid #fff;"></span>
+              </span>`,
+            iconSize: [42, 42],
+            iconAnchor: [21, 21],
+          });
+          const tooltipHtml = `<div style="font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.4;"><b style="color:#0c1019;">${p.name}</b><br/><span style="color:#6a6a5c;text-transform:uppercase;letter-spacing:0.06em;font-size:9px;">${p.sport} · ${p.skill} · ${p.km}</span><br/><span style="color:#ea4f15;font-weight:600;">${p.area}</span></div>`;
+          const m = L.marker([p.lat, p.lng], { icon })
+            .addTo(instanceRef.current)
+            .bindTooltip(tooltipHtml, { direction: 'top', offset: [0, -22], className: 'pi-tooltip', sticky: true });
+          markersRef.current.push(m);
+        });
+      })
+      .catch(() => { /* leaflet offline — keep skeleton visible */ });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [players, sport]);
+
+  // Recalculate map size if container changes (e.g. after image loads)
+  useEffect(() => {
+    const t = setTimeout(() => instanceRef.current?.invalidateSize?.(), 400);
+    return () => clearTimeout(t);
+  }, []);
+
+  const filteredCount = players.filter((p) => p.sport.toLowerCase() === sport.toLowerCase()).length || players.length;
+
+  return (
+    <div className="relative">
+      <style jsx global>{`
+        .pi-tooltip {
+          background: #ffffff !important;
+          color: #0c1019 !important;
+          border: 1px solid #d9d6c8 !important;
+          border-radius: 8px !important;
+          padding: 6px 9px !important;
+          font-family: 'Plus Jakarta Sans', sans-serif !important;
+          box-shadow: 0 8px 24px rgba(12, 16, 25, 0.12) !important;
+        }
+        .pi-tooltip::before { border-top-color: #ffffff !important; }
+        .pi-player-icon, .pi-you-icon { background: transparent !important; border: none !important; }
+        .leaflet-container { background: #f6f5ee !important; font-family: inherit !important; }
+        .leaflet-control-attribution {
+          background: rgba(255,255,255,0.7) !important;
+          font-size: 9px !important;
+          font-family: 'JetBrains Mono', monospace !important;
+          letter-spacing: 0.02em !important;
+          padding: 1px 5px !important;
+        }
+      `}</style>
+
+      {/* Full-bleed map — no card chrome, just a real embedded experience */}
+      <div className="relative rounded-3xl overflow-hidden shadow-[0_30px_80px_-30px_rgba(12,16,25,0.35)] ring-1 ring-line">
+        <div
+          ref={mapRef}
+          className="relative w-full h-[520px] lg:h-[600px] z-0"
+          style={{ background: '#f6f5ee' }}
+          aria-label="Live map of nearby players in Mumbai"
+        />
+
+        {/* Top overlay — live status + count */}
+        <div className="pointer-events-none absolute top-0 inset-x-0 z-10 p-4 lg:p-5 bg-gradient-to-b from-white/90 via-white/60 to-transparent">
+          <div className="flex items-start justify-between gap-3">
+            <div className="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-line shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-saffron animate-pulse" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-floodlight">live · bandra w · 5 km</span>
+            </div>
+            <div className="pointer-events-auto text-right bg-white/85 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-line shadow-sm">
+              <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted leading-none">verified nearby</div>
+              <div className="font-display tnum text-floodlight text-xl leading-tight">{filteredCount}<span className="text-muted text-sm"> {sport.toLowerCase()}</span></div>
+            </div>
           </div>
-          <div className="mt-1 font-display text-floodlight text-xl">{players.length} {sport.toLowerCase()} players around you</div>
         </div>
-        <div className="text-right">
-          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">avg join</div>
-          <div className="font-display text-floodlight text-2xl tnum">~24<span className="text-muted text-base">m</span></div>
-        </div>
-      </div>
 
-      {/* Radar canvas */}
-      <div className="relative aspect-square rounded-2xl overflow-hidden bg-base border border-line">
-        {/* Concentric rings */}
-        <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full">
-          <defs>
-            <radialGradient id="radarGrad" cx="50%" cy="50%" r="50%">
-              <stop offset="0%"   stopColor="rgba(202,255,51,0.10)" />
-              <stop offset="60%"  stopColor="rgba(202,255,51,0.03)" />
-              <stop offset="100%" stopColor="rgba(202,255,51,0)" />
-            </radialGradient>
-          </defs>
-          <rect width="100" height="100" fill="url(#radarGrad)" />
-          {[40, 30, 20, 10].map((r, i) => (
-            <circle key={r} cx="50" cy="50" r={r} fill="none" stroke="rgba(202,255,51,0.20)" strokeWidth="0.3">
-              <animate attributeName="r" values={`${r};${r + 1};${r}`} dur={`${3 + i}s`} repeatCount="indefinite" />
-              <animate attributeName="opacity" values="0.4;0.6;0.4" dur={`${3 + i}s`} repeatCount="indefinite" />
-            </circle>
-          ))}
-          {/* Cross-hair */}
-          <line x1="50" y1="5" x2="50" y2="95" stroke="rgba(202,255,51,0.08)" strokeWidth="0.3" />
-          <line x1="5" y1="50" x2="95" y2="50" stroke="rgba(202,255,51,0.08)" strokeWidth="0.3" />
-          {/* You */}
-          <circle cx="50" cy="50" r="2" fill="#caff33">
-            <animate attributeName="r" values="2;3;2" dur="1.8s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="50" cy="50" r="6" fill="none" stroke="#caff33" strokeWidth="0.4" opacity="0.6">
-            <animate attributeName="r" values="2;14;2" dur="2.4s" repeatCount="indefinite" />
-            <animate attributeName="opacity" values="0.8;0;0.8" dur="2.4s" repeatCount="indefinite" />
-          </circle>
-        </svg>
-
-        {/* Player avatar pins */}
-        {players.map((p, i) => (
-          <div
-            key={p.name}
-            className="absolute group"
-            style={{
-              left: `${p.x}%`,
-              top: `${p.y}%`,
-              transform: 'translate(-50%, -50%)',
-              animation: `rise-in .8s cubic-bezier(.16,.84,.3,1) ${0.2 + i * 0.12}s both`,
-            }}
-          >
-            <span className="absolute inset-0 -m-3 rounded-full bg-lime/20 animate-ping" />
-            <img
-              src={p.img}
-              alt={p.name}
-              loading="lazy"
-              className="relative w-10 h-10 lg:w-11 lg:h-11 rounded-full border-2 border-lime object-cover shadow-[0_0_18px_-2px_rgba(202,255,51,0.6)] transition-transform group-hover:scale-110"
-            />
-            <div className="absolute left-1/2 -translate-x-1/2 top-full mt-1.5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-              <div className="bg-surface border border-line rounded-md px-2 py-1 text-[10px] font-mono whitespace-nowrap text-floodlight">
-                {p.name} · {p.km}
+        {/* Bottom overlay — player roster + CTA */}
+        <div className="pointer-events-none absolute bottom-0 inset-x-0 z-10 p-4 lg:p-5 bg-gradient-to-t from-white via-white/85 to-transparent">
+          <div className="pointer-events-auto bg-white border border-line rounded-2xl p-3 shadow-[0_10px_30px_-12px_rgba(12,16,25,0.18)]">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="flex -space-x-2">
+                {players.slice(0, 4).map((p) => (
+                  <img key={p.name} src={p.img} alt="" loading="lazy" className="w-7 h-7 rounded-full border-2 border-white bg-white" />
+                ))}
               </div>
+              <div className="text-[11px] text-muted">
+                <span className="text-floodlight font-medium">3,124 matches</span> formed this week
+              </div>
+              <div className="ml-auto font-mono text-[10px] uppercase tracking-[0.18em] text-muted">avg join · ~24m</div>
+            </div>
+            <div className="flex gap-2 overflow-x-auto -mx-1 px-1 pb-0.5">
+              {players.slice(0, 4).map((p) => (
+                <button key={p.name} className="flex-shrink-0 flex items-center gap-2 px-2.5 py-1.5 rounded-full border border-line bg-base hover:border-saffron transition-colors group">
+                  <img src={p.img} alt="" loading="lazy" className="w-5 h-5 rounded-full bg-white" />
+                  <span className="text-[11px] text-floodlight">{p.name}</span>
+                  <span className="font-mono text-[10px] text-saffron tnum">{p.km}</span>
+                </button>
+              ))}
             </div>
           </div>
-        ))}
+        </div>
 
-        {/* You label */}
-        <div className="absolute left-1/2 top-1/2 translate-x-3 translate-y-1 text-[10px] font-mono uppercase tracking-[0.18em] text-saffron">
-          you
+        {/* Compass and coords pills floating mid-map */}
+        <div className="absolute left-4 lg:left-5 top-[68px] z-10 px-2 py-1 rounded-md bg-white/90 backdrop-blur border border-line text-[9px] font-mono uppercase tracking-[0.2em] text-floodlight shadow-sm">
+          Mumbai · IN
+        </div>
+        <div className="absolute right-4 lg:right-5 top-[72px] z-10 px-2 py-1 rounded-md bg-white/90 backdrop-blur border border-line text-[9px] font-mono tnum text-muted shadow-sm">
+          19.07° N · 72.84° E
         </div>
       </div>
-
-      {/* Player roster below the map */}
-      <div className="mt-4 space-y-1.5">
-        {players.slice(0, 3).map((p) => (
-          <div key={p.name} className="flex items-center gap-3 py-2 px-2.5 rounded-lg hover:bg-base transition-colors group cursor-pointer">
-            <img src={p.img} alt="" loading="lazy" className="w-8 h-8 rounded-full border border-line object-cover" />
-            <div className="flex-1 min-w-0">
-              <div className="text-sm text-floodlight truncate">{p.name}</div>
-              <div className="text-[10px] font-mono uppercase tracking-wider text-muted">{p.sport} · {p.skill}</div>
-            </div>
-            <div className="text-right">
-              <div className="font-mono text-xs text-saffron tnum">{p.km}</div>
-              <div className="text-[9px] uppercase tracking-wider text-muted">free now</div>
-            </div>
-            <svg viewBox="0 0 24 24" className="w-4 h-4 text-muted group-hover:text-saffron transition-colors" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M5 12h14m-6-6 6 6-6 6" />
-            </svg>
-          </div>
-        ))}
-      </div>
     </div>
-
-    {/* Floating quote */}
-    <div className="mt-4 flex items-center gap-3 text-sm text-muted">
-      <div className="flex -space-x-2">
-        {players.slice(0, 3).map((p) => (
-          <img key={p.name} src={p.img} alt="" loading="lazy" className="w-7 h-7 rounded-full border-2 border-base object-cover" />
-        ))}
-      </div>
-      <span><span className="text-floodlight">3,124 matches</span> formed this week alone</span>
-    </div>
-  </div>
-);
+  );
+};
 
 /* ── MATCH STORY — how a real match comes together in 4 beats ─────────── */
 

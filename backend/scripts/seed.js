@@ -39,6 +39,8 @@ const Banner = require(path.join(modelsDir, 'banner.model.js'));
 const Admin = require(path.join(modelsDir, 'Admin.model.js'));
 const Delivery = require(path.join(modelsDir, 'delivery.model.js'));
 const PlatformConfig = require(path.join(modelsDir, 'platformConfig.model.js'));
+const Notification = require(path.join(modelsDir, 'Notification.model.js'));
+const Wallet = require(path.join(modelsDir, 'Wallet.model.js'));
 
 // --- Helpers -----------------------------------------------------------------
 const oid = (hex) => new mongoose.Types.ObjectId(hex.padEnd(24, '0').slice(0, 24));
@@ -57,6 +59,15 @@ const randFloat = (min, max, decimals = 1) =>
 
 const SEED_PASSWORD = 'Player@2026';
 const ADMIN_PASSWORD = 'Admin@2026';
+
+// First user of each role gets these specific demo credentials so the
+// "Demo accounts" card on /login can advertise stable creds.
+const DEMO_CREDS = {
+  player:   { email: 'aarav@playindia.com',  password: 'Player@2026',   name: 'Aarav Mehta'           },
+  coach:    { email: 'ravi@playindia.com',   password: 'Coach@2026',    name: 'Ravi Iyer'             },
+  seller:   { email: 'bandra@playindia.com', password: 'Store@2026',    name: 'Bandra Sports Hub Owner' },
+  delivery: { email: 'kabir@playindia.com',  password: 'Delivery@2026', name: 'Kabir Singh'           },
+};
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -265,18 +276,20 @@ async function seedAdmin() {
 
 async function seedPlayers() {
   const hashed = await hashPassword(SEED_PASSWORD);
+  const demoHashed = await hashPassword(DEMO_CREDS.player.password);
   let count = 0;
   for (let i = 0; i < 40; i++) {
-    const name = PLAYER_NAMES[i % PLAYER_NAMES.length];
-    const city = pickCityWeighted();
+    const isDemo = i === 0;
+    const name = isDemo ? DEMO_CREDS.player.name : PLAYER_NAMES[i % PLAYER_NAMES.length];
+    const city = isDemo ? CITIES[0] : pickCityWeighted();    // Mumbai for demo
     const point = cityPoint(city);
     const skill = i < 12 ? 'beginner' : i < 32 ? 'intermediate' : 'advanced';
     const favs = pickN(VALID_FAV_SPORTS, rand(1, 3));
     await upsert(User, idUser(i), {
       name,
-      email: `player${i + 1}@playindia.test`,
+      email: isDemo ? DEMO_CREDS.player.email : `player${i + 1}@playindia.test`,
       mobile: mobileFor(i),
-      password: hashed,
+      password: isDemo ? demoHashed : hashed,
       role: 'user',
       status: 'active',
       profileComplete: true,
@@ -346,7 +359,7 @@ async function seedCoaches() {
     // Coach user account
     await upsert(User, idCoachUser(i), {
       name,
-      email: `coach${i + 1}@playindia.test`,
+      email: i === 0 ? DEMO_CREDS.coach.email : `coach${i + 1}@playindia.test`,
       mobile: mobileFor(1000 + i),
       password: hashed,
       role: 'coach',
@@ -480,7 +493,7 @@ async function seedStores() {
 
     await upsert(User, idStoreUser(i), {
       name: owner,
-      email: `seller${i + 1}@playindia.test`,
+      email: i === 0 ? DEMO_CREDS.seller.email : `seller${i + 1}@playindia.test`,
       mobile: mobileFor(2000 + i),
       password: hashed,
       role: 'seller',
@@ -627,7 +640,7 @@ async function seedDelivery() {
     const point = cityPoint(city);
     await upsert(User, idDeliveryUser(i), {
       name,
-      email: `delivery${i + 1}@playindia.test`,
+      email: i === 0 ? DEMO_CREDS.delivery.email : `delivery${i + 1}@playindia.test`,
       mobile: mobileFor(3000 + i),
       password: hashed,
       role: 'delivery',
