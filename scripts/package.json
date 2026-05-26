@@ -1,0 +1,11 @@
+{
+  "name": "pdf-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:pdf": "node html-to-pdf.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

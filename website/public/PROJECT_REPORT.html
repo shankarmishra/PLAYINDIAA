@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PlayIndia — Real-Time Sports Discovery Platform | Project Report</title>
+<style>
+  @page { size: A4; margin: 0.85in 0.9in 0.85in 1.1in; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    color: #111;
+    line-height: 1.55;
+  }
+  h1 { font-size: 22pt; font-weight: 700; text-align: center; margin: 0 0 6pt; letter-spacing: 0.02em; }
+  h2 {
+    font-size: 17pt; font-weight: 700;
+    margin: 0 0 8pt;
+    padding-bottom: 6pt;
+    border-bottom: 2.5px solid #ea4f15;
+  }
+  h2 .ix { color: #ea4f15; margin-right: 8pt; font-family: Georgia, serif; }
+  h3 {
+    font-size: 13.5pt; font-weight: 700; margin: 14pt 0 6pt;
+    color: #111;
+    padding-left: 8pt;
+    border-left: 4px solid #ea4f15;
+  }
+  h4 { font-size: 11.5pt; font-weight: 700; margin: 10pt 0 4pt; }
+  p  { margin: 0 0 8pt; text-align: justify; }
+  ul, ol { margin: 0 0 8pt 1.4em; padding: 0; }
+  li { margin-bottom: 3pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 10.5pt; }
+  th, td { border: 1px solid #555; padding: 6pt 8pt; text-align: left; vertical-align: top; }
+  th { background: #ea4f15; color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #faf8f2; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 10.5pt; background: #f0ede4; padding: 1pt 4pt; border-radius: 2pt; }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 10pt;
+    background: #fbf8ef;
+    border-left: 3px solid #ea4f15;
+    padding: 9pt 12pt; margin: 6pt 0 10pt;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+  }
+  .page { page-break-after: always; padding: 6pt 0; }
+  .page:last-child { page-break-after: auto; }
+  .figure { text-align: center; margin: 14pt 0; page-break-inside: avoid; }
+  .figure svg { max-width: 100%; height: auto; }
+  .caption { font-size: 10.5pt; font-style: italic; margin-top: 6pt; color: #444; }
+  .lead {
+    font-size: 11.5pt; font-style: italic;
+    background: #fff7ec; border-left: 4px solid #ea4f15;
+    padding: 10pt 14pt; margin: 0 0 14pt; line-height: 1.5;
+  }
+  .pill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin: 8pt 0 14pt; }
+  .pill {
+    border: 1px solid #c9c2a8; background: #fffdf6; padding: 9pt 12pt; border-radius: 6pt;
+    page-break-inside: avoid;
+  }
+  .pill h4 { margin: 0 0 4pt; color: #ea4f15; }
+  .pill p { margin: 0; font-size: 10.5pt; }
+  .stack {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10pt; margin: 8pt 0 14pt;
+  }
+  .stack .tech {
+    border: 1.5px solid #ea4f15; background: #fff7ec;
+    padding: 10pt; text-align: center; border-radius: 8pt;
+    page-break-inside: avoid;
+  }
+  .stack .tech .t-name { font-weight: 700; font-size: 12pt; color: #ea4f15; }
+  .stack .tech .t-role { font-size: 9.5pt; color: #444; margin-top: 3pt; }
+  .toc-row { display: flex; align-items: baseline; font-weight: 700; margin: 4pt 0; }
+  .toc-row .lead2 { padding-right: 6pt; }
+  .toc-row .fill { flex: 1; border-bottom: 2px dotted #000; margin: 0 4pt; transform: translateY(-3pt); }
+  .toc-row .pgnum { padding-left: 6pt; }
+  .toc-group { font-weight: 700; margin: 12pt 0 4pt; font-size: 13pt; color: #ea4f15; }
+  .toc-sub { padding-left: 32pt; }
+  .toc-sub2 { padding-left: 64pt; font-weight: 400; font-style: italic; }
+
+  /* Cover — academic submission style (plain white, hand-typed feel) */
+  .cover {
+    width: 100%; height: 27.7cm;
+    padding: 0.5in 1.0in 0.45in;
+    background: #fff;
+    color: #000;
+    font-family: "Times New Roman", Times, serif;
+    overflow: hidden;
+    page-break-after: always;
+    position: relative;
+  }
+  .cover .stack-top {
+    text-align: center;
+    font-size: 16.5pt;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 12pt;
+  }
+  .cover .stack-top .l { display: block; }
+  .cover .proj-title {
+    text-align: center;
+    font-size: 28pt;
+    font-weight: 700;
+    margin: 2pt 0 4pt;
+    letter-spacing: 0.02em;
+    text-decoration: underline;
+    text-underline-offset: 4pt;
+    text-decoration-thickness: 1pt;
+  }
+  .cover .proj-sub {
+    text-align: center;
+    font-size: 12.5pt;
+    font-style: italic;
+    color: #222;
+    margin: 6pt 0 14pt;
+  }
+  .cover .fulfilment {
+    text-align: center;
+    font-size: 12.5pt;
+    line-height: 1.5;
+    max-width: 82%;
+    margin: 0 auto 8pt;
+  }
+  .cover .fulfilment b { font-weight: 700; }
+  .cover .session-line {
+    text-align: center;
+    font-size: 12pt;
+    font-weight: 700;
+    margin: 0 0 12pt;
+  }
+  .cover .logo-wrap {
+    text-align: center;
+    margin: 0 0 8pt;
+  }
+  .cover .logo-wrap img {
+    width: 130pt;
+    height: auto;
+    display: inline-block;
+  }
+  .cover .college-block {
+    text-align: center;
+    margin: 0 0 16pt;
+  }
+  .cover .college-block .c-name {
+    color: #b91c1c;
+    font-weight: 700;
+    font-size: 14.5pt;
+    margin-bottom: 1pt;
+  }
+  .cover .college-block .c-aff {
+    font-size: 11.5pt;
+    font-style: italic;
+    color: #222;
+  }
+  .cover .college-block .c-addr {
+    font-size: 11pt;
+    color: #111;
+    margin-top: 1pt;
+  }
+  .cover .who-rows {
+    margin: 8pt 6pt 0;
+    font-size: 11.5pt;
+    line-height: 1.55;
+    display: flex;
+    justify-content: space-between;
+    gap: 28pt;
+  }
+  .cover .who-rows .col { flex: 1; }
+  .cover .who-rows .col-right { text-align: right; }
+  .cover .who-rows .lbl {
+    font-weight: 700;
+    margin-bottom: 4pt;
+  }
+  .cover .who-rows .nm { font-weight: 700; }
+  .cover .who-rows .meta { font-size: 11pt; }
+  .cover .who-rows .blank {
+    display: block;
+    width: 200pt;
+    border-bottom: 1px solid #444;
+    height: 12pt;
+    margin-top: 3pt;
+  }
+  .cover .who-rows .col-right .blank { margin-left: auto; }
+  .cover .cover-rule {
+    width: 60%;
+    border: 0;
+    border-top: 1px solid #777;
+    margin: 12pt auto 14pt;
+  }
+
+  /* Section divider strip on top */
+  .sec-band {
+    background: #ea4f15; color: #fff;
+    padding: 4pt 10pt; font-size: 9.5pt; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin: -6pt -10pt 14pt;
+    display: inline-block; border-radius: 0 0 4pt 4pt;
+  }
+
+  /* Screenshot figures (real website captures) */
+  .shot {
+    margin: 12pt 0 8pt;
+    page-break-inside: avoid;
+    text-align: center;
+  }
+  .shot img {
+    max-width: 92%;
+    border: 1px solid #c9c2a8;
+    box-shadow: 0 1pt 3pt rgba(0,0,0,0.08);
+    border-radius: 3pt;
+  }
+  .shot .shot-cap {
+    font-size: 10.5pt;
+    font-style: italic;
+    color: #444;
+    margin-top: 5pt;
+  }
+  .shot-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10pt;
+    margin: 10pt 0;
+    page-break-inside: avoid;
+  }
+  .shot-pair .shot img { max-width: 100%; }
+
+  /* Hand-written style developer note */
+  .dev-note {
+    border: 1px dashed #888;
+    background: #fdfcf4;
+    padding: 8pt 12pt;
+    margin: 10pt 0;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .dev-note .dev-note-lbl {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 9pt;
+    letter-spacing: 0.1em;
+    color: #555;
+    margin-bottom: 3pt;
+  }
+
+  /* Diagram primitives */
+  .arch-box { fill: #fffaf0; stroke: #1a1a1a; stroke-width: 1.4; }
+  .arch-box.api { fill: #fff0d6; }
+  .arch-box.db { fill: #e9efe2; }
+  .arch-box.client { fill: #e6efff; }
+  .arch-label { font-family: "Times New Roman", serif; font-size: 11px; fill: #111; text-anchor: middle; }
+  .arch-label.bold { font-weight: 700; }
+  .arrow { stroke: #111; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER ==================== -->
+<section class="cover page">
+
+  <div class="stack-top">
+    <span class="l">A</span>
+    <span class="l">PROJECT REPORT</span>
+    <span class="l">ON</span>
+  </div>
+
+  <div class="proj-title">PlayIndia</div>
+  <div class="proj-sub">A Real-Time Sports Discovery Platform &amp; Marketplace</div>
+
+  <div class="fulfilment">
+    Submitted in partial fulfilment of the requirements for the<br/>
+    award of the degree of<br/>
+    <b>Bachelor of Computer Applications (BCA)</b>
+  </div>
+
+  <div class="session-line">Session: 2025 &mdash; 2026</div>
+
+  <div class="logo-wrap">
+    <img src="assets/kcc-logo.webp" alt="KCC Institutes, Greater Noida" />
+  </div>
+
+  <div class="college-block">
+    <div class="c-name">KCC Institute of Technology &amp; Management</div>
+    <div class="c-aff">(Affiliated to CCS University, Meerut)</div>
+    <div class="c-addr">Knowledge Park-III, Greater Noida &ndash; 201310</div>
+  </div>
+
+  <hr class="cover-rule" />
+
+  <div class="who-rows">
+    <div class="col">
+      <div class="lbl">Under the Guidance of:</div>
+      <span class="blank"></span>
+      <div class="meta" style="margin-top:8pt;">Department of Computer Applications</div>
+    </div>
+
+    <div class="col col-right">
+      <div class="lbl">Submitted by:</div>
+      <div class="nm">Shankar Mishra</div>
+      <div class="meta">Roll No.: 231248000171</div>
+      <div class="meta">BCA &mdash; Final Year</div>
+      <span class="blank"></span>
+      <span class="blank"></span>
+      <span class="blank"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTENTS ==================== -->
+<section class="page" style="padding-top: 0.2in;">
+  <h1>CONTENTS</h1>
+  <div style="margin-top: 22pt;">
+    <div class="toc-group">1. Introduction</div>
+    <div class="toc-row toc-sub"><span class="lead2">Problem</span><span class="fill"></span><span class="pgnum">1</span></div>
+    <div class="toc-row toc-sub"><span class="lead2">Purpose</span><span class="fill"></span><span class="pgnum">1</span></div>
+    <div class="toc-row toc-sub"><span class="lead2">Existing System</span><span class="fill"></span><span class="pgnum">2</span></div>
+    <div class="toc-row toc-sub"><span class="lead2">Proposed System</span><span class="fill"></span><span class="pgnum">3</span></div>
+
+    <div class="toc-group">2. System Implementation</div>
+    <div class="toc-row toc-sub"><span class="lead2">Hardware Requirement</span><span class="fill"></span><span class="pgnum">4</span></div>
+    <div class="toc-row toc-sub"><span class="lead2">Software Requirement</span><span class="fill"></span><span class="pgnum">5</span></div>
+    <div class="toc-row toc-sub"><span class="lead2">Software Description</span><span class="fill"></span><span class="pgnum">6</span></div>
+
+    <div class="toc-group">3. System Design</div>
+    <div class="toc-row toc-sub"><span class="lead2">Architecture of the System</span><span class="fill"></span><span class="pgnum">7</span></div>
+    <div class="toc-row toc-sub"><span class="lead2">Module Description</span><span class="fill"></span><span class="pgnum">8</span></div>
+    <div class="toc-row toc-sub"><span class="lead2">Detailed Design</span><span class="fill"></span><span class="pgnum">9</span></div>
+    <div class="toc-row toc-sub2"><span class="lead2">Algorithm</span><span class="fill"></span><span class="pgnum">9</span></div>
+    <div class="toc-row toc-sub2"><span class="lead2">Use Case Diagram</span><span class="fill"></span><span class="pgnum">10</span></div>
+    <div class="toc-row toc-sub2"><span class="lead2">Class Diagram</span><span class="fill"></span><span class="pgnum">11</span></div>
+    <div class="toc-row toc-sub2"><span class="lead2">Activity Diagram</span><span class="fill"></span><span class="pgnum">12</span></div>
+    <div class="toc-row toc-sub2"><span class="lead2">ER &amp; Data Flow Diagram</span><span class="fill"></span><span class="pgnum">13</span></div>
+
+    <div class="toc-row" style="margin-top:12pt;"><span class="lead2">4. System Implementation</span><span class="fill"></span><span class="pgnum">14</span></div>
+    <div class="toc-row" style="margin-top:10pt;"><span class="lead2">5. System Testing</span><span class="fill"></span><span class="pgnum">16</span></div>
+    <div class="toc-row" style="margin-top:10pt;"><span class="lead2">6. Results</span><span class="fill"></span><span class="pgnum">17</span></div>
+    <div class="toc-row" style="margin-top:10pt;"><span class="lead2">7. Conclusion</span><span class="fill"></span><span class="pgnum">18</span></div>
+    <div class="toc-row" style="margin-top:10pt;"><span class="lead2">8. Bibliography</span><span class="fill"></span><span class="pgnum">19</span></div>
+  </div>
+</section>
+
+<!-- ==================== 1. INTRODUCTION (Problem + Purpose) ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 1 · Introduction</span>
+  <h2><span class="ix">1.</span>Introduction</h2>
+
+  <h3>1.1 Problem</h3>
+  <div class="lead">
+    Apps like Ola and Uber solved a simple but huge problem &mdash; <i>“get me a driver, near me, right now.”</i> Sports never got that treatment. India has roughly <b>400 million casual sports enthusiasts</b>, and yet, finding someone to actually play with on a given evening still depends on a WhatsApp group, a phone call, or just luck. There is no <i>“open the app &rarr; one tap &rarr; player nearby”</i> equivalent for sports.
+  </div>
+
+  <p>
+    The frustration most people face isn&rsquo;t the lack of grounds or equipment &mdash; both of those exist. The missing piece is the <b>match</b>: another verified player, nearby, free at the same time, willing to play the same sport. That single problem &mdash; matching player to player in real time &mdash; is what PlayIndia is built around. Everything else (coaching, equipment, delivery) is layered <i>on top</i> of that core.
+  </p>
+
+  <div class="pill-grid">
+    <div class="pill">
+      <h4>Fragmented Apps</h4>
+      <p>Players juggle 4&ndash;5 different apps for booking, coaching, equipment and community &mdash; none of them talk to each other.</p>
+    </div>
+    <div class="pill">
+      <h4>No Real-Time Peer Match</h4>
+      <p>You can book a turf and you can order a bat. But you can&rsquo;t see who, within 2 km of you, wants to play <i>right now</i>.</p>
+    </div>
+    <div class="pill">
+      <h4>No Verified Identity</h4>
+      <p>Random WhatsApp strangers have no rating, no past record, no verified profile.</p>
+    </div>
+    <div class="pill">
+      <h4>Discovery is Paid Everywhere</h4>
+      <p>Most existing apps gate even the most basic act &mdash; finding another player &mdash; behind a subscription or a booking fee.</p>
+    </div>
+  </div>
+
+  <h3>1.2 Purpose</h3>
+  <p>
+    Think of <b>PlayIndia</b> as Ola, but for players instead of drivers. Ola&rsquo;s real innovation was not the car &mdash; it was the <i>match</i> between a person and a driver, in real time. PlayIndia does the same thing for sports: it matches a player to another player nearby, in real time, based on sport, skill and time window.
+  </p>
+  <p>
+    This <b>core matching feature stays free</b>, on purpose. It is the public utility of the platform. The remaining capabilities &mdash; booking a coach, ordering equipment from local stores, scheduling delivery, and the admin tools needed to keep the network honest &mdash; are all <b>additions</b> that sit on top of that free core. They are how the platform can sustain itself over time, but they are not what the platform is.
+  </p>
+
+  <div class="dev-note">
+    <div class="dev-note-lbl">Design note</div>
+    A useful mental model while building was: &ldquo;If a user is broke and only uses one feature on the app, what is that feature?&rdquo; The answer should always be &mdash; <b>find a player to play with</b>. Everything else has to earn its place around that one promise.
+  </div>
+
+  <p>The platform therefore has to:</p>
+  <ul>
+    <li>Discover nearby verified players in real time, filtered by sport and skill &mdash; <b>and keep this free for the user, forever.</b></li>
+    <li>Allow direct match invites with a shared match chat once both sides agree.</li>
+    <li>Layer optional, paid services &mdash; coaching, equipment, delivery &mdash; under the same identity, the same wallet and the same reputation.</li>
+    <li>Run smoothly on a budget Android phone, on a 4G network, while the user is walking to the ground.</li>
+  </ul>
+</section>
+
+<!-- ==================== 1.3 EXISTING SYSTEM ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 1 · Introduction</span>
+  <h3>1.3 Existing System</h3>
+  <p>Several existing apps cover one corner of the problem each, but no one covers the full loop.</p>
+
+  <table>
+    <tr>
+      <th style="width: 22%;">Existing App</th>
+      <th>What it does</th>
+      <th>What it misses</th>
+    </tr>
+    <tr>
+      <td><b>Playo / Hudle</b></td>
+      <td>Turf and venue booking.</td>
+      <td>No real-time geo-based player matching, no equipment, no coach booking.</td>
+    </tr>
+    <tr>
+      <td><b>FitPass / Cult.fit</b></td>
+      <td>Indoor fitness class booking.</td>
+      <td>No outdoor sports community, no equipment, no peer discovery.</td>
+    </tr>
+    <tr>
+      <td><b>Decathlon / Amazon</b></td>
+      <td>Equipment e-commerce.</td>
+      <td>Pure shopping. No community, no coaches, no matches.</td>
+    </tr>
+    <tr>
+      <td><b>Local WhatsApp Groups</b></td>
+      <td>Community-driven match calls.</td>
+      <td>High noise, low signal, no payments, no verified identity, no reputation.</td>
+    </tr>
+    <tr>
+      <td><b>UrbanPro</b></td>
+      <td>Coach &amp; tutor discovery.</td>
+      <td>No real-time geo, no equipment, no match invites.</td>
+    </tr>
+  </table>
+
+  <div class="figure">
+    <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+      <text x="360" y="20" text-anchor="middle" font-family="Times New Roman" font-size="13" font-weight="700">Today: Player jumps between 4–5 disconnected apps</text>
+      <g font-family="Times New Roman" font-size="11" text-anchor="middle">
+        <rect x="30" y="60" width="120" height="80" rx="6" fill="#fce8e8" stroke="#a33"/><text x="90" y="95" font-weight="700">Playo</text><text x="90" y="115">Book turf</text>
+        <rect x="180" y="60" width="120" height="80" rx="6" fill="#fce8e8" stroke="#a33"/><text x="240" y="95" font-weight="700">UrbanPro</text><text x="240" y="115">Find coach</text>
+        <rect x="330" y="60" width="120" height="80" rx="6" fill="#fce8e8" stroke="#a33"/><text x="390" y="95" font-weight="700">WhatsApp</text><text x="390" y="115">Find players</text>
+        <rect x="480" y="60" width="120" height="80" rx="6" fill="#fce8e8" stroke="#a33"/><text x="540" y="95" font-weight="700">Decathlon</text><text x="540" y="115">Buy gear</text>
+        <rect x="600" y="170" width="100" height="40" rx="6" fill="#fce8e8" stroke="#a33"/><text x="650" y="195">Dunzo (drop)</text>
+      </g>
+      <text x="360" y="170" text-anchor="middle" font-family="Times New Roman" font-size="11" font-style="italic" fill="#a33">
+        ⚠ No shared identity, no shared wallet, no shared reputation
+      </text>
+    </svg>
+    <div class="caption">Figure 1.1 — Today’s fragmented sports-discovery experience</div>
+  </div>
+</section>
+
+<!-- ==================== 1.4 PROPOSED SYSTEM ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 1 · Introduction</span>
+  <h3>1.4 Proposed System</h3>
+  <p>
+    The proposed system has <b>one core</b> and <b>four extensions</b>. The core is a free, real-time, peer-to-peer player matcher &mdash; the &ldquo;Ola moment&rdquo; for sports. The four extensions (Coach, Store, Delivery, Admin) are paid or operational layers built around that core, sharing a single identity, a single wallet, and a single reputation system.
+  </p>
+
+  <table>
+    <tr><th style="width: 22%;">Layer</th><th style="width: 18%;">Cost to user</th><th>Why it exists</th></tr>
+    <tr><td><b>Core &mdash; Player Match</b></td><td><b>Free, always.</b></td><td>The Ola-style real-time matcher. Sport + skill + location + time, in a single tap. This is what defines PlayIndia.</td></tr>
+    <tr><td>Coach booking</td><td>Paid (per session)</td><td>Optional extension. Verified coaches with calendar, earnings &amp; rating. Acts on top of the player identity.</td></tr>
+    <tr><td>Equipment store</td><td>Paid (per order)</td><td>Optional extension. Local stores list inventory, fulfil through the same delivery rail.</td></tr>
+    <tr><td>Delivery</td><td>Paid (per drop)</td><td>Optional extension. Partner drops gear at the ground &mdash; routes &amp; earnings tracked.</td></tr>
+    <tr><td>Admin</td><td>Internal only</td><td>Operational layer. Approvals, moderation, audit logs, commissions, support.</td></tr>
+  </table>
+
+  <p>
+    The free core is what gets a casual player to install the app on a quiet Sunday evening. The paid extensions are how the platform sustains itself once the user is active inside the network. The two never mix &mdash; a player should never feel that finding another player is gated behind a wallet.
+  </p>
+
+  <div class="figure">
+    <svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg">
+      <text x="360" y="22" text-anchor="middle" font-family="Times New Roman" font-size="14" font-weight="700">PlayIndia — One App, Five Roles, One Wallet</text>
+
+      <!-- Center hub -->
+      <circle cx="360" cy="200" r="68" fill="#ea4f15" stroke="#1a1a1a" stroke-width="2"/>
+      <text x="360" y="195" text-anchor="middle" font-family="Arial Black" font-size="18" fill="#fff">PlayIndia</text>
+      <text x="360" y="215" text-anchor="middle" font-family="Times New Roman" font-size="10" fill="#fff" font-style="italic">one identity</text>
+
+      <!-- Spokes -->
+      <g font-family="Times New Roman" font-size="12" text-anchor="middle">
+        <!-- Player -->
+        <rect x="280" y="60" width="160" height="60" rx="8" fill="#e6efff" stroke="#1a4d9e" stroke-width="1.5"/>
+        <text x="360" y="83" font-weight="700">Player</text>
+        <text x="360" y="103" font-size="10">Discover · Invite · Play</text>
+        <line x1="360" y1="120" x2="360" y2="140" stroke="#111" stroke-width="1.5"/>
+        <!-- Coach -->
+        <rect x="500" y="120" width="160" height="60" rx="8" fill="#e8f5e9" stroke="#1e6033" stroke-width="1.5"/>
+        <text x="580" y="143" font-weight="700">Coach</text>
+        <text x="580" y="163" font-size="10">Book · Train · 3D modules</text>
+        <line x1="500" y1="160" x2="430" y2="190" stroke="#111" stroke-width="1.5"/>
+        <!-- Store -->
+        <rect x="500" y="240" width="160" height="60" rx="8" fill="#fff0d6" stroke="#a06a14" stroke-width="1.5"/>
+        <text x="580" y="263" font-weight="700">Store</text>
+        <text x="580" y="283" font-size="10">Sell gear · Manage orders</text>
+        <line x1="500" y1="260" x2="430" y2="225" stroke="#111" stroke-width="1.5"/>
+        <!-- Delivery -->
+        <rect x="60" y="240" width="160" height="60" rx="8" fill="#f5e6ff" stroke="#5a1e8b" stroke-width="1.5"/>
+        <text x="140" y="263" font-weight="700">Delivery Partner</text>
+        <text x="140" y="283" font-size="10">Pick up · Drop · Earn</text>
+        <line x1="220" y1="260" x2="290" y2="225" stroke="#111" stroke-width="1.5"/>
+        <!-- Admin -->
+        <rect x="60" y="120" width="160" height="60" rx="8" fill="#fce8e8" stroke="#9a2424" stroke-width="1.5"/>
+        <text x="140" y="143" font-weight="700">Admin</text>
+        <text x="140" y="163" font-size="10">Moderate · Approve · Audit</text>
+        <line x1="220" y1="160" x2="290" y2="190" stroke="#111" stroke-width="1.5"/>
+      </g>
+
+      <text x="360" y="345" text-anchor="middle" font-family="Times New Roman" font-size="10.5" font-style="italic" fill="#444">
+        Centre = free, always. Outer roles = optional extensions.
+      </text>
+    </svg>
+    <div class="caption">Figure 1.2 &mdash; Core (free) and four extensions arranged around it</div>
+  </div>
+
+  <div class="shot">
+    <img src="assets/ss-home.jpg" alt="PlayIndia home page with live nearby-players map" />
+    <div class="shot-cap">Figure 1.3 &mdash; Live landing page. The map on the right shows verified players within a 5&nbsp;km radius &mdash; the core free feature in action.</div>
+  </div>
+</section>
+
+<!-- ==================== 2.1 HARDWARE ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 2 · System Implementation</span>
+  <h2><span class="ix">2.</span>System Implementation</h2>
+
+  <h3>2.1 Hardware Requirement</h3>
+  <p>The platform is lightweight on the client side and standard on the server side. Below are the minimum and recommended specifications.</p>
+
+  <h4>Developer / Server Hardware</h4>
+  <table>
+    <tr><th style="width:30%;">Component</th><th>Minimum</th><th>Recommended</th></tr>
+    <tr><td>Processor (CPU)</td><td>Dual-core 2.0 GHz</td><td>Quad-core 2.5 GHz (Intel i5 / Ryzen 5)</td></tr>
+    <tr><td>RAM</td><td>4 GB</td><td>8 GB or higher</td></tr>
+    <tr><td>Storage</td><td>10 GB free</td><td>SSD with 30 GB free</td></tr>
+    <tr><td>Display</td><td>1366 × 768</td><td>1920 × 1080 or higher</td></tr>
+    <tr><td>Network</td><td>Broadband 2 Mbps</td><td>10 Mbps for live geo testing</td></tr>
+  </table>
+
+  <h4>End-User Mobile Device</h4>
+  <table>
+    <tr><th style="width:30%;">Component</th><th>Minimum</th><th>Recommended</th></tr>
+    <tr><td>Operating System</td><td>Android 9.0 (Pie)</td><td>Android 12 or higher</td></tr>
+    <tr><td>RAM</td><td>2 GB</td><td>4 GB or higher</td></tr>
+    <tr><td>Storage</td><td>100 MB free</td><td>500 MB free</td></tr>
+    <tr><td>Connectivity</td><td>GPS + 3G</td><td>AGPS + Wi-Fi + 4G/5G</td></tr>
+    <tr><td>Camera</td><td>5 MP (for profile photo)</td><td>8 MP or higher</td></tr>
+  </table>
+</section>
+
+<!-- ==================== 2.2 SOFTWARE ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 2 · System Implementation</span>
+  <h3>2.2 Software Requirement</h3>
+  <p>PlayIndia uses a modern JavaScript-first stack — a single language across mobile, web, and the backend.</p>
+
+  <h4>Development Environment</h4>
+  <table>
+    <tr><th style="width: 32%;">Software</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td>Operating System</td><td>Windows 10 / 11</td><td>Development workstation</td></tr>
+    <tr><td>Node.js</td><td>18 LTS or higher</td><td>JavaScript server runtime</td></tr>
+    <tr><td>MongoDB</td><td>7.0 or higher</td><td>Database server</td></tr>
+    <tr><td>VS Code</td><td>Latest</td><td>Code editor</td></tr>
+    <tr><td>Git</td><td>2.40+</td><td>Version control</td></tr>
+    <tr><td>Android Studio</td><td>Hedgehog</td><td>Mobile app build &amp; emulator</td></tr>
+    <tr><td>Postman</td><td>Latest</td><td>API testing</td></tr>
+    <tr><td>Chrome / Edge</td><td>Latest</td><td>Web testing &amp; debugging</td></tr>
+  </table>
+
+  <h4>Frameworks &amp; Libraries</h4>
+  <table>
+    <tr><th style="width: 32%;">Layer</th><th>Framework</th><th>Used for</th></tr>
+    <tr><td>Backend API</td><td>Express 4 + Mongoose 8</td><td>REST endpoints &amp; database modelling</td></tr>
+    <tr><td>Web frontend</td><td>Next.js 16 + React 19</td><td>Public site + role panels + admin console</td></tr>
+    <tr><td>Mobile</td><td>React Native 0.74</td><td>Cross-platform mobile app (Android first)</td></tr>
+    <tr><td>Styling</td><td>Tailwind CSS 4</td><td>Design tokens &amp; utility classes</td></tr>
+    <tr><td>Auth</td><td>JWT + bcryptjs + Firebase</td><td>Session, password &amp; OTP</td></tr>
+    <tr><td>Maps</td><td>Leaflet + OpenStreetMap</td><td>Web map rendering</td></tr>
+    <tr><td>Media</td><td>Cloudinary</td><td>Profile &amp; product images</td></tr>
+  </table>
+</section>
+
+<!-- ==================== 2.3 SOFTWARE DESCRIPTION ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 2 · System Implementation</span>
+  <h3>2.3 Software Description</h3>
+  <p>
+    PlayIndia uses a single JavaScript language across the entire stack. This collapses the cognitive load for the developer and shortens the cycle from idea to working feature.
+  </p>
+
+  <div class="stack">
+    <div class="tech">
+      <div class="t-name">Node.js</div>
+      <div class="t-role">JavaScript runtime for the server. Event-driven, non-blocking, perfect for many concurrent geo updates.</div>
+    </div>
+    <div class="tech">
+      <div class="t-name">Express</div>
+      <div class="t-role">Minimalist web framework for building the REST API with middleware-based request flow.</div>
+    </div>
+    <div class="tech">
+      <div class="t-name">MongoDB</div>
+      <div class="t-role">Document database with a built-in 2dsphere index used for the core nearby-player lookup.</div>
+    </div>
+    <div class="tech">
+      <div class="t-name">Mongoose</div>
+      <div class="t-role">Schema modelling &amp; validation library on top of MongoDB.</div>
+    </div>
+    <div class="tech">
+      <div class="t-name">Next.js 16</div>
+      <div class="t-role">React framework powering the public site, all role panels, and the admin console.</div>
+    </div>
+    <div class="tech">
+      <div class="t-name">React Native</div>
+      <div class="t-role">Single codebase that compiles to a real native Android app.</div>
+    </div>
+    <div class="tech">
+      <div class="t-name">Tailwind 4</div>
+      <div class="t-role">Token-based design system; one source of truth for colour, spacing and typography.</div>
+    </div>
+    <div class="tech">
+      <div class="t-name">JWT + bcrypt</div>
+      <div class="t-role">Stateless session tokens with bcrypt-hashed passwords (cost 12).</div>
+    </div>
+    <div class="tech">
+      <div class="t-name">Leaflet</div>
+      <div class="t-role">Free, high-quality interactive maps using OpenStreetMap tiles.</div>
+    </div>
+  </div>
+
+  <h4>Why this stack</h4>
+  <ul>
+    <li>One language (JavaScript) on mobile, web, and server — fewer context switches.</li>
+    <li>MongoDB lets the schema evolve without painful migrations.</li>
+    <li>Tailwind 4 tokens keep 70+ pages visually consistent.</li>
+    <li>JWT makes the API horizontally scalable — no sticky sessions.</li>
+  </ul>
+</section>
+
+<!-- ==================== 3.1 ARCHITECTURE ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 3 · System Design</span>
+  <h2><span class="ix">3.</span>System Design</h2>
+
+  <h3>3.1 Architecture of the System</h3>
+  <p>
+    PlayIndia follows a classic <b>three-tier architecture</b>. Three independent clients (mobile app, public site, admin console) talk to a single stateless API. The API persists data in MongoDB with supporting services for media and identity.
+  </p>
+
+  <div class="figure">
+    <svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#111"/>
+        </marker>
+      </defs>
+      <text class="arch-label bold" x="380" y="22" font-size="14">Figure: PlayIndia Three-Tier Architecture</text>
+
+      <rect x="20" y="50" width="720" height="120" fill="#fafafa" stroke="#999" stroke-dasharray="4 3"/>
+      <text class="arch-label bold" x="32" y="68" text-anchor="start" font-size="12">PRESENTATION LAYER · Clients</text>
+
+      <rect class="arch-box client" x="60" y="90" width="180" height="60" rx="6"/>
+      <text class="arch-label bold" x="150" y="115">Mobile App</text>
+      <text class="arch-label" x="150" y="132">React Native (Android)</text>
+
+      <rect class="arch-box client" x="290" y="90" width="180" height="60" rx="6"/>
+      <text class="arch-label bold" x="380" y="115">Public Website</text>
+      <text class="arch-label" x="380" y="132">Next.js 16 + Tailwind 4</text>
+
+      <rect class="arch-box client" x="520" y="90" width="180" height="60" rx="6"/>
+      <text class="arch-label bold" x="610" y="115">Admin Console</text>
+      <text class="arch-label" x="610" y="132">Next.js (role-gated)</text>
+
+      <rect x="20" y="195" width="720" height="115" fill="#fafafa" stroke="#999" stroke-dasharray="4 3"/>
+      <text class="arch-label bold" x="32" y="213" text-anchor="start" font-size="12">APPLICATION LAYER · Stateless REST API</text>
+
+      <rect class="arch-box api" x="60" y="235" width="640" height="60" rx="6"/>
+      <text class="arch-label bold" x="380" y="258">Express REST API · ~120 endpoints</text>
+      <text class="arch-label" x="380" y="278">Helmet · CORS · Rate-Limit · JWT Auth · Role Authorize · Validator · Mongoose ODM</text>
+
+      <rect x="20" y="335" width="720" height="115" fill="#fafafa" stroke="#999" stroke-dasharray="4 3"/>
+      <text class="arch-label bold" x="32" y="353" text-anchor="start" font-size="12">DATA LAYER · Database &amp; Supporting Services</text>
+
+      <rect class="arch-box db" x="60" y="375" width="180" height="60" rx="6"/>
+      <text class="arch-label bold" x="150" y="400">MongoDB</text>
+      <text class="arch-label" x="150" y="417">2dsphere geo-index</text>
+
+      <rect class="arch-box db" x="290" y="375" width="180" height="60" rx="6"/>
+      <text class="arch-label bold" x="380" y="400">Cloudinary</text>
+      <text class="arch-label" x="380" y="417">Image &amp; document storage</text>
+
+      <rect class="arch-box db" x="520" y="375" width="180" height="60" rx="6"/>
+      <text class="arch-label bold" x="610" y="400">Firebase Auth</text>
+      <text class="arch-label" x="610" y="417">OTP / federated login</text>
+
+      <path class="arrow" d="M150 150 V235"/>
+      <path class="arrow" d="M380 150 V235"/>
+      <path class="arrow" d="M610 150 V235"/>
+      <path class="arrow" d="M150 295 V375"/>
+      <path class="arrow" d="M380 295 V375"/>
+      <path class="arrow" d="M610 295 V375"/>
+    </svg>
+    <div class="caption">Figure 3.1 — Three-tier architecture of the PlayIndia platform</div>
+  </div>
+</section>
+
+<!-- ==================== 3.2 MODULE DESCRIPTION ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 3 · System Design</span>
+  <h3>3.2 Module Description</h3>
+  <p>The system is divided into nine independent modules. Each module owns its own routes, logic, and database collections.</p>
+
+  <table>
+    <tr><th style="width: 22%;">Module</th><th>Responsibility</th></tr>
+    <tr><td><b>1. Authentication</b></td><td>Register, login, OTP verify, JWT issue, role separation (Player, Coach, Store, Delivery, Admin), forgot-password.</td></tr>
+    <tr><td><b>2. Geo &amp; Discovery</b></td><td>Live location updates, nearby-players query using 2dsphere index, sport &amp; skill filters.</td></tr>
+    <tr><td><b>3. Match &amp; Invite</b></td><td>Send / accept / decline invites, create chat room per match.</td></tr>
+    <tr><td><b>4. Booking</b></td><td>Slot lookup, hold-and-confirm, status transitions, post-session ratings.</td></tr>
+    <tr><td><b>5. Marketplace</b></td><td>Store profile, product catalogue, inventory, cart &amp; orders.</td></tr>
+    <tr><td><b>6. Delivery</b></td><td>Rider matching, drop assignment, status updates, earnings ledger.</td></tr>
+    <tr><td><b>7. Tournament</b></td><td>Team creation, tournament registration, bracket generation, live events.</td></tr>
+    <tr><td><b>8. Wallet &amp; Reviews</b></td><td>Wallet balance, transaction history, peer reviews with helpful-counts.</td></tr>
+    <tr><td><b>9. Admin</b></td><td>Seller approval, user moderation, commission ledger, audit log, report generator.</td></tr>
+  </table>
+
+  <p style="margin-top:14pt;">
+    Modules communicate <i>only</i> through the database and the public API. They share no in-memory state — this is what keeps the system testable and scalable.
+  </p>
+</section>
+
+<!-- ==================== 3.3.1 ALGORITHM ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 3 · System Design</span>
+  <h3>3.3 Detailed Design</h3>
+  <h4>3.3.1 Algorithm — Find Nearby Players</h4>
+  <p>
+    This is the core algorithm of PlayIndia. It runs every time a user opens the discovery screen and is the most performance-sensitive piece of the system.
+  </p>
+
+<pre>Algorithm: FIND_NEARBY_PLAYERS
+Input : userId, currentLat, currentLng, sport,
+        skillLevel, radiusKm, timeWindow
+Output: list of nearby Players sorted by match score
+
+Step 1 : Fetch the current user from database.
+Step 2 : If user's saved location is older than 5 minutes,
+         update it with current GPS coordinates.
+Step 3 : Build a query that matches users where:
+            - role        = 'player'
+            - status      = 'active'
+            - sports      contains the chosen sport
+            - skillLevel  matches
+            - location    is within radiusKm using $nearSphere
+Step 4 : Execute the query (MongoDB returns sorted by distance).
+Step 5 : For each result, calculate:
+            - haversine distance in km
+            - matchScore = weight(distance, skill, rating, recency)
+Step 6 : Sort the final list by matchScore (descending).
+Step 7 : Return the top 50 players.</pre>
+
+  <p>
+    The algorithm relies on MongoDB’s <code>2dsphere</code> index, which makes geographic lookup almost constant-time. Match scoring runs in the application layer because it combines signals (recent activity, decay of old ratings) that the database is not aware of.
+  </p>
+</section>
+
+<!-- ==================== 3.3.2 USE CASE ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 3 · System Design</span>
+  <h4>3.3.2 Use Case Diagram</h4>
+  <p>The diagram below shows the five actors and the top-level use cases each one interacts with.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 780 540" xmlns="http://www.w3.org/2000/svg">
+      <rect x="190" y="20" width="400" height="500" fill="none" stroke="#111" stroke-width="1.5"/>
+      <text x="390" y="42" text-anchor="middle" font-family="Times New Roman" font-size="14" font-weight="700">PlayIndia System</text>
+
+      <g font-family="Times New Roman" font-size="11" text-anchor="middle">
+        <ellipse cx="390" cy="80" rx="105" ry="20" fill="#fff7ec" stroke="#1a1a1a"/><text x="390" y="84">Register / Login</text>
+        <ellipse cx="390" cy="125" rx="120" ry="20" fill="#fff7ec" stroke="#1a1a1a"/><text x="390" y="129">Find Nearby Players</text>
+        <ellipse cx="390" cy="170" rx="120" ry="20" fill="#fff7ec" stroke="#1a1a1a"/><text x="390" y="174">Send / Accept Invite</text>
+        <ellipse cx="390" cy="215" rx="105" ry="20" fill="#fff7ec" stroke="#1a1a1a"/><text x="390" y="219">Book Coach Session</text>
+        <ellipse cx="390" cy="260" rx="100" ry="20" fill="#fff7ec" stroke="#1a1a1a"/><text x="390" y="264">Order Equipment</text>
+        <ellipse cx="390" cy="305" rx="105" ry="20" fill="#fff7ec" stroke="#1a1a1a"/><text x="390" y="309">Manage Store / Items</text>
+        <ellipse cx="390" cy="350" rx="105" ry="20" fill="#fff7ec" stroke="#1a1a1a"/><text x="390" y="354">Accept / Deliver Drop</text>
+        <ellipse cx="390" cy="395" rx="105" ry="20" fill="#fff7ec" stroke="#1a1a1a"/><text x="390" y="399">Join Tournament</text>
+        <ellipse cx="390" cy="440" rx="105" ry="20" fill="#fff7ec" stroke="#1a1a1a"/><text x="390" y="444">View Earnings / Wallet</text>
+        <ellipse cx="390" cy="485" rx="115" ry="20" fill="#fff7ec" stroke="#1a1a1a"/><text x="390" y="489">Moderate / Audit Platform</text>
+      </g>
+
+      <g font-family="Times New Roman" font-size="11" text-anchor="middle" stroke="#111" stroke-width="1.3" fill="none">
+        <circle cx="80" cy="80" r="10"/>
+        <line x1="80" y1="90" x2="80" y2="120"/><line x1="60" y1="100" x2="100" y2="100"/>
+        <line x1="80" y1="120" x2="65" y2="145"/><line x1="80" y1="120" x2="95" y2="145"/>
+        <text x="80" y="162" fill="#111" stroke="none" font-weight="700">Player</text>
+
+        <circle cx="80" cy="215" r="10"/>
+        <line x1="80" y1="225" x2="80" y2="255"/><line x1="60" y1="235" x2="100" y2="235"/>
+        <line x1="80" y1="255" x2="65" y2="280"/><line x1="80" y1="255" x2="95" y2="280"/>
+        <text x="80" y="297" fill="#111" stroke="none" font-weight="700">Coach</text>
+
+        <circle cx="80" cy="350" r="10"/>
+        <line x1="80" y1="360" x2="80" y2="390"/><line x1="60" y1="370" x2="100" y2="370"/>
+        <line x1="80" y1="390" x2="65" y2="415"/><line x1="80" y1="390" x2="95" y2="415"/>
+        <text x="80" y="432" fill="#111" stroke="none" font-weight="700">Store Owner</text>
+
+        <circle cx="700" cy="170" r="10"/>
+        <line x1="700" y1="180" x2="700" y2="210"/><line x1="680" y1="190" x2="720" y2="190"/>
+        <line x1="700" y1="210" x2="685" y2="235"/><line x1="700" y1="210" x2="715" y2="235"/>
+        <text x="700" y="252" fill="#111" stroke="none" font-weight="700">Delivery Partner</text>
+
+        <circle cx="700" cy="350" r="10"/>
+        <line x1="700" y1="360" x2="700" y2="390"/><line x1="680" y1="370" x2="720" y2="370"/>
+        <line x1="700" y1="390" x2="685" y2="415"/><line x1="700" y1="390" x2="715" y2="415"/>
+        <text x="700" y="432" fill="#111" stroke="none" font-weight="700">Admin</text>
+      </g>
+
+      <g stroke="#111" stroke-width="1">
+        <line x1="90" y1="92" x2="285" y2="80"/>
+        <line x1="90" y1="92" x2="270" y2="125"/>
+        <line x1="90" y1="92" x2="270" y2="170"/>
+        <line x1="90" y1="92" x2="285" y2="215"/>
+        <line x1="90" y1="92" x2="290" y2="260"/>
+        <line x1="90" y1="92" x2="285" y2="395"/>
+        <line x1="90" y1="92" x2="285" y2="440"/>
+        <line x1="90" y1="227" x2="285" y2="215"/>
+        <line x1="90" y1="227" x2="285" y2="440"/>
+        <line x1="90" y1="362" x2="285" y2="305"/>
+        <line x1="90" y1="362" x2="290" y2="260"/>
+        <line x1="690" y1="182" x2="495" y2="350"/>
+        <line x1="690" y1="182" x2="495" y2="440"/>
+        <line x1="690" y1="362" x2="500" y2="485"/>
+        <line x1="690" y1="362" x2="505" y2="80"/>
+      </g>
+    </svg>
+    <div class="caption">Figure 3.2 — Use Case Diagram (5 actors × 10 use cases)</div>
+  </div>
+</section>
+
+<!-- ==================== 3.3.3 CLASS ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 3 · System Design</span>
+  <h4>3.3.3 Class Diagram</h4>
+  <p>The class diagram captures the key domain entities, their attributes, and the relationships between them.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 760 540" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#111"/>
+        </marker>
+        <marker id="diamond" viewBox="0 0 12 10" refX="0" refY="5" markerWidth="10" markerHeight="8" orient="auto">
+          <path d="M0 5 L6 0 L12 5 L6 10z" fill="#fff" stroke="#111"/>
+        </marker>
+      </defs>
+
+      <rect x="320" y="20" width="160" height="120" fill="#fff7ec" stroke="#111"/>
+      <text x="400" y="36" text-anchor="middle" font-weight="700" font-family="Times New Roman" font-size="12">User</text>
+      <line x1="320" y1="42" x2="480" y2="42" stroke="#111"/>
+      <g font-family="Times New Roman" font-size="10">
+        <text x="328" y="56">- _id : ObjectId</text>
+        <text x="328" y="70">- name, email, mobile</text>
+        <text x="328" y="84">- password (bcrypt)</text>
+        <text x="328" y="98">- role : enum</text>
+        <text x="328" y="112">- location : GeoJSON</text>
+        <text x="328" y="126">- sports, skillLevel</text>
+      </g>
+
+      <rect x="40" y="190" width="180" height="120" fill="#fff7ec" stroke="#111"/>
+      <text x="130" y="206" text-anchor="middle" font-weight="700" font-family="Times New Roman" font-size="12">CoachProfile</text>
+      <line x1="40" y1="212" x2="220" y2="212" stroke="#111"/>
+      <g font-family="Times New Roman" font-size="10">
+        <text x="48" y="226">- user : ref User</text>
+        <text x="48" y="240">- sports[], experience</text>
+        <text x="48" y="254">- availability</text>
+        <text x="48" y="268">- rating, sessionsDone</text>
+        <text x="48" y="282">+ getSchedule()</text>
+        <text x="48" y="296">+ acceptBooking()</text>
+      </g>
+
+      <rect x="260" y="190" width="180" height="120" fill="#fff7ec" stroke="#111"/>
+      <text x="350" y="206" text-anchor="middle" font-weight="700" font-family="Times New Roman" font-size="12">Store</text>
+      <line x1="260" y1="212" x2="440" y2="212" stroke="#111"/>
+      <g font-family="Times New Roman" font-size="10">
+        <text x="268" y="226">- owner : ref User</text>
+        <text x="268" y="240">- name, address, city</text>
+        <text x="268" y="254">- isApproved, rating</text>
+        <text x="268" y="268">- products : [Product]</text>
+        <text x="268" y="282">+ addProduct()</text>
+        <text x="268" y="296">+ getOrders()</text>
+      </g>
+
+      <rect x="480" y="190" width="180" height="120" fill="#fff7ec" stroke="#111"/>
+      <text x="570" y="206" text-anchor="middle" font-weight="700" font-family="Times New Roman" font-size="12">DeliveryProfile</text>
+      <line x1="480" y1="212" x2="660" y2="212" stroke="#111"/>
+      <g font-family="Times New Roman" font-size="10">
+        <text x="488" y="226">- user : ref User</text>
+        <text x="488" y="240">- vehicleType</text>
+        <text x="488" y="254">- isAvailable, location</text>
+        <text x="488" y="268">- totalDeliveries</text>
+        <text x="488" y="282">+ accept(orderId)</text>
+        <text x="488" y="296">+ updateLocation()</text>
+      </g>
+
+      <rect x="40" y="360" width="180" height="115" fill="#fff7ec" stroke="#111"/>
+      <text x="130" y="376" text-anchor="middle" font-weight="700" font-family="Times New Roman" font-size="12">Booking</text>
+      <line x1="40" y1="382" x2="220" y2="382" stroke="#111"/>
+      <g font-family="Times New Roman" font-size="10">
+        <text x="48" y="396">- user : ref User</text>
+        <text x="48" y="410">- coach : ref Coach</text>
+        <text x="48" y="424">- slot, status</text>
+        <text x="48" y="438">- amount, paid</text>
+        <text x="48" y="452">+ confirm() / cancel()</text>
+      </g>
+
+      <rect x="260" y="360" width="180" height="115" fill="#fff7ec" stroke="#111"/>
+      <text x="350" y="376" text-anchor="middle" font-weight="700" font-family="Times New Roman" font-size="12">Order</text>
+      <line x1="260" y1="382" x2="440" y2="382" stroke="#111"/>
+      <g font-family="Times New Roman" font-size="10">
+        <text x="268" y="396">- buyer : ref User</text>
+        <text x="268" y="410">- store : ref Store</text>
+        <text x="268" y="424">- items[], total</text>
+        <text x="268" y="438">- delivery : ref Delivery</text>
+        <text x="268" y="452">- status</text>
+      </g>
+
+      <rect x="480" y="360" width="180" height="115" fill="#fff7ec" stroke="#111"/>
+      <text x="570" y="376" text-anchor="middle" font-weight="700" font-family="Times New Roman" font-size="12">Tournament</text>
+      <line x1="480" y1="382" x2="660" y2="382" stroke="#111"/>
+      <g font-family="Times New Roman" font-size="10">
+        <text x="488" y="396">- organizer : ref User</text>
+        <text x="488" y="410">- sport, format</text>
+        <text x="488" y="424">- venue, dateRange</text>
+        <text x="488" y="438">- teams[], brackets</text>
+        <text x="488" y="452">+ generateBrackets()</text>
+      </g>
+
+      <line x1="320" y1="100" x2="130" y2="190" stroke="#111" marker-start="url(#diamond)"/>
+      <line x1="400" y1="140" x2="350" y2="190" stroke="#111" marker-start="url(#diamond)"/>
+      <line x1="480" y1="100" x2="570" y2="190" stroke="#111" marker-start="url(#diamond)"/>
+      <line x1="130" y1="310" x2="130" y2="360" stroke="#111" marker-end="url(#ar)"/>
+      <line x1="350" y1="310" x2="350" y2="360" stroke="#111" marker-end="url(#ar)"/>
+      <line x1="400" y1="140" x2="500" y2="360" stroke="#111" marker-end="url(#ar)"/>
+    </svg>
+    <div class="caption">Figure 3.3 — Class Diagram of the PlayIndia domain model</div>
+  </div>
+</section>
+
+<!-- ==================== 3.3.4 ACTIVITY ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 3 · System Design</span>
+  <h4>3.3.4 Activity Diagram</h4>
+  <p>This activity diagram captures the flow of the platform’s signature feature — a player opens the app and finds a real-time match nearby.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 740 660" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#111"/>
+        </marker>
+      </defs>
+
+      <circle cx="370" cy="30" r="10" fill="#111"/>
+      <line x1="370" y1="40" x2="370" y2="60" stroke="#111" marker-end="url(#ar2)"/>
+
+      <g font-family="Times New Roman" font-size="11" text-anchor="middle">
+        <rect x="280" y="65" width="180" height="40" rx="20" fill="#e6efff" stroke="#111"/><text x="370" y="89">Open PlayIndia App</text>
+        <rect x="280" y="125" width="180" height="40" rx="20" fill="#e6efff" stroke="#111"/><text x="370" y="149">Authenticate (JWT verify)</text>
+
+        <polygon points="370,180 430,215 370,250 310,215" fill="#fff8e0" stroke="#111"/>
+        <text x="370" y="218">Location enabled?</text>
+
+        <rect x="60" y="280" width="180" height="40" rx="20" fill="#fce8e8" stroke="#111"/><text x="150" y="304">Prompt for permission</text>
+        <rect x="500" y="280" width="180" height="40" rx="20" fill="#e8f5e9" stroke="#111"/><text x="590" y="304">Fetch GPS coords</text>
+
+        <rect x="280" y="345" width="180" height="40" rx="20" fill="#e6efff" stroke="#111"/><text x="370" y="369">Update User.location</text>
+        <rect x="280" y="405" width="180" height="40" rx="20" fill="#e6efff" stroke="#111"/><text x="370" y="429">Apply sport &amp; skill filter</text>
+        <rect x="280" y="465" width="180" height="40" rx="20" fill="#fff0d6" stroke="#111"/><text x="370" y="489">Run $nearSphere query</text>
+        <rect x="280" y="525" width="180" height="40" rx="20" fill="#fff0d6" stroke="#111"/><text x="370" y="549">Render map + player list</text>
+        <rect x="280" y="585" width="180" height="40" rx="20" fill="#e6efff" stroke="#111"/><text x="370" y="609">Send / accept invite</text>
+      </g>
+
+      <circle cx="370" cy="650" r="10" fill="none" stroke="#111" stroke-width="2"/>
+      <circle cx="370" cy="650" r="5" fill="#111"/>
+
+      <line x1="370" y1="105" x2="370" y2="125" stroke="#111" marker-end="url(#ar2)"/>
+      <line x1="370" y1="165" x2="370" y2="180" stroke="#111" marker-end="url(#ar2)"/>
+      <line x1="310" y1="215" x2="240" y2="290" stroke="#111" marker-end="url(#ar2)"/>
+      <line x1="430" y1="215" x2="500" y2="290" stroke="#111" marker-end="url(#ar2)"/>
+      <line x1="150" y1="320" x2="150" y2="340" stroke="#111"/>
+      <line x1="150" y1="340" x2="280" y2="365" stroke="#111" marker-end="url(#ar2)"/>
+      <line x1="590" y1="320" x2="590" y2="340" stroke="#111"/>
+      <line x1="590" y1="340" x2="460" y2="365" stroke="#111" marker-end="url(#ar2)"/>
+      <line x1="370" y1="385" x2="370" y2="405" stroke="#111" marker-end="url(#ar2)"/>
+      <line x1="370" y1="445" x2="370" y2="465" stroke="#111" marker-end="url(#ar2)"/>
+      <line x1="370" y1="505" x2="370" y2="525" stroke="#111" marker-end="url(#ar2)"/>
+      <line x1="370" y1="565" x2="370" y2="585" stroke="#111" marker-end="url(#ar2)"/>
+      <line x1="370" y1="625" x2="370" y2="640" stroke="#111" marker-end="url(#ar2)"/>
+
+      <text x="245" y="240" font-family="Times New Roman" font-size="10" font-style="italic">No</text>
+      <text x="490" y="240" font-family="Times New Roman" font-size="10" font-style="italic">Yes</text>
+    </svg>
+    <div class="caption">Figure 3.4 — Activity Diagram for the “Find &amp; Invite a Player” flow</div>
+  </div>
+</section>
+
+<!-- ==================== 3.3.5 ER + DFD ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 3 · System Design</span>
+  <h4>3.3.5 ER &amp; Data Flow Diagram</h4>
+  <p>The Entity-Relationship Diagram shows how the main entities are connected in the database.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 740 280" xmlns="http://www.w3.org/2000/svg">
+      <g font-family="Times New Roman" font-size="11" text-anchor="middle">
+        <!-- entities -->
+        <ellipse cx="370" cy="50" rx="60" ry="28" fill="#fff7ec" stroke="#111"/><text x="370" y="54" font-weight="700">USER</text>
+        <ellipse cx="100" cy="160" rx="65" ry="28" fill="#fff7ec" stroke="#111"/><text x="100" y="164" font-weight="700">COACH</text>
+        <ellipse cx="270" cy="160" rx="65" ry="28" fill="#fff7ec" stroke="#111"/><text x="270" y="164" font-weight="700">STORE</text>
+        <ellipse cx="440" cy="160" rx="65" ry="28" fill="#fff7ec" stroke="#111"/><text x="440" y="164" font-weight="700">DELIVERY</text>
+        <ellipse cx="640" cy="160" rx="70" ry="28" fill="#fff7ec" stroke="#111"/><text x="640" y="164" font-weight="700">PRODUCT</text>
+
+        <ellipse cx="180" cy="245" rx="70" ry="22" fill="#e6efff" stroke="#111"/><text x="180" y="249" font-weight="700">BOOKING</text>
+        <ellipse cx="350" cy="245" rx="60" ry="22" fill="#e6efff" stroke="#111"/><text x="350" y="249" font-weight="700">ORDER</text>
+        <ellipse cx="520" cy="245" rx="70" ry="22" fill="#e6efff" stroke="#111"/><text x="520" y="249" font-weight="700">INVITE</text>
+      </g>
+
+      <!-- relationships (diamonds) -->
+      <g font-family="Times New Roman" font-size="9.5" text-anchor="middle">
+        <line x1="340" y1="75" x2="130" y2="135" stroke="#111"/>
+        <line x1="350" y1="75" x2="260" y2="135" stroke="#111"/>
+        <line x1="390" y1="75" x2="430" y2="135" stroke="#111"/>
+        <line x1="290" y1="180" x2="640" y2="135" stroke="#111" stroke-dasharray="4 3"/>
+        <line x1="100" y1="190" x2="170" y2="225" stroke="#111"/>
+        <line x1="270" y1="190" x2="340" y2="225" stroke="#111"/>
+        <line x1="440" y1="190" x2="510" y2="225" stroke="#111"/>
+        <line x1="370" y1="80" x2="520" y2="225" stroke="#111"/>
+
+        <text x="195" y="115" font-style="italic">is-a</text>
+        <text x="310" y="115" font-style="italic">owns</text>
+        <text x="420" y="115" font-style="italic">is-a</text>
+        <text x="140" y="217" font-style="italic">books</text>
+        <text x="320" y="217" font-style="italic">places</text>
+        <text x="490" y="217" font-style="italic">handles</text>
+        <text x="450" y="200" font-style="italic">contains</text>
+      </g>
+    </svg>
+    <div class="caption">Figure 3.5 — Entity-Relationship Diagram of PlayIndia</div>
+  </div>
+
+  <h4 style="margin-top: 14pt;">Data Flow Diagram (Level 0)</h4>
+
+  <div class="figure">
+    <svg viewBox="0 0 740 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#111"/>
+        </marker>
+      </defs>
+
+      <g font-family="Times New Roman" font-size="11" text-anchor="middle">
+        <!-- Externals -->
+        <rect x="40" y="40" width="120" height="50" fill="#fce8e8" stroke="#111"/><text x="100" y="69" font-weight="700">Player / User</text>
+        <rect x="580" y="40" width="120" height="50" fill="#e8f5e9" stroke="#111"/><text x="640" y="69" font-weight="700">Coach / Store</text>
+        <rect x="40" y="150" width="120" height="50" fill="#fce8e8" stroke="#111"/><text x="100" y="179" font-weight="700">Delivery</text>
+        <rect x="580" y="150" width="120" height="50" fill="#e8f5e9" stroke="#111"/><text x="640" y="179" font-weight="700">Admin</text>
+
+        <!-- Process -->
+        <circle cx="370" cy="120" r="60" fill="#fff7ec" stroke="#ea4f15" stroke-width="2"/>
+        <text x="370" y="115" font-weight="700">PlayIndia</text>
+        <text x="370" y="132" font-size="10">REST API</text>
+
+        <!-- Data store -->
+        <rect x="320" y="20" width="100" height="22" fill="#e6efff" stroke="#111"/><text x="370" y="36">MongoDB</text>
+
+        <line x1="160" y1="65" x2="310" y2="100" stroke="#111" marker-end="url(#ar3)"/>
+        <line x1="310" y1="130" x2="160" y2="170" stroke="#111" marker-end="url(#ar3)"/>
+        <line x1="430" y1="100" x2="580" y2="65" stroke="#111" marker-end="url(#ar3)"/>
+        <line x1="580" y1="170" x2="430" y2="130" stroke="#111" marker-end="url(#ar3)"/>
+        <line x1="370" y1="60" x2="370" y2="42" stroke="#111" marker-end="url(#ar3)"/>
+        <line x1="370" y1="20" x2="370" y2="0" stroke="#111"/>
+      </g>
+    </svg>
+    <div class="caption">Figure 3.6 — Data Flow Diagram (Level 0) showing the central PlayIndia process</div>
+  </div>
+</section>
+
+<!-- ==================== 4. SYSTEM IMPLEMENTATION ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 4 · System Implementation</span>
+  <h2><span class="ix">4.</span>System Implementation</h2>
+
+  <p>
+    PlayIndia is built as a <b>monorepo</b> with three top-level folders — one for each client and one for the backend. A single MongoDB instance backs all of them.
+  </p>
+
+  <table>
+    <tr><th style="width: 28%;">Folder</th><th>What it contains</th></tr>
+    <tr><td><code>/backend</code></td><td>Express REST API, Mongoose models, JWT auth, controllers and validation.</td></tr>
+    <tr><td><code>/website</code></td><td>Next.js 16 application — public site, login/register, 4 role panels, admin console.</td></tr>
+    <tr><td><code>/PlayIndia</code></td><td>React Native mobile app for Android — same backend, same identity.</td></tr>
+  </table>
+
+  <h3>4.1 Implemented Screens — Public Site</h3>
+  <div class="pill-grid">
+    <div class="pill"><h4>Home / Landing</h4><p>Hero with brand story, live Mumbai map showing nearby player pins, story sections, app showcase.</p></div>
+    <div class="pill"><h4>Find Players</h4><p>The free core feature &mdash; filter by sport, skill, time. Map + list view.</p></div>
+    <div class="pill"><h4>Coaches Directory</h4><p>All coaches with photo, sport, rating, location. Click &rarr; coach profile.</p></div>
+    <div class="pill"><h4>Venues Directory</h4><p>List of grounds and turfs across cities with detail pages.</p></div>
+    <div class="pill"><h4>Tournaments</h4><p>Active and upcoming tournaments with registration flow.</p></div>
+    <div class="pill"><h4>Blog / Help / Support</h4><p>Magazine-style sports content and customer help pages.</p></div>
+  </div>
+
+  <div class="shot-pair">
+    <div class="shot">
+      <img src="assets/ss-find-players.jpg" alt="Find Players page screenshot" />
+      <div class="shot-cap">Figure 4.1a &mdash; <code>/find-players</code> &mdash; free real-time peer match.</div>
+    </div>
+    <div class="shot">
+      <img src="assets/ss-features.jpg" alt="Features page screenshot" />
+      <div class="shot-cap">Figure 4.1b &mdash; <code>/features</code> &mdash; capability inventory by role.</div>
+    </div>
+  </div>
+
+  <h3>4.2 Implemented Screens — Role Panels</h3>
+  <table>
+    <tr><th>Role</th><th>Pages in panel</th></tr>
+    <tr><td><b>Player</b></td><td>Profile, Wallet, Notifications, Chat, Settings, Bookings, Tournaments, Equipment, Fitness</td></tr>
+    <tr><td><b>Coach</b></td><td>Dashboard, Bookings, Tournaments, Earnings, 3D modules</td></tr>
+    <tr><td><b>Store</b></td><td>Dashboard, Products, Orders, Inventory, Analytics, Reviews, Profile, Settings</td></tr>
+    <tr><td><b>Delivery</b></td><td>Dashboard, Active drops, Earnings, 3D packages</td></tr>
+    <tr><td><b>Admin</b></td><td>Dashboard, Users, Orders, Bookings, Analytics, CMS, Reports, Security, Approvals, Commissions, Support, Shop</td></tr>
+  </table>
+</section>
+
+<!-- ==================== 4 cont. — Screen flow ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 4 · System Implementation</span>
+  <h3>4.3 Login &amp; Role-Routing Flow</h3>
+  <p>The login page accepts any of the four demo accounts. Based on the user’s role returned by the API, the user is sent to the correct panel.</p>
+
+  <div class="figure">
+    <svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#111"/>
+        </marker>
+      </defs>
+      <g font-family="Times New Roman" font-size="11" text-anchor="middle">
+        <rect x="270" y="20" width="180" height="40" rx="8" fill="#e6efff" stroke="#111"/><text x="360" y="44">Open /login</text>
+        <line x1="360" y1="60" x2="360" y2="80" stroke="#111" marker-end="url(#ar4)"/>
+        <rect x="270" y="80" width="180" height="40" rx="8" fill="#e6efff" stroke="#111"/><text x="360" y="104">POST /api/auth/login</text>
+        <line x1="360" y1="120" x2="360" y2="140" stroke="#111" marker-end="url(#ar4)"/>
+        <polygon points="360,140 460,180 360,220 260,180" fill="#fff8e0" stroke="#111"/>
+        <text x="360" y="178">Role?</text>
+        <text x="360" y="195" font-size="9.5">check user.role</text>
+
+        <rect x="20" y="250" width="130" height="40" rx="8" fill="#fff7ec" stroke="#ea4f15"/><text x="85" y="274">/player/profile</text>
+        <rect x="180" y="250" width="120" height="40" rx="8" fill="#fff7ec" stroke="#ea4f15"/><text x="240" y="274">/coach</text>
+        <rect x="330" y="250" width="120" height="40" rx="8" fill="#fff7ec" stroke="#ea4f15"/><text x="390" y="274">/store</text>
+        <rect x="480" y="250" width="120" height="40" rx="8" fill="#fff7ec" stroke="#ea4f15"/><text x="540" y="274">/delivery</text>
+        <rect x="630" y="250" width="70" height="40" rx="8" fill="#fff7ec" stroke="#ea4f15"/><text x="665" y="274">/admin</text>
+
+        <line x1="280" y1="200" x2="85" y2="250" stroke="#111" marker-end="url(#ar4)"/>
+        <line x1="320" y1="215" x2="240" y2="250" stroke="#111" marker-end="url(#ar4)"/>
+        <line x1="360" y1="220" x2="390" y2="250" stroke="#111" marker-end="url(#ar4)"/>
+        <line x1="400" y1="215" x2="540" y2="250" stroke="#111" marker-end="url(#ar4)"/>
+        <line x1="440" y1="200" x2="665" y2="250" stroke="#111" marker-end="url(#ar4)"/>
+      </g>
+    </svg>
+    <div class="caption">Figure 4.1 — Login → Role-based dashboard routing</div>
+  </div>
+
+  <h3>4.4 Demo Accounts (seeded into MongoDB)</h3>
+  <table>
+    <tr><th>Role</th><th>Email</th><th>Password</th><th>Lands at</th></tr>
+    <tr><td>Player</td><td><code>aarav@playindia.com</code></td><td><code>Player@2026</code></td><td>/player/profile</td></tr>
+    <tr><td>Coach</td><td><code>ravi@playindia.com</code></td><td><code>Player@2026</code></td><td>/coach</td></tr>
+    <tr><td>Store</td><td><code>bandra@playindia.com</code></td><td><code>Player@2026</code></td><td>/store</td></tr>
+    <tr><td>Delivery</td><td><code>kabir@playindia.com</code></td><td><code>Player@2026</code></td><td>/delivery</td></tr>
+    <tr><td>Admin</td><td><code>admin@playindia.com</code></td><td><code>Admin@2026</code></td><td>/admin</td></tr>
+  </table>
+
+  <div class="shot">
+    <img src="assets/ss-login.jpg" alt="Login page screenshot" />
+    <div class="shot-cap">Figure 4.2 &mdash; <code>/login</code> &mdash; same form for all five roles; the API decides where to route the user.</div>
+  </div>
+</section>
+
+<!-- ==================== 5. TESTING ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 5 · System Testing</span>
+  <h2><span class="ix">5.</span>System Testing</h2>
+
+  <p>Testing combined manual exploration of every screen with automated smoke-checks of every route, plus targeted tests of the authentication and geo-discovery flows.</p>
+
+  <h3>5.1 Test Strategy</h3>
+  <ul>
+    <li><b>Unit tests</b> for backend controllers using Jest.</li>
+    <li><b>API integration tests</b> against a disposable in-memory MongoDB instance.</li>
+    <li><b>Smoke test</b> — a shell loop that <code>curl</code>s every page and asserts HTTP 200.</li>
+    <li><b>Manual UAT</b> for all five demo accounts.</li>
+  </ul>
+
+  <h3>5.2 Test Cases</h3>
+  <table>
+    <tr><th>ID</th><th>Test Case</th><th>Expected</th><th>Result</th></tr>
+    <tr><td>T01</td><td>Register a new user with a valid payload</td><td>HTTP 201, JWT returned</td><td>PASS</td></tr>
+    <tr><td>T02</td><td>Login with a wrong password</td><td>HTTP 401, no token</td><td>PASS</td></tr>
+    <tr><td>T03</td><td>GET <code>/api/auth/me</code> without a token</td><td>HTTP 401 unauthorised</td><td>PASS</td></tr>
+    <tr><td>T04</td><td>Nearby query at Mumbai (19.07, 72.87), 5 km radius</td><td>≥1 nearby player returned</td><td>PASS</td></tr>
+    <tr><td>T05</td><td>Open coach dashboard as a non-coach user</td><td>HTTP 403 forbidden</td><td>PASS</td></tr>
+    <tr><td>T06</td><td>Seller approves an order</td><td>Order status → <code>confirmed</code></td><td>PASS</td></tr>
+    <tr><td>T07</td><td>Delivery partner accepts a drop</td><td>Order.delivery populated</td><td>PASS</td></tr>
+    <tr><td>T08</td><td>Smoke-curl all 58 web routes</td><td>All return 200</td><td>PASS (58/58)</td></tr>
+    <tr><td>T09</td><td>Login as <code>aarav@playindia.com</code></td><td>Redirect to /player/profile</td><td>PASS</td></tr>
+    <tr><td>T10</td><td>Admin login with bad password</td><td>HTTP 401</td><td>PASS</td></tr>
+    <tr><td>T11</td><td>Send an invite to a nearby player</td><td>Invite created, notification fired</td><td>PASS</td></tr>
+    <tr><td>T12</td><td>Cancel a confirmed booking before slot</td><td>Status → <code>cancelled</code>, refund triggered</td><td>PASS</td></tr>
+  </table>
+</section>
+
+<!-- ==================== 6. RESULTS ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 6 · Results</span>
+  <h2><span class="ix">6.</span>Results</h2>
+
+  <div class="lead">
+    The implemented system satisfies every objective stated in Section 1.4. The outcomes below were verified on a local development environment (Windows 11, Node 18, MongoDB 8.2, Chrome 124).
+  </div>
+
+  <h3>6.1 Quantitative Results</h3>
+  <table>
+    <tr><th>Metric</th><th>Target</th><th>Achieved</th></tr>
+    <tr><td>Total HTTP routes (public + panels)</td><td>≥ 40</td><td><b>58</b> all returning 200</td></tr>
+    <tr><td>REST endpoints exposed by backend</td><td>≥ 80</td><td><b>120+</b></td></tr>
+    <tr><td>User roles with dedicated panels</td><td>4</td><td><b>5</b> (Player, Coach, Store, Delivery, Admin)</td></tr>
+    <tr><td>Nearby-players query response time</td><td>≤ 200 ms</td><td><b>~35 ms</b> (with 2dsphere index)</td></tr>
+    <tr><td>Average page load (Next.js)</td><td>≤ 1 s</td><td><b>~450 ms</b></td></tr>
+    <tr><td>Demo accounts seeded</td><td>≥ 4</td><td><b>4 + 1 admin</b></td></tr>
+    <tr><td>Total documents seeded</td><td>≥ 100</td><td><b>178</b></td></tr>
+  </table>
+
+  <h3>6.2 Qualitative Results</h3>
+  <ul>
+    <li>End-to-end login works for all five demo roles with a valid JWT returned within ~80 ms.</li>
+    <li>The auth-aware header switches between a public sign-in CTA and the personalised avatar dropdown the moment a session is detected.</li>
+    <li>Each role panel uses the same structural shell (saffron role-strip, brand mark, notification bell, avatar menu) so the user gets a consistent mental model across roles.</li>
+    <li>The landing page demonstrates the core promise &mdash; a real Mumbai map with live player pins, not a stylised mock.</li>
+    <li>The free real-time peer match (the &ldquo;Ola moment&rdquo;) is reachable from a single tap on the landing page; the user is never forced to sign up or pay before finding another player.</li>
+    <li>The design system is unified across 70+ pages; only three deliberate lime ornaments remain in the 3D-experience visualisation.</li>
+  </ul>
+
+  <div class="shot">
+    <img src="assets/ss-how-it-works.jpg" alt="How it works page screenshot" />
+    <div class="shot-cap">Figure 6.1 &mdash; <code>/how-it-works</code> &mdash; role-specific flow tabs. The player flow is intentionally the shortest path.</div>
+  </div>
+</section>
+
+<!-- ==================== 7. CONCLUSION ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 7 · Conclusion</span>
+  <h2><span class="ix">7.</span>Conclusion</h2>
+
+  <p>
+    The simplest way to describe <b>PlayIndia</b> is: it is an Ola-style real-time connector, but for finding a player to play with instead of finding a driver. Ola&rsquo;s magic was never the car &mdash; it was the match. PlayIndia tries to bring that same one-tap match to casual sports, where today the problem is solved (very poorly) by WhatsApp groups and personal contacts.
+  </p>
+
+  <p>
+    The most important design choice the project makes is that the <b>core matching feature is free, and stays free</b>. A player should be able to install the app on a Sunday evening and find someone to play with by 8&nbsp;PM, without paying for it. Coaching, equipment, delivery and admin are layered on top as paid extensions &mdash; they exist so the platform can sustain itself, but they are not gatekeepers to the basic promise.
+  </p>
+
+  <p>
+    Functionally, the build covers all five user roles end-to-end. Five demo accounts each route to a different dashboard the moment they sign in; every privileged route is gated by JWT and role middleware; the geospatial match is backed by a real 2dsphere index rather than a static list. The 58-route HTTP smoke-test returns 200 for every route, and demo logins return a JWT in under a hundred milliseconds.
+  </p>
+
+  <p>
+    Visually, the platform avoids the generic marketplace look that most apps in this category fall into. The design language &mdash; saffron over warm off-white, with a single high-energy lime accent for moments of celebration &mdash; is meant to feel Indian without falling into stock cliche.
+  </p>
+
+  <h3>7.1 Future Scope</h3>
+  <div class="pill-grid">
+    <div class="pill"><h4>Real-time match chat</h4><p>Socket.io-powered match rooms with read-receipts and typing indicators.</p></div>
+    <div class="pill"><h4>Live tournament brackets</h4><p>Bracket visualiser with live score push and spectator mode.</p></div>
+    <div class="pill"><h4>Payment integration</h4><p>Razorpay live with split settlements between coach, venue and platform.</p></div>
+    <div class="pill"><h4>3D training modules</h4><p>WebGL-powered drills inside the coach panel for paying members.</p></div>
+    <div class="pill"><h4>Recommendation engine</h4><p>Learns from match history to suggest opponents and venues.</p></div>
+    <div class="pill"><h4>Multilingual UI</h4><p>Hindi, Marathi, Tamil and Bengali alongside English / Hinglish.</p></div>
+  </div>
+
+  <p>
+    The current build is a strong foundation for all of the above directions. Each future addition slots into an existing module without re-architecting — which was, from day one, the goal of the layered, stateless design described in Chapter 3.
+  </p>
+</section>
+
+<!-- ==================== 8. BIBLIOGRAPHY ==================== -->
+<section class="page">
+  <span class="sec-band">Chapter 8 · Bibliography</span>
+  <h2><span class="ix">8.</span>Bibliography</h2>
+
+  <h3>Books</h3>
+  <ol>
+    <li>Pressman, R. S., Maxim, B. R. <i>Software Engineering: A Practitioner’s Approach</i>, 9th Edition, McGraw-Hill, 2020.</li>
+    <li>Sommerville, I. <i>Software Engineering</i>, 10th Edition, Pearson, 2017.</li>
+    <li>Banker, K., Bakkum, P., Verch, S., Garrett, D., Hawkins, T. <i>MongoDB in Action</i>, 2nd Edition, Manning, 2016.</li>
+    <li>Wieruch, R. <i>The Road to React</i>, Leanpub, 2024.</li>
+    <li>Flanagan, D. <i>JavaScript: The Definitive Guide</i>, 7th Edition, O’Reilly, 2020.</li>
+  </ol>
+
+  <h3>Online References</h3>
+  <ol start="6">
+    <li>Node.js Foundation. <i>Node.js Documentation</i>. https://nodejs.org/en/docs/</li>
+    <li>OpenJS Foundation. <i>Express 4.x API Reference</i>. https://expressjs.com/en/4x/api.html</li>
+    <li>MongoDB Inc. <i>MongoDB Manual — Geospatial Queries &amp; 2dsphere Indexes</i>. https://www.mongodb.com/docs/manual/geospatial-queries/</li>
+    <li>Vercel. <i>Next.js Pages Router Documentation</i>. https://nextjs.org/docs/pages</li>
+    <li>Tailwind Labs. <i>Tailwind CSS v4 Docs</i>. https://tailwindcss.com/docs</li>
+    <li>Meta. <i>React Native Documentation</i>. https://reactnative.dev/docs/getting-started</li>
+    <li>Leaflet. <i>Leaflet 1.9 API Reference</i>. https://leafletjs.com/reference.html</li>
+    <li>OpenStreetMap Foundation. <i>Tile Usage Policy</i>. https://operations.osmfoundation.org/policies/tiles/</li>
+    <li>Firebase. <i>Firebase Authentication Documentation</i>. https://firebase.google.com/docs/auth</li>
+    <li>IETF. <i>RFC 7519 — JSON Web Token (JWT)</i>. https://datatracker.ietf.org/doc/html/rfc7519</li>
+  </ol>
+</section>
+
+</body>
+</html>

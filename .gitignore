@@ -49,3 +49,20 @@ Thumbs.db
 # Backups
 *.bak
 *.backup
+
+# Playwright MCP artefacts
+.playwright-mcp/
+
+# Temp report screenshots at repo root (work-in-progress images)
+/cover-*.png
+/pdf-*.png
+/pdf-final-*.png
+/final-cover-*.png
+/docs-pdf-*.png
+
+# Next.js
+.next/
+
+# Python
+__pycache__/
+*.pyc
